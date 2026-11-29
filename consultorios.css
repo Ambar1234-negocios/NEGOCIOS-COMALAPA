@@ -9,3 +9,5 @@
 /* Clínica de terapia física: proporción original, sin recortes. */
 .terapia-fisica-fotos .dental-tarjeta > img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:10px}
 .terapia-fisica-fotos .dental-grid{align-items:start}
+
+.terapia-fisica-fotos .dental-tarjeta h5{width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;justify-content:space-between}.terapia-fisica-fotos .terapia-precio{color:#246b52;white-space:nowrap;font-weight:700}
