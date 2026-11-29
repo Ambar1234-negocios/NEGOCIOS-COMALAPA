@@ -178,8 +178,8 @@ const generales={servicios:(d.servicios||[]).filter(s=>s?.tipo!=='evento')};camp
 lectoresGestion.push(()=>d.servicios=[...tarjetas,...generales.servicios]);return;
 }
 
-const originalTipo=d.tipoCatalogo||'',clon=structuredClone(d.servicios||[]),tipo={valor:['dental','servicios'].includes(originalTipo)?originalTipo:'normal'};
-const elegir=campoGestion(z,tipo,'valor','Presentación del perfil','text',[['normal','Perfil habitual'],['dental','Consultorio dental · tratamientos y citas'],['servicios','Servicios profesionales · tarjetas y presupuestos']]);
+const originalTipo=d.tipoCatalogo||'',clon=structuredClone(d.servicios||[]),tipo={valor:['dental','servicios','optica'].includes(originalTipo)?originalTipo:'normal'};
+const elegir=campoGestion(z,tipo,'valor','Presentación del perfil','text',[['normal','Perfil habitual'],['dental','Consultorio dental · tratamientos y citas'],['servicios','Servicios profesionales · tarjetas y presupuestos'],['optica','Servicios y tratamientos · tarjetas y consultas']]);
 const normal=nodo('div'),especial=nodo('section');z.append(normal,especial);campoGestion(especial,d,'horario','Horario de atención y citas especiales','textarea');
 const texto={valor:clon.map(s=>typeof s==='string'?s:ServiciosExhibicion.nombre(s)).join('\n')};campoGestion(normal,texto,'valor','Servicios · uno por renglón','textarea');
 const grupos={tratamientos:clon.filter(s=>typeof s==='string'||!s.tipo||s.tipo==='tratamiento').map(s=>typeof s==='string'?{nombre:s}:s),consejos:clon.filter(s=>s.tipo==='consejo'),profesionales:clon.filter(s=>s.tipo==='profesional')};
@@ -190,7 +190,7 @@ const consejos=lista('consejos','Consejo','consejo',[['nombre','Título del cons
 const profesionales=lista('profesionales','Profesional','profesional',[['nombre','Nombre del profesional'],['descripcion','Formación y atención'],['institucion','Institución educativa'],['cedula','Cédula profesional']]);
 function mostrarTipo(){normal.hidden=tipo.valor!=='normal';especial.hidden=tipo.valor==='normal';}
 elegir.onchange=()=>{tipo.valor=elegir.value;mostrarTipo();};mostrarTipo();
-lectoresGestion.push(()=>{d.tipoCatalogo=tipo.valor!=='normal'?tipo.valor:['dental','servicios'].includes(originalTipo)?'':originalTipo;d.servicios=tipo.valor!=='normal'?[...tratamientos(),...consejos(),...profesionales()]:texto.valor.split('\n').map(x=>x.trim()).filter(Boolean);});
+lectoresGestion.push(()=>{d.tipoCatalogo=tipo.valor!=='normal'?tipo.valor:['dental','servicios','optica'].includes(originalTipo)?'':originalTipo;d.servicios=tipo.valor!=='normal'?[...tratamientos(),...consejos(),...profesionales()]:texto.valor.split('\n').map(x=>x.trim()).filter(Boolean);});
 const preview=nodo('button','👁️ Ver vista previa del perfil','secundario');preview.type='button';preview.onclick=()=>{try{for(const leer of lectoresGestion)leer();const vista=el('preview-gestion');vista.className='preview-gestion dental-vista-previa';vista.innerHTML='';vista.append(nodo('h3',d.nombre||'Consultorio dental'));const info=nodo('p',d.descripcion||'');vista.append(info);vista.insertAdjacentHTML('beforeend',ConsultoriosExhibicion.renderizar(d));vista.append(nodo('p',d.direccion||''),nodo('p',d.horario||''));vista.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){aviso(e.message);}};especial.append(preview);
 }
 
