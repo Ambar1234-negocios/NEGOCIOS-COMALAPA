@@ -41,9 +41,12 @@ function pintarServiciosMenu() {
   function actualizar() {
    const cambio = fotosServiciosMenu.get(indice);
    const src = cambio ? cambio.previa || fotoServicioMenu(cambio.foto) : fotoServicioMenu(servicio.foto);
-   img.hidden = !src; if (src) img.src = src; else img.removeAttribute('src');
-   sinFoto.hidden = !!src; quitar.disabled = !src;
-   estado.textContent = cambio ? (src ? 'Foto lista para publicar.' : 'Se quitará la foto al publicar.') : '';
+   const logo = fila.slug === 'clinica-de-terapia-fisica' ? fotoServicioMenu(fila.original.logo || fila.borrador.logo) : '';
+   const visible = src || logo;
+   img.hidden = !visible; if (visible) img.src = visible; else img.removeAttribute('src');
+   img.alt = src ? 'Foto de ' + titulo : 'Logo de ' + fila.original.nombre;
+   sinFoto.hidden = !!visible; sinFoto.textContent = 'Sin foto'; quitar.disabled = !src;
+   estado.textContent = cambio ? (src ? 'Foto lista para publicar.' : 'Se quitará la foto al publicar.') : (!src && logo ? 'Se muestra el logo del negocio.' : '');
    label.textContent = src ? 'Cambiar foto' : 'Subir foto';
   }
   img.onerror = () => {img.hidden = true; sinFoto.hidden = false; sinFoto.textContent = 'No se pudo mostrar la foto.';};
