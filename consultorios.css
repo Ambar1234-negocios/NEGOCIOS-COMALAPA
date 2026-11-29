@@ -5,3 +5,7 @@
 
 /* Solo eventos de Cueto Sax: mostrar cada foto completa en su proporción original. */
 .cueto-sax-eventos .dental-tarjeta > img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:10px}
+
+/* Clínica de terapia física: proporción original, sin recortes. */
+.terapia-fisica-fotos .dental-tarjeta > img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:10px}
+.terapia-fisica-fotos .dental-grid{align-items:start}
