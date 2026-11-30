@@ -82,6 +82,16 @@
       const paqueteria=document.createElement('div');paqueteria.className='mandaditos-acceso paqueteria-acceso';
       const infoPaquete=document.createElement('div');const tituloPaquete=document.createElement('h2');tituloPaquete.textContent='Paquetería y envíos';const detallePaquete=document.createElement('p');detallePaquete.textContent='Recogida en Comalapa para envío desde Comitán y traslado de paquetes recibidos en Comitán hacia Comalapa. Consulta cobertura con el encargado.';infoPaquete.append(tituloPaquete,detallePaquete);
       const botonPaquete=document.createElement('button');botonPaquete.type='button';botonPaquete.className='mandaditos-boton';botonPaquete.textContent='Solicitar paquetería';botonPaquete.onclick=()=>window.ServiciosPedidos.abrir('paqueteria',api.actual.paqueteria.numero,'Paquetería',botonPaquete);paqueteria.append(infoPaquete,botonPaquete);zona.append(paqueteria);
+      const usa=document.createElement('div');usa.className='mandaditos-acceso paqueteria-acceso';
+      const infoUsa=document.createElement('div');
+      const tituloUsa=document.createElement('h2');tituloUsa.textContent='📦 Paquetes de Estados Unidos';
+      const detalleUsa=document.createElement('p');detalleUsa.textContent='¿Quieres recibir cajas o paquetes de Estados Unidos en Comalapa? Consulta cómo funciona el servicio.';
+      infoUsa.append(tituloUsa,detalleUsa);
+      const botonUsa=document.createElement('a');botonUsa.className='mandaditos-boton';
+      botonUsa.textContent='Solicitar información por WhatsApp';
+      botonUsa.href='https://wa.me/529631865470?text='+encodeURIComponent('Hola, me gustaría recibir información sobre el envío de cajas o paquetes desde Estados Unidos a Frontera Comalapa. ¿Me pueden explicar cómo funciona el servicio?');
+      botonUsa.target='_blank';botonUsa.rel='noopener noreferrer';
+      usa.append(infoUsa,botonUsa);zona.append(usa);
       const activos=Object.entries(plataformas).filter(([k])=>api.actual[k].activo);
       if(activos.length) {
         const titulo=document.createElement('h2');titulo.textContent='Compras en línea por encargo';
