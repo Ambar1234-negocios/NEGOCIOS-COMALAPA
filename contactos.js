@@ -84,7 +84,7 @@
       const botonPaquete=document.createElement('a');botonPaquete.className='mandaditos-boton';botonPaquete.textContent='Clic aquí para solicitar información';const numeroPaquete=numero(api.actual.paqueteria.numero);if(numeroPaquete){botonPaquete.href='https://wa.me/'+numeroPaquete+'?text='+encodeURIComponent('Hola, me gustaría recibir información sobre el servicio de envío y recepción de paquetes dentro de México.');botonPaquete.target='_blank';botonPaquete.rel='noopener noreferrer';}else{botonPaquete.setAttribute('aria-disabled','true');botonPaquete.textContent='Contacto por confirmar';}paqueteria.append(infoPaquete,botonPaquete);zona.append(paqueteria);
       const usa=document.createElement('div');usa.className='mandaditos-acceso paqueteria-acceso';
       const infoUsa=document.createElement('div');
-      const tituloUsa=document.createElement('h2');tituloUsa.textContent='📦 Paquetes de Estados Unidos';
+      const tituloUsa=document.createElement('h2');tituloUsa.textContent='📦 Paquetes de Estados Unidos 🇺🇸';
       const detalleUsa=document.createElement('p');detalleUsa.textContent='¿Quieres recibir cajas o paquetes de Estados Unidos en Comalapa? Consulta cómo funciona el servicio.';
       infoUsa.append(tituloUsa,detalleUsa);
       const botonUsa=document.createElement('a');botonUsa.className='mandaditos-boton';
