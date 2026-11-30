@@ -80,34 +80,34 @@
       const compraLocal = document.getElementById('demo-compras-local');
       if (compraLocal) servicio.after(compraLocal);
       const paqueteria=document.createElement('div');paqueteria.className='mandaditos-acceso paqueteria-acceso';
-      const infoPaquete=document.createElement('div');const tituloPaquete=document.createElement('h2');tituloPaquete.textContent='Paquetería y envíos';const detallePaquete=document.createElement('p');detallePaquete.textContent='Recogida en Comalapa para envío desde Comitán y traslado de paquetes recibidos en Comitán hacia Comalapa. Consulta cobertura con el encargado.';infoPaquete.append(tituloPaquete,detallePaquete);
-      const botonPaquete=document.createElement('button');botonPaquete.type='button';botonPaquete.className='mandaditos-boton';botonPaquete.textContent='Solicitar paquetería';botonPaquete.onclick=()=>window.ServiciosPedidos.abrir('paqueteria',api.actual.paqueteria.numero,'Paquetería',botonPaquete);paqueteria.append(infoPaquete,botonPaquete);zona.append(paqueteria);
+      const infoPaquete=document.createElement('div');const tituloPaquete=document.createElement('h2');tituloPaquete.textContent='📦 Paquetería nacional';const detallePaquete=document.createElement('p');detallePaquete.textContent='Envío de paquetes a diferentes ciudades de México y recogida de paquetes en Comitán para su traslado a Comalapa.';infoPaquete.append(tituloPaquete,detallePaquete);
+      const botonPaquete=document.createElement('a');botonPaquete.className='mandaditos-boton';botonPaquete.textContent='Clic aquí para solicitar información';const numeroPaquete=numero(api.actual.paqueteria.numero);if(numeroPaquete){botonPaquete.href='https://wa.me/'+numeroPaquete+'?text='+encodeURIComponent('Hola, me gustaría recibir información sobre el servicio de envío y recepción de paquetes dentro de México.');botonPaquete.target='_blank';botonPaquete.rel='noopener noreferrer';}else{botonPaquete.setAttribute('aria-disabled','true');botonPaquete.textContent='Contacto por confirmar';}paqueteria.append(infoPaquete,botonPaquete);zona.append(paqueteria);
       const usa=document.createElement('div');usa.className='mandaditos-acceso paqueteria-acceso';
       const infoUsa=document.createElement('div');
       const tituloUsa=document.createElement('h2');tituloUsa.textContent='📦 Paquetes de Estados Unidos';
       const detalleUsa=document.createElement('p');detalleUsa.textContent='¿Quieres recibir cajas o paquetes de Estados Unidos en Comalapa? Consulta cómo funciona el servicio.';
       infoUsa.append(tituloUsa,detalleUsa);
       const botonUsa=document.createElement('a');botonUsa.className='mandaditos-boton';
-      botonUsa.textContent='Solicitar información por WhatsApp';
+      botonUsa.textContent='Clic aquí para solicitar información';
       botonUsa.href='https://wa.me/529631865470?text='+encodeURIComponent('Hola, me gustaría recibir información sobre el envío de cajas o paquetes desde Estados Unidos a Frontera Comalapa. ¿Me pueden explicar cómo funciona el servicio?');
       botonUsa.target='_blank';botonUsa.rel='noopener noreferrer';
       usa.append(infoUsa,botonUsa);zona.append(usa);
       const activos=Object.entries(plataformas).filter(([k])=>api.actual[k].activo);
       if(activos.length) {
         const titulo=document.createElement('h2');titulo.textContent='Compras en línea por encargo';
-        const ayuda=document.createElement('p');ayuda.textContent='Comparte el producto por WhatsApp para consultar el costo y la entrega.';
+        const ayuda=document.createElement('p');ayuda.textContent='Selecciona la tienda donde quieres comprar y consulta el costo y la entrega.';
         const grid=document.createElement('div');grid.className='compras-grid';
         for(const [k] of activos) {
           const nombre=api.actual[k].nombre;
           const a=document.createElement('a');a.className='compra-boton compra-'+k;
           a.style.background=api.actual[k].color;a.style.color=colorTexto(api.actual[k].color);
           if(k==='tiktok'&&(nombre!==plataformas[k]||api.actual[k].color!==colores[k]))a.style.boxShadow='none';
-          const mensaje=`Hola, me gustaría solicitar una compra de ${nombre}. Te comparto el enlace o una captura del producto para que me confirmes el costo y la entrega.\n\nProducto o enlace:\nCantidad:\nTalla o color (si aplica):`;
+          const mensaje=`Hola, me gustaría cotizar un pedido de ${nombre}. ¿Me pueden proporcionar información sobre el costo y la entrega?`;
           a.href=`https://wa.me/${api.actual[k].numero}?text=${encodeURIComponent(mensaje)}`;
           a.target='_blank';a.rel='noopener noreferrer';
-          a.addEventListener('click',e=>{if(window.ServiciosPedidos){e.preventDefault();window.ServiciosPedidos.abrir('compra',api.actual[k].numero,nombre,a);}});
+
           const marca=document.createElement('strong');marca.textContent=nombre;
-          const accion=document.createElement('small');accion.textContent='Solicitar por WhatsApp';
+          const accion=document.createElement('small');accion.textContent='Solicitar información';
           a.append(marca,accion);grid.append(a);
         }
         const plataformasZona=document.createElement('div');plataformasZona.className='compras-plataformas';plataformasZona.append(titulo,ayuda,grid);zona.append(plataformasZona);
