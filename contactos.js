@@ -79,10 +79,10 @@
       informacion.append(encabezado,descripcion);servicio.append(informacion,acciones);zona.append(servicio);zona.hidden=false;
       const compraLocal = document.getElementById('demo-compras-local');
       if (compraLocal) servicio.after(compraLocal);
-      const paqueteria=document.createElement('div');paqueteria.className='mandaditos-acceso paqueteria-acceso';
+      const paqueteria=document.createElement('div');paqueteria.className='mandaditos-acceso paqueteria-acceso';paqueteria.id='paqueteria';paqueteria.style.scrollMarginTop='100px';
       const infoPaquete=document.createElement('div');const tituloPaquete=document.createElement('h2');tituloPaquete.textContent='📦 Paquetería nacional';const detallePaquete=document.createElement('p');detallePaquete.textContent='Envío de paquetes a diferentes ciudades de México y recogida de paquetes en Comitán para su traslado a Comalapa.';infoPaquete.append(tituloPaquete,detallePaquete);
       const botonPaquete=document.createElement('a');botonPaquete.className='mandaditos-boton';botonPaquete.textContent='Clic aquí para solicitar información';const numeroPaquete=numero(api.actual.paqueteria.numero);if(numeroPaquete){botonPaquete.href='https://wa.me/'+numeroPaquete+'?text='+encodeURIComponent('Hola, me gustaría recibir información sobre el servicio de envío y recepción de paquetes dentro de México.');botonPaquete.target='_blank';botonPaquete.rel='noopener noreferrer';}else{botonPaquete.setAttribute('aria-disabled','true');botonPaquete.textContent='Contacto por confirmar';}paqueteria.append(infoPaquete,botonPaquete);zona.append(paqueteria);
-      const usa=document.createElement('div');usa.className='mandaditos-acceso paqueteria-acceso';
+      const usa=document.createElement('div');usa.className='mandaditos-acceso paqueteria-acceso';usa.id='paquetes-usa';
       const infoUsa=document.createElement('div');
       const tituloUsa=document.createElement('h2');tituloUsa.textContent='📦 Paquetes de Estados Unidos 🇺🇸';
       const detalleUsa=document.createElement('p');detalleUsa.textContent='¿Quieres recibir cajas o paquetes de Estados Unidos en Comalapa? Consulta cómo funciona el servicio.';
@@ -110,7 +110,7 @@
           const accion=document.createElement('small');accion.textContent='Solicitar información';
           a.append(marca,accion);grid.append(a);
         }
-        const plataformasZona=document.createElement('div');plataformasZona.className='compras-plataformas';plataformasZona.append(titulo,ayuda,grid);zona.append(plataformasZona);
+        const plataformasZona=document.createElement('div');plataformasZona.className='compras-plataformas';plataformasZona.id='compras-en-linea';plataformasZona.append(titulo,ayuda,grid);zona.append(plataformasZona);
       }
     }
     const form=document.getElementById('form-contactos');if(!form)return;
