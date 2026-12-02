@@ -619,6 +619,7 @@
 
     let pausa=false;
     let raf=0,ultimo=0,anchoCiclo=0;
+    const visible=()=>{const r=fila.getBoundingClientRect();return fila.isConnected&&r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth&&fila.checkVisibility?.({checkVisibilityCSS:true})!==false;};
     let inicioAleatorio=0;
     if(items.length>1){
       if(globalThis.crypto?.getRandomValues){
@@ -638,7 +639,8 @@
     const animar=tiempo=>{
       if(!ultimo)ultimo=tiempo;
       const dt=Math.min(50,tiempo-ultimo);ultimo=tiempo;
-      if(!pausa&&!document.hidden&&anchoCiclo>0){
+      if(!fila.isConnected)return;
+      if(!pausa&&!document.hidden&&visible()&&anchoCiclo>0){
         fila.scrollLeft+=dt*0.070;
         if(fila.scrollLeft>=anchoCiclo)fila.scrollLeft-=anchoCiclo;
       }
