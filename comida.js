@@ -586,7 +586,7 @@
     const fotos=document.querySelectorAll('.comida-menu img[data-foto-menu]');
     const cargar=img=>{if(!img.dataset.fotoMenu)return;img.loading='eager';img.decoding='async';img.src=img.dataset.fotoMenu;delete img.dataset.fotoMenu;};
     if('IntersectionObserver' in window){
-      observadorFotosMenu=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0){cargar(entry.target);observer.unobserve(entry.target);}}},{threshold:0,rootMargin:'100px 0px'});
+      observadorFotosMenu=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting){cargar(entry.target);observer.unobserve(entry.target);}}},{threshold:0,rootMargin:'100px 0px'});
       fotos.forEach(img=>observadorFotosMenu.observe(img));
     }else fotos.forEach(img=>{img.loading='lazy';img.src=img.dataset.fotoMenu;delete img.dataset.fotoMenu;});
     negocioVisible=n;
@@ -630,7 +630,7 @@
 
     const cargarFoto=tarjeta=>{const img=tarjeta.querySelector('img[data-foto-carrusel]');if(!img)return;img.loading='eager';img.decoding='async';img.src=img.dataset.fotoCarrusel;delete img.dataset.fotoCarrusel;};
     if('IntersectionObserver' in window){
-      observadorFotosCarrusel=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0){cargarFoto(entry.target);observer.unobserve(entry.target);}}},{threshold:0});
+      observadorFotosCarrusel=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting){cargarFoto(entry.target);observer.unobserve(entry.target);}}},{threshold:0});
       track.querySelectorAll('a').forEach(t=>observadorFotosCarrusel.observe(t));
     }else{
       track.querySelectorAll('img[data-foto-carrusel]').forEach(img=>{img.loading='lazy';img.src=img.dataset.fotoCarrusel;delete img.dataset.fotoCarrusel;});
