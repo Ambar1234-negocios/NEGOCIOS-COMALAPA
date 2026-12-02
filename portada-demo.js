@@ -131,7 +131,11 @@
   online?.addEventListener('click', () => openPurchase('Compra en línea'));
 
   const grid = root.querySelector('.demo-products');
+  const cargarFotoTendencia=tarjeta=>{const img=tarjeta.querySelector('img[data-foto-tendencia]');if(!img)return;img.loading='eager';img.decoding='async';img.src=img.dataset.fotoTendencia;delete img.dataset.fotoTendencia;};
+  const observadorTendencias='IntersectionObserver' in window?new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0){cargarFotoTendencia(entry.target);observer.unobserve(entry.target);}}},{threshold:0}):null;
   function renderTrends(products) {
+    observadorTendencias?.disconnect();
+    grid.replaceChildren();
     if (staging) orderProducts(products);
     grid.closest('section').hidden = !products.length;
     products.concat(products).forEach((product, index) => {
@@ -139,9 +143,11 @@
       const illustration = card.querySelector('.demo-illustration');
       if (product.photo) {
         const image = document.createElement('img');
-        image.src = product.photo;
         image.alt = '';
         image.loading = 'lazy';
+        image.decoding = 'async';
+        if(observadorTendencias) image.dataset.fotoTendencia=product.photo;
+        else image.src=product.photo;
         illustration.replaceChildren(image);
       } else {
         illustration.querySelector('span').textContent = product.icon;
@@ -184,7 +190,9 @@
           (product.demo ? '. Ejemplo visual. La disponibilidad y el precio no están confirmados.' : '.');
         openDialog(product.name + (product.demo ? ' · DEMO' : ''), detail);
       });
+      const elemento=card.firstElementChild;
       grid.append(card);
+      if(product.photo)observadorTendencias?.observe(elemento);
     });
   }
 
