@@ -132,7 +132,7 @@
 
   const grid = root.querySelector('.demo-products');
   const cargarFotoTendencia=tarjeta=>{const img=tarjeta.querySelector('img[data-foto-tendencia]');if(!img)return;img.loading='eager';img.decoding='async';img.src=img.dataset.fotoTendencia;delete img.dataset.fotoTendencia;};
-  const observadorTendencias='IntersectionObserver' in window?new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0){cargarFotoTendencia(entry.target);observer.unobserve(entry.target);}}},{threshold:0}):null;
+  const observadorTendencias='IntersectionObserver' in window?new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting){cargarFotoTendencia(entry.target);observer.unobserve(entry.target);}}},{threshold:0}):null;
   function renderTrends(products) {
     observadorTendencias?.disconnect();
     grid.replaceChildren();
