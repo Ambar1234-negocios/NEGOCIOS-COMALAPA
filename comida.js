@@ -593,7 +593,9 @@
       if(b.dataset.agregarProducto){const p=productos(n).find(p=>p.id===b.dataset.agregarProducto);if(p)configurar(n,p,b);}
     });
   }
+  let observadorFotosCarrusel;
   function carrusel(lista) {
+    observadorFotosCarrusel?.disconnect();
     window.MejorasExhibicion?.ofertas(lista);
     window.__listaOfertasProductos=lista;
     const seccion=document.getElementById('comida-inicio');if(!seccion)return;
@@ -602,7 +604,7 @@
       .map(n=>productos(n).filter(p=>n.slug==='restaurante-shangai'?p.enCarrusel===true:p.enCarrusel!==false).map(p=>({n,p})));
     const items=[];for(let i=0;grupos.some(g=>g[i]);i++)grupos.forEach(g=>{if(g[i])items.push(g[i]);});
     seccion.hidden=!items.length;if(!items.length)return;
-    const tarjetas=items.map(({n,p})=>`<a href="?negocio=${encodeURIComponent(n.slug)}&producto=${encodeURIComponent(p.id)}" class="comida-producto comida-carrusel-producto" data-slug="${escapar(n.slug)}" data-producto="${escapar(p.id)}">${foto(p,n)}<strong>${escapar(p.nombre)}</strong><span>${escapar(n.nombre)} · ${dinero(Math.round(p.precio*100))}</span></a>`).join('');
+    const tarjetas=items.map(({n,p})=>`<a href="?negocio=${encodeURIComponent(n.slug)}&producto=${encodeURIComponent(p.id)}" class="comida-producto comida-carrusel-producto" data-slug="${escapar(n.slug)}" data-producto="${escapar(p.id)}">${foto(p,n).replace(/(<img\b[^>]*?)\bsrc=/i,'$1data-foto-carrusel=')}<strong>${escapar(p.nombre)}</strong><span>${escapar(n.nombre)} · ${dinero(Math.round(p.precio*100))}</span></a>`).join('');
     seccion.innerHTML=`<div class="comida-cabecera"><div><h2>¿Qué se te antoja hoy?</h2><p>Descubre el menú de los negocios de aquí.</p></div></div><div class="comida-carrusel" aria-label="Productos de negocios de comida"><div class="comida-carrusel-track">${tarjetas}${tarjetas}</div></div>`;
 
     const fila=seccion.querySelector('.comida-carrusel');
@@ -617,6 +619,13 @@
       });
     });
 
+    const cargarFoto=tarjeta=>{const img=tarjeta.querySelector('img[data-foto-carrusel]');if(!img)return;img.loading='eager';img.decoding='async';img.src=img.dataset.fotoCarrusel;delete img.dataset.fotoCarrusel;};
+    if('IntersectionObserver' in window){
+      observadorFotosCarrusel=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0){cargarFoto(entry.target);observer.unobserve(entry.target);}}},{threshold:0});
+      track.querySelectorAll('a').forEach(t=>observadorFotosCarrusel.observe(t));
+    }else{
+      track.querySelectorAll('img[data-foto-carrusel]').forEach(img=>{img.loading='lazy';img.src=img.dataset.fotoCarrusel;delete img.dataset.fotoCarrusel;});
+    }
     let pausa=false;
     let raf=0,ultimo=0,anchoCiclo=0;
     const visible=()=>{const r=fila.getBoundingClientRect();return fila.isConnected&&r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth&&fila.checkVisibility?.({checkVisibilityCSS:true})!==false;};
