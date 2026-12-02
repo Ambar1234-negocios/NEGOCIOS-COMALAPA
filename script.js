@@ -451,6 +451,7 @@ function construirURL(parametros = {}) {
 }
 
 function mostrarInicio(opciones = {}) {
+  document.documentElement.classList.remove("perfil-carga-directa");
   const { actualizarHistorial = true, desplazar = true } = opciones;
   const titulo = document.getElementById("titulo-categoria");
   const lista = document.getElementById("lista-negocios");
@@ -515,6 +516,7 @@ function mostrarCategoria(categoria, opciones = {}) {
   const lista = document.getElementById("lista-negocios");
 
   if (!negocios[categoria]) return;
+  document.documentElement.classList.remove("perfil-carga-directa");
 
   titulo.style.display = "block";
   titulo.textContent = categoria === "bienesraices" ? "Casas y terrenos" : "Negocios de " + (categoriasNombres[categoria] || categoria.toUpperCase());
@@ -590,6 +592,7 @@ function buscarNegocios(opciones = {}) {
     return;
   }
 
+  document.documentElement.classList.remove("perfil-carga-directa");
   titulo.style.display = "block";
   titulo.textContent =
     resultados.length === 1
@@ -849,7 +852,7 @@ function verPerfil(categoria, index, opciones = {}) {
     <h4>${negocio.tipoCatalogo === "artista" ? "Portafolio de presentaciones" : "📷 Galería"}</h4>
     <div class="galeria-grid">
       ${negocio.galeria.map((foto, i) => `
-        <img src="${foto}" alt="${escapar(negocio.nombre)}" onclick="abrirLightbox('${categoria}', ${index}, ${i})">
+        <img src="${foto}" alt="${escapar(negocio.nombre)}" loading="lazy" decoding="async" onclick="abrirLightbox('${categoria}', ${index}, ${i})">
       `).join("")}
     </div>
   </section>
@@ -933,7 +936,7 @@ function verPerfil(categoria, index, opciones = {}) {
     const tarjeta=opciones.productoId?Array.from(document.querySelectorAll('.perfil-oficial [data-producto-id]')).find(el=>el.dataset.productoId===opciones.productoId):null;
     if(tarjeta){for(let padre=tarjeta.parentElement;padre;padre=padre.parentElement)if(padre.tagName==='DETAILS')padre.open=true;}
     const destino=tarjeta||document.querySelector('.perfil-negocio');
-    destino?.scrollIntoView({behavior:'smooth',block:tarjeta?'center':'start'});
+    destino?.scrollIntoView({behavior:document.documentElement.classList.contains("perfil-carga-directa")?"instant":"smooth",block:tarjeta?'center':'start'});
     if(tarjeta){tarjeta.classList.add('comida-producto-destacado');setTimeout(()=>tarjeta.classList.remove('comida-producto-destacado'),2400);}
   }, 100);
 }
