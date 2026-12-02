@@ -194,7 +194,8 @@
 
 
   function tarjetasProductos(n, lista) {
-    return lista.map(p=>`<article class="comida-producto" data-producto-id="${escapar(p.id)}">${p.fichaAvanzada?.activa && fotosCatalogo(p).length ? '' : imagen(p.foto) ? `<button type="button" class="comida-ampliar" data-ver-producto="${escapar(p.id)}" aria-label="Ampliar foto de ${escapar(p.nombre)}">${foto(p,n)}<span>Ver foto e información</span></button>` : foto(p,n)}<h5>${escapar(p.nombre)}</h5>${etiquetas(p)}${n.tipoCatalogo === 'carta' && p.ingredientes ? `<p>${escapar(p.ingredientes)}</p>` : ''}${n.slug==="coma-quecas"&&p.precioPendiente===true&&p.precio===0?'<p>Precio por confirmar</p>':`<p>${dinero(Math.round(p.precio*100))}</p>`}${p.fichaAvanzada?.activa ? window.FichaAvanzada.html(p,imagen) : ''}${digital(n)?`<p class="digital-condiciones">${escapar(condiciones(p))}</p>`:""}${p.soloInformativo===true?'<p class="pedido-checkout-nota">Carta informativa · Sin pedido desde la plataforma</p>':`<button type="button" data-agregar-producto="${escapar(p.id)}">Agregar al pedido</button>`}</article>`).join('');
+    const fotoTarjeta=(p,n)=>foto(p,n).replace(/(<img\b[^>]*?)\bsrc=/i,'$1data-foto-menu=');
+    return lista.map(p=>`<article class="comida-producto" data-producto-id="${escapar(p.id)}">${p.fichaAvanzada?.activa && fotosCatalogo(p).length ? '' : imagen(p.foto) ? `<button type="button" class="comida-ampliar" data-ver-producto="${escapar(p.id)}" aria-label="Ampliar foto de ${escapar(p.nombre)}">${fotoTarjeta(p,n)}<span>Ver foto e información</span></button>` : fotoTarjeta(p,n)}<h5>${escapar(p.nombre)}</h5>${etiquetas(p)}${n.tipoCatalogo === 'carta' && p.ingredientes ? `<p>${escapar(p.ingredientes)}</p>` : ''}${n.slug==="coma-quecas"&&p.precioPendiente===true&&p.precio===0?'<p>Precio por confirmar</p>':`<p>${dinero(Math.round(p.precio*100))}</p>`}${p.fichaAvanzada?.activa ? window.FichaAvanzada.html(p,imagen) : ''}${digital(n)?`<p class="digital-condiciones">${escapar(condiciones(p))}</p>`:""}${p.soloInformativo===true?'<p class="pedido-checkout-nota">Carta informativa · Sin pedido desde la plataforma</p>':`<button type="button" data-agregar-producto="${escapar(p.id)}">Agregar al pedido</button>`}</article>`).join('');
   }
 
   function seccionMenu(n, nombre, contenido, cantidad) {
@@ -579,7 +580,15 @@
     dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
     document.body.append(dialog);dialog.showModal();document.body.style.overflow='hidden';
   }
+  let observadorFotosMenu;
   function conectar(n) {
+    observadorFotosMenu?.disconnect();
+    const fotos=document.querySelectorAll('.comida-menu img[data-foto-menu]');
+    const cargar=img=>{if(!img.dataset.fotoMenu)return;img.loading='eager';img.decoding='async';img.src=img.dataset.fotoMenu;delete img.dataset.fotoMenu;};
+    if('IntersectionObserver' in window){
+      observadorFotosMenu=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0){cargar(entry.target);observer.unobserve(entry.target);}}},{threshold:0,rootMargin:'100px 0px'});
+      fotos.forEach(img=>observadorFotosMenu.observe(img));
+    }else fotos.forEach(img=>{img.loading='lazy';img.src=img.dataset.fotoMenu;delete img.dataset.fotoMenu;});
     negocioVisible=n;
     window.MejorasExhibicion?.perfil(n);
     const el=document.querySelector('.comida-menu');pintarPedido();if(!el)return;
