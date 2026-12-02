@@ -215,11 +215,12 @@
 
   let trendFrame;
   let trendPosition = 0;
+  const trendVisible=()=>{const r=grid.getBoundingClientRect();return grid.isConnected&&r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth&&grid.checkVisibility?.({checkVisibilityCSS:true})!==false;};
   function moveTrends(time) {
     const elapsed = Math.min(time - (trendFrame ?? time), 50);
     trendFrame = time;
     const copy = grid.querySelector('.demo-repeat');
-    if (copy && !document.hidden && !reducedMotion.matches && !modal.open &&
+    if (copy && !document.hidden && trendVisible() && !reducedMotion.matches && !modal.open &&
         !grid.matches('.demo-expanded, :active')) {
       const width = copy.offsetLeft - grid.firstElementChild.offsetLeft;
       if (width > grid.clientWidth) {
