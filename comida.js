@@ -204,7 +204,7 @@
 
   function tarjetasProductos(n, lista) {
     const fotoTarjeta=(p,n)=>foto(p,n).replace(/(<img\b[^>]*?)\bsrc=/i,'$1data-foto-menu=');
-    return lista.map(p=>`<article class="comida-producto" data-producto-id="${escapar(p.id)}">${p.fichaAvanzada?.activa && fotosCatalogo(p).length ? '' : imagen(p.foto) ? `<button type="button" class="comida-ampliar" data-ver-producto="${escapar(p.id)}" aria-label="Ampliar foto de ${escapar(p.nombre)}">${fotoTarjeta(p,n)}<span>Ver foto e información</span></button>` : fotoTarjeta(p,n)}<h5>${escapar(p.nombre)}</h5>${etiquetas(p)}${n.tipoCatalogo === 'carta' && p.ingredientes ? `<p>${escapar(p.ingredientes)}</p>` : ''}${n.slug==="coma-quecas"&&p.precioPendiente===true&&p.precio===0?'<p>Precio por confirmar</p>':`<p>${dinero(Math.round(p.precio*100))}</p>`}${p.fichaAvanzada?.activa ? window.FichaAvanzada.html(p,imagen) : ''}${digital(n)?`<p class="digital-condiciones">${escapar(condiciones(p))}</p>`:""}${p.soloInformativo===true?'<p class="pedido-checkout-nota">Carta informativa · Sin pedido desde la plataforma</p>':`<button type="button" data-agregar-producto="${escapar(p.id)}">Agregar al pedido</button>`}</article>`).join('');
+    return lista.map(p=>`<article class="comida-producto" data-producto-id="${escapar(p.id)}">${p.fichaAvanzada?.activa && fotosCatalogo(p).length ? '' : imagen(p.foto) ? `<button type="button" class="comida-ampliar" data-ver-producto="${escapar(p.id)}" aria-label="Ampliar foto de ${escapar(p.nombre)}">${fotoTarjeta(p,n)}<span>Ver foto e información</span></button>` : fotoTarjeta(p,n)}<h5>${escapar(p.nombre)}</h5>${etiquetas(p)}${n.tipoCatalogo === 'carta' && p.ingredientes ? `<p>${escapar(p.ingredientes)}</p>` : ''}${["coma-quecas","la-receta-de-mama"].includes(n.slug)&&p.precioPendiente===true&&p.precio===0?'<p>Precio por confirmar</p>':`<p>${dinero(Math.round(p.precio*100))}</p>`}${p.fichaAvanzada?.activa ? window.FichaAvanzada.html(p,imagen) : ''}${digital(n)?`<p class="digital-condiciones">${escapar(condiciones(p))}</p>`:""}${p.soloInformativo===true?'<p class="pedido-checkout-nota">Carta informativa · Sin pedido desde la plataforma</p>':`<button type="button" data-agregar-producto="${escapar(p.id)}">Agregar al pedido</button>`}</article>`).join('');
   }
 
   function seccionMenu(n, nombre, contenido, cantidad) {
@@ -575,7 +575,7 @@
     dialog.querySelector('h2').textContent=p.nombre;
     const img=dialog.querySelector('img');img.src=imagen(p.foto);img.alt=p.nombre;
     img.addEventListener('error',()=>{img.hidden=true;const aviso=document.createElement('p');aviso.textContent='No se pudo cargar la foto.';img.after(aviso);});
-    dialog.querySelector('.comida-visor-precio').textContent=dinero(Math.round(p.precio*100));
+    dialog.querySelector('.comida-visor-precio').textContent=p.precioPendiente===true&&p.precio===0?'Precio por confirmar':dinero(Math.round(p.precio*100));
     if(esDigital) dialog.insertAdjacentHTML('beforeend', informacionDigital(p));
     const ingredientes=typeof p.ingredientes==='string'?p.ingredientes.trim():'';
     if(ingredientes){
