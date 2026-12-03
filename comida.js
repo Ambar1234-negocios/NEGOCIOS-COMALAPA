@@ -77,7 +77,7 @@
     return (p.fichaAvanzada?.fotos?.length?p.fichaAvanzada.fotos:(p.foto?[p.foto]:[])).map(imagen).filter(Boolean).slice(0,4);
   }
   const perfumeMixto=n=>n.slug==='tu-perfumearabe';
-  const consultaEtiqueta=(n,p)=>perfumeMixto(n)&&p.seccion==='Perfumes árabes y de diseñador'?'Consultar precio':'Consultar precio y talla';
+  const consultaEtiqueta=(n,p)=>perfumeMixto(n)&&['Perfumes árabes y de diseñador','Gorras New Era originales','Gorras de importación G5'].includes(p.seccion)?'Consultar precio':'Consultar precio y talla';
   function consultaCatalogo(n,p) {
     const numero=String(n.whatsapp||n.telefono||'').replace(/\D/g,''),telefono=numero.length===10?'52'+numero:numero;
     const mensaje='Hola, quiero información sobre '+p.nombre+' de '+n.nombre+'. '+(consultaEtiqueta(n,p)==='Consultar precio'?'¿Qué precio tiene disponible?':'¿Qué precio y talla tiene disponible?');
