@@ -1364,7 +1364,10 @@ function actualizarOfertasDestacadas(){
     try{if(listaPromocionesActual.length)sessionStorage.setItem('exhibicionPrimeraPromo',listaPromocionesActual[0].slug);}catch{}
   }
   detenerCarruselDestacados();
-  carrusel.innerHTML=listaPromocionesActual.length?listaPromocionesActual.map(x=>x.html).join(''):[1,2,3,4].map(crearDestacadoProximamente).join('');
+  const seccion=carrusel.closest('.destacados');
+  if(seccion)seccion.hidden=!listaPromocionesActual.length;
+  carrusel.innerHTML=listaPromocionesActual.map(x=>x.html).join('');
+  if(!listaPromocionesActual.length){const boton=carrusel.parentElement.querySelector('.promociones-ver-todas');if(boton)boton.hidden=true;return;}
   let boton=carrusel.parentElement.querySelector('.promociones-ver-todas');if(!boton){boton=document.createElement('button');boton.type='button';boton.className='promociones-ver-todas';boton.onclick=()=>mostrarTodasPromociones(boton);carrusel.after(boton);}
   boton.textContent='Ver todas las promociones ('+listaPromocionesActual.length+')';boton.hidden=!listaPromocionesActual.length;
   iniciarCarruselDestacados();
