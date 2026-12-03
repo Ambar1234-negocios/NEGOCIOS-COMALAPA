@@ -76,10 +76,18 @@
   function fotosCatalogo(p) {
     return (p.fichaAvanzada?.fotos?.length?p.fichaAvanzada.fotos:(p.foto?[p.foto]:[])).map(imagen).filter(Boolean).slice(0,4);
   }
+  const perfumeMixto=n=>n.slug==='tu-perfumearabe';
+  const consultaEtiqueta=(n,p)=>perfumeMixto(n)&&p.seccion==='Perfumes árabes y de diseñador'?'Consultar precio':'Consultar precio y talla';
   function consultaCatalogo(n,p) {
     const numero=String(n.whatsapp||n.telefono||'').replace(/\D/g,''),telefono=numero.length===10?'52'+numero:numero;
-    const mensaje='Hola, quiero información sobre el '+p.nombre+' de '+n.nombre+'. ¿Qué precio y talla tiene disponible?';
+    const mensaje='Hola, quiero información sobre '+p.nombre+' de '+n.nombre+'. '+(consultaEtiqueta(n,p)==='Consultar precio'?'¿Qué precio tiene disponible?':'¿Qué precio y talla tiene disponible?');
     return /^\d{11,15}$/.test(telefono)?'https://wa.me/'+telefono+'?text='+encodeURIComponent(mensaje):'';
+  }
+  function preciosGorras(n,s){
+    if(!perfumeMixto(n))return '';
+    const precios=s==='Gorras New Era originales'?[400,700,1000]:s==='Gorras de importación G5'?[500,900,1300]:null;
+    if(!precios)return '';
+    return '<div class="precios-gorras" style="margin:10px 0 16px;padding:14px;border:1px solid #dce6df;border-radius:14px;background:#f7f8f5"><strong>Precios por cantidad</strong><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px">'+precios.map((p,i)=>'<div style="text-align:center;padding:9px 3px;background:white;border-radius:9px"><small>'+ (i+1) +' '+(i===0?'pieza':'piezas')+'</small><br><strong>'+dinero(p*100)+'</strong></div>').join('')+'</div><p style="margin:10px 0 0;font-size:13px">Combina los modelos disponibles de esta misma sección.</p></div>';
   }
   function galeriaCatalogo(p,ampliada=false,inicio=0,n) {
     const fotos=fotosCatalogo(p);
@@ -90,12 +98,12 @@
     const ps=(Array.isArray(n.productos)?n.productos:[]).filter(p=>p&&p.id&&typeof p.nombre==='string'&&p.nombre.trim()&&p.disponible!==false&&!p.eliminado);
     const secciones=[...new Set([...(Array.isArray(n.seccionesCatalogo)?[]:seccionesVisuales),...(Array.isArray(n.seccionesCatalogo)?n.seccionesCatalogo:[]),...ps.map(p=>p.seccion||'Otros productos')])].filter(s=>!(n.seccionesOcultas||[]).includes(s));
     const tarjetas=lista=>lista.map(p=>{
-      const enlace=consultaCatalogo(n,p);
-      return '<article class="catalogo-prenda" data-producto-id="'+escapar(p.id)+'">'+galeriaCatalogo(p,false,0,n)+'<h5><button type="button" data-catalogo-abrir="0">'+escapar(p.nombre)+'</button></h5><button type="button" class="catalogo-detalle" data-catalogo-abrir="0">Ver prenda</button><template class="catalogo-datos">'+escapar(JSON.stringify({nombre:p.nombre,ingredientes:p.ingredientes,fichaAvanzada:{fotos:fotosCatalogo(p)},enlace}))+'</template>'+(enlace?'<a class="catalogo-consultar" href="'+escapar(enlace)+'" target="_blank" rel="noopener">Consultar precio y talla</a>':'')+'</article>';
+      const enlace=consultaCatalogo(n,p),etiqueta=consultaEtiqueta(n,p),precio=perfumeMixto(n)&&!p.seccion?.startsWith('Gorras')&&Number.isFinite(p.precio)&&p.precio>0?p.precio:null;
+      return '<article class="catalogo-prenda" data-producto-id="'+escapar(p.id)+'">'+galeriaCatalogo(p,false,0,n)+'<h5><button type="button" data-catalogo-abrir="0">'+escapar(p.nombre)+'</button></h5><button type="button" class="catalogo-detalle" data-catalogo-abrir="0">'+(perfumeMixto(n)?'Ver producto':'Ver prenda')+'</button>'+(precio!==null?'<p><strong>'+dinero(Math.round(precio*100))+'</strong></p>':'')+'<template class="catalogo-datos">'+escapar(JSON.stringify({nombre:p.nombre,ingredientes:p.ingredientes,fichaAvanzada:{fotos:fotosCatalogo(p)},enlace,etiqueta,precio}))+'</template>'+(enlace?'<a class="catalogo-consultar" href="'+escapar(enlace)+'" target="_blank" rel="noopener">'+escapar(etiqueta)+'</a>':'')+'</article>';
     }).join('');
     return '<section class="catalogo-visual" aria-label="Catálogo visual"><h4>Catálogo</h4><p><small>Disponibilidad sujeta a existencia</small></p>'+(!ps.length?'<p>Próximamente podrás ver las prendas y modelos disponibles. Consulta precio y talla por WhatsApp.</p>':'<p class="catalogo-ayuda">Desliza las prendas de cada sección. Toca una foto para ampliarla y consultar.</p>')+secciones.map(s=>{
       const lista=ps.filter(p=>(p.seccion||'Otros productos')===s);
-      return '<section class="catalogo-seccion" aria-label="'+escapar(s)+'"><header><h5>'+escapar(s)+'</h5>'+(lista.length>1?'<div class="catalogo-controles"><button type="button" data-catalogo-prendas="-1" aria-label="Prendas anteriores de '+escapar(s)+'">‹</button><button type="button" data-catalogo-prendas="1" aria-label="Más prendas de '+escapar(s)+'">›</button></div>':'')+'</header>'+(lista.length?'<div class="catalogo-fila" tabindex="0" aria-label="Prendas de '+escapar(s)+'">'+tarjetas(lista)+'</div>':'<p class="catalogo-vacio">Próximamente · Sin productos disponibles por el momento.</p>')+'</section>';
+      return '<section class="catalogo-seccion" aria-label="'+escapar(s)+'"><header><h5>'+escapar(s)+'</h5>'+(lista.length>1?'<div class="catalogo-controles"><button type="button" data-catalogo-prendas="-1" aria-label="Prendas anteriores de '+escapar(s)+'">‹</button><button type="button" data-catalogo-prendas="1" aria-label="Más prendas de '+escapar(s)+'">›</button></div>':'')+'</header>'+preciosGorras(n,s)+(lista.length?'<div class="catalogo-fila" tabindex="0" aria-label="Prendas de '+escapar(s)+'">'+tarjetas(lista)+'</div>':'<p class="catalogo-vacio">Próximamente · Sin productos disponibles por el momento.</p>')+'</section>';
     }).join('')+(n.slug === 'abazarlo-boutique' ? `
       <div class="perfil-acciones-oficial">
         <a class="accion accion-web accion-catalogo-externo" href="https://abazarlo-boutique.kyte.site" target="_blank" rel="noopener noreferrer">
@@ -186,7 +194,7 @@
       d.querySelector('.dialogo-contenido').innerHTML=galeriaCatalogo(p,true,inicio)+(Number.isFinite(p.precio)&&p.precio>0?'<p>'+dinero(Math.round(p.precio*100))+'</p>':'')+(p.ingredientes?'<p>'+escapar(p.ingredientes)+'</p>':'')+(p.fichaAvanzada?.secciones||[]).filter(s=>s.titulo&&s.contenido).map(s=>'<section class="sayer-informacion"><h4>'+escapar(s.titulo)+'</h4><p>'+escapar(s.contenido)+'</p></section>').join('')+(p.enlace?'<a class="accion accion-whatsapp" href="'+escapar(p.enlace)+'" target="_blank" rel="noopener noreferrer">'+(p.servicio?'Solicitar cita':'Consultar producto por WhatsApp')+'</a>':'');
       const pista=d.querySelector('.catalogo-pista');if(pista){pista.scrollLeft=inicio*pista.clientWidth;prepararZoomCatalogo(pista);}return;
     }
-    d.querySelector('.dialogo-contenido').innerHTML=galeriaCatalogo(p,true,inicio)+(p.ingredientes?'<p>'+escapar(p.ingredientes)+'</p>':'')+'<p><small>Disponibilidad sujeta a existencia</small></p>'+(p.enlace?'<a class="accion accion-whatsapp" href="'+escapar(p.enlace)+'" target="_blank" rel="noopener noreferrer">Consultar precio y talla</a>':'<p>WhatsApp pendiente de configurar.</p>');
+    d.querySelector('.dialogo-contenido').innerHTML=galeriaCatalogo(p,true,inicio)+(p.ingredientes?'<p>'+escapar(p.ingredientes)+'</p>':'')+(Number.isFinite(p.precio)&&p.precio>0?'<p><strong>'+dinero(Math.round(p.precio*100))+'</strong></p>':'')+'<p><small>Disponibilidad sujeta a existencia</small></p>'+(p.enlace?'<a class="accion accion-whatsapp" href="'+escapar(p.enlace)+'" target="_blank" rel="noopener noreferrer">'+escapar(p.etiqueta||'Consultar precio y talla')+'</a>':'<p>WhatsApp pendiente de configurar.</p>');
     const pista=d.querySelector('.catalogo-pista');if(pista){pista.scrollLeft=inicio*pista.clientWidth;prepararZoomCatalogo(pista);}
   });
   document.addEventListener('scroll',e=>{const pista=e.target;if(!pista.matches?.('.catalogo-pista'))return;const out=pista.closest('.catalogo-fotos').querySelector('output');if(out&&pista.clientWidth)out.textContent=(Math.round(pista.scrollLeft/pista.clientWidth)+1)+' / '+pista.children.length;},true);
