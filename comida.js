@@ -10,7 +10,7 @@
   const r2MoralesCDN = "https://imagenes.exhibicionfronteracomalapa.com/";
   function atributosFotoCatalogo(src, piloto) {
     const key=src.startsWith(r2MoralesOrigen)?src.slice(r2MoralesOrigen.length):'';
-    if(!piloto || !r2MoralesKeys.has(key)) return 'src="'+escapar(src)+'"';
+    if(!fotoPublicada(src)) return 'src="'+escapar(src)+'"';
     return 'data-r2-respaldo="'+escapar(src)+'" src="'+escapar(r2MoralesCDN+key)+'"';
   }
   document.addEventListener('error',e=>{
@@ -35,7 +35,7 @@
   }
   function foto(p,n) {
     const ruta=imagen(p.foto);
-    return ruta ? `<img src="${escapar(ruta)}" alt="${escapar(p.nombre)}" loading="lazy" onerror="this.hidden=true">` : logoProducto(n)||`<div class="comida-sin-foto" aria-hidden="true">${digital(n)?'📺':'🍽️'}</div>`;
+    return ruta ? `<img ${atributosFotoCatalogo(ruta,true)} alt="${escapar(p.nombre)}" loading="lazy">` : logoProducto(n)||`<div class="comida-sin-foto" aria-hidden="true">${digital(n)?'📺':'🍽️'}</div>`;
   }
   function etiquetas(p){
     const propias=grupos(p).flatMap(g=>g.opciones.filter(o=>o.tipoPrecio==='propio'));
@@ -589,7 +589,7 @@
     dialog.setAttribute('aria-labelledby','comida-visor-titulo');
     dialog.innerHTML='<button type="button" class="comida-visor-cerrar" aria-label="Cerrar foto">Cerrar ×</button><h2 id="comida-visor-titulo"></h2><img class="comida-foto-grande"><p class="comida-visor-precio"></p>';
     dialog.querySelector('h2').textContent=p.nombre;
-    const img=dialog.querySelector('img');img.src=imagen(p.foto);img.alt=p.nombre;
+    const img=dialog.querySelector('img');const original=imagen(p.foto);if(fotoPublicada(original)){img.dataset.r2Respaldo=original;img.src=r2MoralesCDN+original.slice(r2MoralesOrigen.length);}else img.src=original;img.alt=p.nombre;
     img.addEventListener('error',()=>{img.hidden=true;const aviso=document.createElement('p');aviso.textContent='No se pudo cargar la foto.';img.after(aviso);});
     dialog.querySelector('.comida-visor-precio').textContent=p.precioPendiente===true&&p.precio===0?'Precio por confirmar':dinero(Math.round(p.precio*100));
     if(esDigital) dialog.insertAdjacentHTML('beforeend', informacionDigital(p));
