@@ -7,7 +7,7 @@ const campos={slogan:'Frase corta',descripcion:'Descripción',servicios:'Servici
 function nodo(tag,texto,clase){const n=document.createElement(tag);if(texto!==undefined)n.textContent=texto;if(clase)n.className=clase;return n;}
 function entrada(contenedor,id,label,tipo='text'){const l=nodo('label',label);l.htmlFor=id;const i=document.createElement(tipo==='textarea'?'textarea':'input');i.id=id;if(tipo!=='textarea')i.type=tipo;i.maxLength=tipo==='textarea'?2000:500;contenedor.append(l,i);return i;}
 function pesos(v){if(!/^\d+(\.\d{1,2})?$/.test(v))throw Error('Usa un precio positivo con hasta dos decimales.');const n=Math.round(Number(v)*100);if(n>100000000)throw Error('El precio es demasiado alto.');return n;}
-async function api(ruta,{method='GET',datos,blob=false}={}){const headers={apikey:KEY,...(cuenta?{Authorization:'Bearer '+cuenta.access_token}:{}),...(datos?{'Content-Type':datos instanceof Blob?datos.type:'application/json'}:{})};if(ruta.startsWith('/rest/'))headers.Prefer='return=representation';const r=await fetch(BASE+ruta,{method,headers,body:datos?(datos instanceof Blob?datos:JSON.stringify(datos)):undefined});if(!r.ok){let d;try{d=await r.json()}catch{}const error=new Error(r.status===401?'La sesión venció. Cierra sesión y vuelve a entrar.':d?.message||d?.msg||d?.error_description||'No se pudo guardar. Revisa tu conexión.');error.estadoHTTP=r.status;throw error;}if(blob)return r.blob();const t=await r.text();return t?JSON.parse(t):null;}
+async function api(ruta,{method='GET',datos,blob=false}={}){const headers={apikey:KEY,...(cuenta?{Authorization:'Bearer '+cuenta.access_token}:{}),...(datos?{'Content-Type':datos instanceof Blob?datos.type:'application/json'}:{})};if(ruta.startsWith('/rest/'))headers.Prefer='return=representation';const r=await fetch(BASE+ruta,{method,headers,body:datos?(datos instanceof Blob?datos:JSON.stringify(datos)):undefined});if(!r.ok){let d;try{d=await r.json()}catch{}const error=new Error(r.status===401?'La sesión venció. Cierra sesión y vuelve a entrar.':d?.message||d?.msg||d?.error_description||'No se pudo guardar. Revisa tu conexión.');error.estadoHTTP=r.status;throw error;}if(blob)return r.blob();const t=await r.text();const resultado=t?JSON.parse(t):null;if(method==='POST'&&datos instanceof Blob&&ruta.startsWith('/storage/v1/object/menu-publico/'))await sincronizarFotoPublicaR2(ruta.slice('/storage/v1/object/menu-publico/'.length));return resultado;}
 let trabajando=false;
 async function tarea(fn){if(trabajando)return;trabajando=true;const originales=Array.from(document.querySelectorAll('button'),b=>[b,b.disabled]);originales.forEach(([b])=>b.disabled=true);try{return await fn()}catch(e){aviso(e.message)}finally{originales.forEach(([b,deshabilitado])=>b.disabled=deshabilitado);trabajando=false;}}
 let tokenVistaValidado=null,validacionVista=null;
@@ -45,3 +45,13 @@ async function comprimir(archivo){
  }finally{img.close?.();if(c){c.width=1;c.height=1;}}
 }
 async function subir(archivo){const b=await comprimir(archivo),ruta=cuenta.user.id+'/'+crypto.randomUUID()+'.webp';await api('/storage/v1/object/'+BUCKET+'/'+ruta,{method:'POST',datos:b});return{ruta,kb:Math.round(b.size/1024)};}
+
+// Sincroniza únicamente imágenes públicas después de que Supabase autoriza y guarda la copia.
+async function sincronizarFotoPublicaR2(ruta){
+ const token=cuenta?.access_token;if(!token)throw Error('La sesión venció.');
+ const url='https://exhibicion-sync-fotos.ambarnegocioscomalapa.workers.dev/sync';
+ for(let intento=0;intento<2;intento++){
+  try{const r=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({ruta}),signal:AbortSignal.timeout(20000)});const d=await r.json();if(r.ok&&d.ok===true&&d.url==='https://imagenes.exhibicionfronteracomalapa.com/menu-publico/'+ruta)return;if(r.status>=400&&r.status<500&&r.status!==404)break;}catch{}
+ }
+ throw Error('La foto se guardó en Supabase, pero no se confirmó su copia en Cloudflare. Vuelve a intentar guardar el producto.');
+}
