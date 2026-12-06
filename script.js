@@ -1,3 +1,6 @@
+
+// Piloto de archivos estáticos de Tecnología, con respaldo en GitHub.
+function atributosFotoTecnologia(src){const original=String(src||'');const migrada=/^imagenes\/(?:mega-store\/(?:banner|logo|foto-(?:[1-9]|1[0-5]))|ambar-streaming\/(?:banner|logo|foto-(?:[1-9]|1[0-9]|2[01])))\.webp$/.test(original);return migrada?'data-r2-respaldo="'+escapar(original)+'" src="https://imagenes.exhibicionfronteracomalapa.com/'+escapar(original)+'"':'src="'+escapar(original)+'"';}
 // ============================================================
 // EXHIBICIÓN FRONTERA COMALAPA
 // script.js - Versión 1.2
@@ -283,13 +286,13 @@ function crearTarjetaNegocioCategoria(negocio, categoria) {
   return `
     <article class="categoria-negocio resultado-plan-${obtenerPlanNegocio(negocio)}" data-promo-negocio="${escapar(negocio.slug||'')}">
       <div class="categoria-negocio-portada" aria-hidden="true">
-        ${banner ? `<img src="${escapar(banner)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
+        ${banner ? `<img ${atributosFotoTecnologia(banner)} alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
         ${etiquetaPromocionNegocio(negocio)}
       </div>
       <div class="categoria-negocio-cuerpo">
         <div class="categoria-negocio-logo" aria-hidden="true">
           <span>${escapar(iniciales)}</span>
-          ${negocio.logo ? `<img src="${escapar(negocio.logo)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
+          ${negocio.logo ? `<img ${atributosFotoTecnologia(negocio.logo)} alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
         </div>
         <h3><button type="button" class="categoria-negocio-enlace" onclick="${accion}">${escapar(nombre)}</button></h3>
         ${etiquetaEnvioGratis(negocio)}<p class="categoria-negocio-descripcion">${escapar(negocio.descripcion || "Conoce sus servicios y datos de contacto.")}</p>
@@ -852,7 +855,7 @@ function verPerfil(categoria, index, opciones = {}) {
     <h4>${negocio.tipoCatalogo === "artista" ? "Portafolio de presentaciones" : "📷 Galería"}</h4>
     <div class="galeria-grid">
       ${negocio.galeria.map((foto, i) => `
-        <img src="${foto}" alt="${escapar(negocio.nombre)}" loading="lazy" decoding="async" onclick="abrirLightbox('${categoria}', ${index}, ${i})">
+        <img ${atributosFotoTecnologia(foto)} alt="${escapar(negocio.nombre)}" loading="lazy" decoding="async" onclick="abrirLightbox('${categoria}', ${index}, ${i})">
       `).join("")}
     </div>
   </section>
@@ -866,7 +869,7 @@ function verPerfil(categoria, index, opciones = {}) {
 
       ${banner ? `
   <div class="perfil-hero-oficial">
-    <img src="${escapar(banner)}" alt="${negocio.nombre}">
+    <img ${atributosFotoTecnologia(banner)} alt="${negocio.nombre}">
 
     ${negocio.verificado === true
       ? '<span class="badge-verificado">✓ Negocio verificado</span>'
@@ -879,7 +882,7 @@ function verPerfil(categoria, index, opciones = {}) {
 
         ${logo ? `
           <div class="perfil-logo-oficial">
-            <img src="${escapar(logo)}" alt="${negocio.propiedad ? "Foto principal de" : "Logo de"} ${escapar(negocio.nombre)}">
+            <img ${atributosFotoTecnologia(logo)} alt="${negocio.propiedad ? "Foto principal de" : "Logo de"} ${escapar(negocio.nombre)}">
           </div>
         ` : ""}
 
@@ -1485,7 +1488,7 @@ function abrirLightbox(categoria, index, fotoIndex) {
             <button class="lightbox-anterior" onclick="cambiarFoto(-1)">❮</button>
 
             <img id="lightbox-img"
-                 src="${foto}"
+                 ${atributosFotoTecnologia(foto)}
                  draggable="false"
                  data-categoria="${categoria}"
                  data-index="${index}"
@@ -1530,7 +1533,7 @@ function cambiarFoto(direccion) {
     fotoIndex = 0;
   }
 
-  img.src = negocio.galeria[fotoIndex];
+  const original=negocio.galeria[fotoIndex];delete img.dataset.r2Respaldo;if(atributosFotoTecnologia(original).startsWith('data-r2-respaldo')){img.dataset.r2Respaldo=original;img.src='https://imagenes.exhibicionfronteracomalapa.com/'+original;}else img.src=original;
   img.dataset.foto = fotoIndex;
   const contador = document.querySelector(".lightbox-contador");
 if (contador) {
