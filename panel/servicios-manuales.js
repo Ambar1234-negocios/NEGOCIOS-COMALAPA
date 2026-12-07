@@ -19,7 +19,8 @@ async function cargar(){
  const admin=get('servicios-admin-lista');admin.replaceChildren();
  const action=(parent,label,args)=>{const b=nodo('button',label,'secundario');b.type='button';b.onclick=()=>run(async()=>{if(!await rpc('servicios_manual_admin',args))throw Error('No se aplicó el cambio');await cargar();});parent.append(b);};
  for(const r of result.repartidores){const row=nodo('div',undefined,'tarjeta');row.append(nodo('strong',r.nombre+' · '+(r.activo?'Activo':'Inactivo')));if(result.maestro){action(row,r.activo?'Desactivar':'Activar',{accion:'activo',rider:r.id,valor:!r.activo});const b=nodo('button','Restablecer PIN','secundario');b.type='button';b.onclick=()=>{const pin=prompt('Nuevo PIN de cuatro dígitos');if(pin===null)return;if(!/^[0-9]{4}$/.test(pin)){status('PIN inválido');return;}run(async()=>{await rpc('servicios_manual_admin',{accion:'pin',rider:r.id,pin});status('PIN actualizado');});};row.append(b);}admin.append(row);}
- if(result.maestro)for(const r of result.repartidores){const rows=result.servicios.filter(s=>s.repartidor===r.id);const due=rows.filter(s=>s.estado==='confirmado'&&!s.pagado);if(!rows.length)continue;const group=nodo('div',undefined,'tarjeta');group.append(nodo('h4',r.nombre+' · Pendiente 
+ if(result.maestro)for(const r of result.repartidores){const rows=result.servicios.filter(s=>s.repartidor===r.id);const due=rows.filter(s=>s.estado==='confirmado'&&!s.pagado);if(!rows.length)continue;const group=nodo('div',undefined,'tarjeta');group.append(nodo('h4',r.nombre+' · Pendiente $+(due.reduce((a,s)=>a+s.comision_centavos,0)/100).toFixed(2)));for(const s of rows){const item=nodo('div');item.append(nodo('p','#'+s.folio+' '+s.referencia+' · '+s.estado+(s.pagado?' · Pagado':'')));if(['faltante','rechazado'].includes(s.estado)){action(item,'Aprobar',{accion:'resolver',servicio:s.id,valor:true});action(item,'Cancelar',{accion:'resolver',servicio:s.id,valor:false});}if(s.estado==='confirmado'&&!s.pagado)action(item,'Marcar pagado',{accion:'pagar',servicio:s.id});group.append(item);}admin.append(group);}
+ status('Historial actualizado.');
 }
 get('servicios-manual-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
  const rider=get('servicios-rider').value,detalle=get('servicios-referencia').value.trim();if(!rider||!detalle)return;
@@ -40,16 +41,4 @@ get('servicios-recargar').onclick=()=>run(cargar);
 get('servicios-fecha').onchange=()=>run(cargar);
 document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>run(cargar));
 const panel=get('panel');let sesionVista=null;function revisarSesion(){const token=cuenta?.access_token||null;if(!token||panel.hidden){sesionVista=null;data=null;get('servicios-lista').replaceChildren();get('servicios-cierre').replaceChildren();get('servicios-admin-lista').replaceChildren();get('servicios-maestro').hidden=true;return;}if(sesionVista!==token){sesionVista=token;if(location.hash==='#servicios'||!get('vista-servicios').hidden){document.querySelector('[data-seccion-recepcion="vista-servicios"]').click();}}}new MutationObserver(revisarSesion).observe(panel,{attributes:true,attributeFilter:['hidden']});revisarSesion();
-})();+(due.reduce((a,s)=>a+s.comision_centavos,0)/100).toFixed(2)));for(const s of rows){const item=nodo('div');item.append(nodo('p','#'+s.folio+' '+s.referencia+' · '+s.estado+(s.pagado?' · Pagado':'')));if(['faltante','rechazado'].includes(s.estado)){action(item,'Aprobar',{accion:'resolver',servicio:s.id,valor:true});action(item,'Cancelar',{accion:'resolver',servicio:s.id,valor:false});}if(s.estado==='confirmado'&&!s.pagado)action(item,'Marcar pagado',{accion:'pagar',servicio:s.id});group.append(item);}admin.append(group);}
- status('Historial actualizado.');
-}
-get('servicios-manual-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
- const rider=get('servicios-rider').value,detalle=get('servicios-referencia').value.trim();if(!rider||!detalle)return;
- const key=JSON.stringify([rider,detalle]);if(!clave||clave.key!==key)clave={key,id:crypto.randomUUID()};
- const f=await rpc('servicios_manual_registrar',{clave:clave.id,rider,detalle});
- clave=null;get('servicios-referencia').value='';await cargar();status('Servicio registrado · folio '+f);
-});});
-get('servicios-recargar').onclick=()=>run(cargar);
-get('servicios-fecha').onchange=()=>run(cargar);
-document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>run(cargar));
 })();
