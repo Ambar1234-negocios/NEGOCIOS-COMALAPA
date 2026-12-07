@@ -1,19 +1,22 @@
 'use strict';
 (()=>{
 const get=id=>document.getElementById(id),rpc=(name,datos)=>api('/rest/v1/rpc/'+name,{method:'POST',datos});
-let data=null,busy=false,clave=null;
+let data=null,busy=false,clave=null,seguirHoy=true,ultimoDia=null;
+const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const fechaBonita=d=>new Date(d+'T12:00:00-06:00').toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hora=t=>new Date(t).toLocaleString('es-MX',{timeZone:'America/Mexico_City',dateStyle:'short',timeStyle:'short'});
 const status=t=>get('servicios-estado').textContent=t;
 const run=async f=>{if(busy)return;busy=true;try{await f()}catch(e){status(e.message)}finally{busy=false;}};
 async function cargar(){
- const fecha=get('servicios-fecha');if(!fecha.value)fecha.value=diaOperacion(Date.now());
- const result=await rpc('servicios_manual_listar',{dia:fecha.value});data=result;
+ const fecha=get('servicios-fecha');if(seguirHoy||!fecha.value)fecha.value=hoy();
+ let result=await rpc('servicios_manual_listar',{dia:fecha.value});if(seguirHoy&&result.fecha_actual&&fecha.value!==result.fecha_actual){fecha.value=result.fecha_actual;result=await rpc('servicios_manual_listar',{dia:fecha.value});}data=result;ultimoDia=hoy();get('servicios-dia-actual').textContent='Jornada actual: '+fechaBonita(result.fecha_actual||hoy());get('servicios-corte-fecha').textContent=result.corte_en?'Corte realizado: '+hora(result.corte_en):'Jornada consultada sin cerrar';
  const select=get('servicios-rider'),prev=select.value;select.replaceChildren(new Option('Selecciona repartidor',''));
  for(const r of result.repartidores.filter(r=>r.activo))select.add(new Option(r.nombre,r.id));
  if([...select.options].some(o=>o.value===prev))select.value=prev;
  get('servicios-maestro').hidden=!result.maestro;
- get('servicios-manual-form').hidden=result.cerrado||fecha.value!==diaOperacion(Date.now());
+ get('servicios-manual-form').hidden=result.cerrado||fecha.value!==(result.fecha_actual||hoy());
  const list=get('servicios-lista');list.replaceChildren(nodo('h3',result.servicios.length+' servicios'));
- for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor);list.append(nodo('p','#'+s.folio+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado));}
+ for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor);list.append(nodo('p','#'+s.folio+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));}
  get('servicios-cerrar').disabled=!result.servicios.length;
  get('servicios-rider-form').hidden=!result.maestro;
  const admin=get('servicios-admin-lista');admin.replaceChildren();
@@ -38,7 +41,9 @@ get('servicios-cerrar').onclick=()=>run(async()=>{
 });
 get('servicios-rider-form').addEventListener('submit',e=>{e.preventDefault();const nombre=get('servicios-nombre').value.trim(),pin=prompt('PIN de cuatro dígitos para '+nombre);if(pin===null)return;if(!nombre||! /^[0-9]{4}$/.test(pin)){status('Nombre o PIN inválido');return;}run(async()=>{await rpc('servicios_manual_admin',{accion:'agregar',nombre,pin});get('servicios-rider-form').reset();await cargar();});});
 get('servicios-recargar').onclick=()=>run(cargar);
-get('servicios-fecha').onchange=()=>run(cargar);
+get('servicios-fecha').onchange=()=>{seguirHoy=false;get('servicios-cierre').replaceChildren();run(cargar);};
+get('servicios-hoy').onclick=()=>{seguirHoy=true;get('servicios-cierre').replaceChildren();run(cargar);};
+setInterval(()=>{if(!get('vista-servicios').hidden&&seguirHoy&&ultimoDia!==hoy()&&!busy&&cuenta){get('servicios-cierre').replaceChildren();run(cargar);}},15000);
 document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>run(cargar));
-const panel=get('panel');let sesionVista=null;function revisarSesion(){const token=cuenta?.access_token||null;if(!token||panel.hidden){sesionVista=null;data=null;get('servicios-lista').replaceChildren();get('servicios-cierre').replaceChildren();get('servicios-admin-lista').replaceChildren();get('servicios-maestro').hidden=true;return;}if(sesionVista!==token){sesionVista=token;if(location.hash==='#servicios'||!get('vista-servicios').hidden){document.querySelector('[data-seccion-recepcion="vista-servicios"]').click();}}}new MutationObserver(revisarSesion).observe(panel,{attributes:true,attributeFilter:['hidden']});revisarSesion();
+const panel=get('panel');let sesionVista=null;function revisarSesion(){const token=cuenta?.access_token||null;if(!token||panel.hidden){seguirHoy=true;sesionVista=null;data=null;get('servicios-lista').replaceChildren();get('servicios-cierre').replaceChildren();get('servicios-admin-lista').replaceChildren();get('servicios-maestro').hidden=true;return;}if(sesionVista!==token){sesionVista=token;if(location.hash==='#servicios'||!get('vista-servicios').hidden){document.querySelector('[data-seccion-recepcion="vista-servicios"]').click();}}}new MutationObserver(revisarSesion).observe(panel,{attributes:true,attributeFilter:['hidden']});revisarSesion();
 })();
