@@ -10,3 +10,5 @@ let revisionRegresoAdmin=0;const mostrarSinRegreso=mostrar;mostrar=function(){mo
 aplicarPermisosRecepcion();
 
 async function abrirClientesMaestro(){if(location.hash==='#clientes'&&esMaestroRecepcion){activarPanel('operacion','vista-clientes');await cargarClientes();history.replaceState(null,'',location.pathname);}}
+
+if(location.hash==='#servicios'){const b=document.querySelector('[data-seccion-recepcion="vista-servicios"]');b?.click();}
