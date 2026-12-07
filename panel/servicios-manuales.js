@@ -39,6 +39,7 @@ get('servicios-rider-form').addEventListener('submit',e=>{e.preventDefault();con
 get('servicios-recargar').onclick=()=>run(cargar);
 get('servicios-fecha').onchange=()=>run(cargar);
 document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>run(cargar));
+const panel=get('panel');let sesionVista=null;function revisarSesion(){const token=cuenta?.access_token||null;if(!token||panel.hidden){sesionVista=null;data=null;get('servicios-lista').replaceChildren();get('servicios-cierre').replaceChildren();get('servicios-admin-lista').replaceChildren();get('servicios-maestro').hidden=true;return;}if(sesionVista!==token){sesionVista=token;if(location.hash==='#servicios'||!get('vista-servicios').hidden){document.querySelector('[data-seccion-recepcion="vista-servicios"]').click();}}}new MutationObserver(revisarSesion).observe(panel,{attributes:true,attributeFilter:['hidden']});revisarSesion();
 })();+(due.reduce((a,s)=>a+s.comision_centavos,0)/100).toFixed(2)));for(const s of rows){const item=nodo('div');item.append(nodo('p','#'+s.folio+' '+s.referencia+' · '+s.estado+(s.pagado?' · Pagado':'')));if(['faltante','rechazado'].includes(s.estado)){action(item,'Aprobar',{accion:'resolver',servicio:s.id,valor:true});action(item,'Cancelar',{accion:'resolver',servicio:s.id,valor:false});}if(s.estado==='confirmado'&&!s.pagado)action(item,'Marcar pagado',{accion:'pagar',servicio:s.id});group.append(item);}admin.append(group);}
  status('Historial actualizado.');
 }
