@@ -2,7 +2,7 @@
 (()=>{
 const get=id=>document.getElementById(id),rpc=(name,datos)=>api('/rest/v1/rpc/'+name,{method:'POST',datos});
 let data=null,busy=false,clave=null,seguirHoy=true,ultimoDia=null;
-const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const hoy=()=>diaOperacion(Date.now());
 const fechaBonita=d=>new Date(d+'T12:00:00-06:00').toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const hora=t=>new Date(t).toLocaleString('es-MX',{timeZone:'America/Mexico_City',dateStyle:'short',timeStyle:'short'});
 const status=t=>get('servicios-estado').textContent=t;
@@ -44,6 +44,6 @@ get('servicios-recargar').onclick=()=>run(cargar);
 get('servicios-fecha').onchange=()=>{seguirHoy=false;get('servicios-cierre').replaceChildren();run(cargar);};
 get('servicios-hoy').onclick=()=>{seguirHoy=true;get('servicios-cierre').replaceChildren();run(cargar);};
 setInterval(()=>{if(!get('vista-servicios').hidden&&seguirHoy&&ultimoDia!==hoy()&&!busy&&cuenta){get('servicios-cierre').replaceChildren();run(cargar);}},15000);
-document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>run(cargar));
+document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>{activarPanel('operacion','vista-servicios');marcarRecepcion(document.querySelector('[data-seccion-recepcion="vista-servicios"]'));run(cargar);});
 const panel=get('panel');let sesionVista=null;function revisarSesion(){const token=cuenta?.access_token||null;if(!token||panel.hidden){seguirHoy=true;sesionVista=null;data=null;get('servicios-lista').replaceChildren();get('servicios-cierre').replaceChildren();get('servicios-admin-lista').replaceChildren();get('servicios-maestro').hidden=true;return;}if(sesionVista!==token){sesionVista=token;if(location.hash==='#servicios'||!get('vista-servicios').hidden){document.querySelector('[data-seccion-recepcion="vista-servicios"]').click();}}}new MutationObserver(revisarSesion).observe(panel,{attributes:true,attributeFilter:['hidden']});revisarSesion();
 })();
