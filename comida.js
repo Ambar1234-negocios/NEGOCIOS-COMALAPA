@@ -31,11 +31,11 @@
   }
   function logoProducto(n) {
     const logo=imagen(n?.logo);
-    return logo ? `<img class="producto-logo-temporal" src="${escapar(logo)}" alt="Logo de ${escapar(n.nombre)}" loading="lazy" style="object-fit:contain" onerror="this.hidden=true">` : '';
+    return logo ? `<img class="producto-logo-temporal" ${window.FotosR2Comida?.atributos(logo)??`src="${escapar(logo)}"`} alt="Logo de ${escapar(n.nombre)}" loading="lazy" style="object-fit:contain" onerror="this.hidden=true">` : '';
   }
   function foto(p,n) {
     const ruta=imagen(p.foto);
-    return ruta ? `<img src="${escapar(ruta)}" alt="${escapar(p.nombre)}" loading="lazy" onerror="this.hidden=true">` : logoProducto(n)||`<div class="comida-sin-foto" aria-hidden="true">${digital(n)?'📺':'🍽️'}</div>`;
+    return ruta ? `<img ${window.FotosR2Comida?.atributos(ruta)??`src="${escapar(ruta)}"`} alt="${escapar(p.nombre)}" loading="lazy" onerror="this.hidden=true">` : logoProducto(n)||`<div class="comida-sin-foto" aria-hidden="true">${digital(n)?'📺':'🍽️'}</div>`;
   }
   function etiquetas(p){
     const propias=grupos(p).flatMap(g=>g.opciones.filter(o=>o.tipoPrecio==='propio'));
@@ -591,7 +591,7 @@
     dialog.setAttribute('aria-labelledby','comida-visor-titulo');
     dialog.innerHTML='<button type="button" class="comida-visor-cerrar" aria-label="Cerrar foto">Cerrar ×</button><h2 id="comida-visor-titulo"></h2><img class="comida-foto-grande"><p class="comida-visor-precio"></p>';
     dialog.querySelector('h2').textContent=p.nombre;
-    const img=dialog.querySelector('img');img.src=imagen(p.foto);img.alt=p.nombre;
+    const img=dialog.querySelector('img');if(window.FotosR2Comida)window.FotosR2Comida.asignar(img,imagen(p.foto));else img.src=imagen(p.foto);img.alt=p.nombre;
     img.addEventListener('error',()=>{img.hidden=true;const aviso=document.createElement('p');aviso.textContent='No se pudo cargar la foto.';img.after(aviso);});
     dialog.querySelector('.comida-visor-precio').textContent=p.precioPendiente===true&&p.precio===0?'Precio por confirmar':dinero(Math.round(p.precio*100));
     if(esDigital) dialog.insertAdjacentHTML('beforeend', informacionDigital(p));

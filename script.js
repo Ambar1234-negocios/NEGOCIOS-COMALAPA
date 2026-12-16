@@ -283,13 +283,13 @@ function crearTarjetaNegocioCategoria(negocio, categoria) {
   return `
     <article class="categoria-negocio resultado-plan-${obtenerPlanNegocio(negocio)}" data-promo-negocio="${escapar(negocio.slug||'')}">
       <div class="categoria-negocio-portada" aria-hidden="true">
-        ${banner ? `<img src="${escapar(banner)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
+        ${banner ? `<img ${window.FotosR2Comida?.atributos(banner)??`src="${escapar(banner)}"`} alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
         ${etiquetaPromocionNegocio(negocio)}
       </div>
       <div class="categoria-negocio-cuerpo">
         <div class="categoria-negocio-logo" aria-hidden="true">
           <span>${escapar(iniciales)}</span>
-          ${negocio.logo ? `<img src="${escapar(negocio.logo)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
+          ${negocio.logo ? `<img ${window.FotosR2Comida?.atributos(negocio.logo)??`src="${escapar(negocio.logo)}"`} alt="" loading="lazy" decoding="async" onerror="this.hidden=true">` : ""}
         </div>
         <h3><button type="button" class="categoria-negocio-enlace" onclick="${accion}">${escapar(nombre)}</button></h3>
         ${etiquetaEnvioGratis(negocio)}<p class="categoria-negocio-descripcion">${escapar(negocio.descripcion || "Conoce sus servicios y datos de contacto.")}</p>
@@ -854,7 +854,7 @@ function verPerfil(categoria, index, opciones = {}) {
     <h4>${negocio.tipoCatalogo === "artista" ? "Portafolio de presentaciones" : "📷 Galería"}</h4>
     <div class="galeria-grid">
       ${negocio.galeria.map((foto, i) => `
-        <img src="${foto}" alt="${escapar(negocio.nombre)}" loading="lazy" decoding="async" onclick="abrirLightbox('${categoria}', ${index}, ${i})">
+        <img ${window.FotosR2Comida?.atributos(foto)??`src="${foto}"`} alt="${escapar(negocio.nombre)}" loading="lazy" decoding="async" onclick="abrirLightbox('${categoria}', ${index}, ${i})">
       `).join("")}
     </div>
   </section>
@@ -868,7 +868,7 @@ function verPerfil(categoria, index, opciones = {}) {
 
       ${banner ? `
   <div class="perfil-hero-oficial">
-    <img src="${escapar(banner)}" alt="${negocio.nombre}">
+    <img ${window.FotosR2Comida?.atributos(banner)??`src="${escapar(banner)}"`} alt="${negocio.nombre}">
 
     ${negocio.verificado === true
       ? '<span class="badge-verificado">✓ Negocio verificado</span>'
@@ -881,7 +881,7 @@ function verPerfil(categoria, index, opciones = {}) {
 
         ${logo ? `
           <div class="perfil-logo-oficial">
-            <img src="${escapar(logo)}" alt="${negocio.propiedad ? "Foto principal de" : "Logo de"} ${escapar(negocio.nombre)}">
+            <img ${window.FotosR2Comida?.atributos(logo)??`src="${escapar(logo)}"`} alt="${negocio.propiedad ? "Foto principal de" : "Logo de"} ${escapar(negocio.nombre)}">
           </div>
         ` : ""}
 
@@ -1487,7 +1487,7 @@ function abrirLightbox(categoria, index, fotoIndex) {
             <button class="lightbox-anterior" onclick="cambiarFoto(-1)">❮</button>
 
             <img id="lightbox-img"
-                 src="${foto}"
+                 ${window.FotosR2Comida?.atributos(foto)??`src="${foto}"`}
                  draggable="false"
                  data-categoria="${categoria}"
                  data-index="${index}"
@@ -1532,7 +1532,7 @@ function cambiarFoto(direccion) {
     fotoIndex = 0;
   }
 
-  img.src = negocio.galeria[fotoIndex];
+  if(window.FotosR2Comida)window.FotosR2Comida.asignar(img,negocio.galeria[fotoIndex]);else img.src = negocio.galeria[fotoIndex];
   img.dataset.foto = fotoIndex;
   const contador = document.querySelector(".lightbox-contador");
 if (contador) {
