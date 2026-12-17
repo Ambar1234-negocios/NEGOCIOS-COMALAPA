@@ -58,7 +58,7 @@ function pintarCueto(){
   lectores.push(()=>{h.modo=s.value;h.turnos=turnos.filter(t=>t.inicio||t.fin);if(h.modo==='abierto'&&(!h.turnos.length||h.turnos.some(t=>!t.inicio||!t.fin||t.inicio===t.fin)))throw Error('Revisa los turnos de '+dia);});
  }
  const guardar=nodo('button','Guardar y publicar perfil');form.append(guardar);
- async function subirFoto(file){const blob=await comprimir(file),ruta=cuenta.user.id+'/'+crypto.randomUUID()+'.webp';await api('/storage/v1/object/menu-publico/'+ruta,{method:'POST',datos:blob});return BASE+'/storage/v1/object/public/menu-publico/'+ruta;}
+ async function subirFoto(file){const blob=await comprimir(file),ruta=cuenta.user.id+'/'+crypto.randomUUID()+'.webp';return subirFotoPublicaR2(blob,ruta);}
  form.onsubmit=e=>{e.preventDefault();tarea(async()=>{
   const controles=Array.from(form.querySelectorAll('input,textarea,select'));controles.forEach(c=>c.disabled=true);
   try{for(const leer of lectores)leer();for(const f of fotos)if(f.input.files[0]){f.obj[f.k]=await subirFoto(f.input.files[0]);f.input.value='';}

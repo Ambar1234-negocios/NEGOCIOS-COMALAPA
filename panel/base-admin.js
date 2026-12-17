@@ -55,3 +55,16 @@ async function sincronizarFotoPublicaR2(ruta){
  }
  throw Error('La foto se guardó en Supabase, pero no se confirmó su copia en Cloudflare. Vuelve a intentar guardar el producto.');
 }
+
+const r2PublicoOrigen='https://imagenes.exhibicionfronteracomalapa.com/menu-publico/';
+async function subirFotoPublicaR2(blob,ruta){
+ if(!cuenta?.access_token||!cuenta?.user?.id)throw Error('La sesión venció.');
+ if(!(blob instanceof Blob)||blob.type!=='image/webp'||blob.size>1048576||!await esWebPReal(blob))throw Error('Selecciona una imagen WebP válida de hasta 1 MB.');
+ const id=ruta.split('/')[1]?.replace(/\.webp$/,'');
+ if(ruta!==cuenta.user.id+'/'+id+'.webp'||!/^[a-f0-9-]{36}$/.test(id))throw Error('Ruta de imagen inválida.');
+ const esperada=r2PublicoOrigen+ruta;
+ const r=await fetch('https://exhibicion-sync-fotos.ambarnegocioscomalapa.workers.dev/upload?id='+encodeURIComponent(id),{method:'POST',headers:{Authorization:'Bearer '+cuenta.access_token,'Content-Type':'image/webp'},body:blob,signal:AbortSignal.timeout(30000)});
+ let d;try{d=await r.json();}catch{}
+ if(!r.ok||d?.ok!==true||d.url!==esperada||d.bytes!==blob.size)throw Error(d?.error||'No se confirmó la subida a Cloudflare. Vuelve a intentar.');
+ return esperada;
+}

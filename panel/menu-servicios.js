@@ -75,8 +75,7 @@ function pintarServiciosMenu() {
   for (const [indice, cambio] of fotosServiciosMenu) {
    if (cambio.blob && !cambio.foto) {
     const ruta = cuenta.user.id + '/' + crypto.randomUUID() + '.webp';
-    await api('/storage/v1/object/menu-publico/' + ruta, {method: 'POST', datos: cambio.blob});
-    cambio.foto = BASE + '/storage/v1/object/public/menu-publico/' + ruta;
+    cambio.foto = await subirFotoPublicaR2(cambio.blob,ruta);
    }
    nuevos[indice].foto = cambio.foto;
   }
