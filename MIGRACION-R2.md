@@ -17,5 +17,6 @@
 | Crepas Lê Cuchuchê | 1 | 1 | 0 | 6 | 8 |
 | Casa Tacubayo | 1 | 1 | 0 | 35 | 37 |
 | Aguachiles y Cócteles El Tío Lobo | 1 | 1 | 1 | 28 | 31 |
+| Restaurant Tito | 1 | 1 | 0 | 0 (72 productos reutilizan el logo) | 2 |
 
-Forno Mexa y Crepas: perfiles y menús exclusivos comprobados en la web pública y carrito de prueba de Forno sin envío. Casa Tacubayo y Tío Lobo: archivos comprobados byte a byte y URLs públicas verificadas; activar y comprobar el despliegue de este lote.
+Forno Mexa y Crepas: perfiles y menús exclusivos comprobados en la web pública y carrito de prueba de Forno sin envío. Casa Tacubayo y Tío Lobo: archivos comprobados byte a byte, 42/42 y 53/53 referencias de imágenes respectivamente en sus perfiles públicos apuntan a R2. Restaurant Tito: logo (reutilizado por el menú) y portada comprobados byte a byte; pendiente confirmar despliegue del tercer lote.
