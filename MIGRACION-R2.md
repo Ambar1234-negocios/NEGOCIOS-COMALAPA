@@ -27,4 +27,4 @@ Forno Mexa y Crepas: perfiles y menús exclusivos comprobados en la web pública
 |---|---:|---:|---:|---:|
 | El Micheviche | 1 | 1 | 0 | 20 |
 
-El Micheviche: 20 archivos copiados y comprobados byte a byte desde CDN. Activación publicada; pendiente revisar el despliegue y el carrito.
+El Micheviche: 20 archivos copiados y comprobados byte a byte desde CDN. Activación verificada en producción: 45/45 referencias del perfil y 43/43 del menú exclusivo apuntan a R2 (20 archivos distintos en el perfil). Carrito comprobado con 1 × Mariscada, $250.00; producto retirado sin enviar pedido real. Negocio cerrado.
