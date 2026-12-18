@@ -51,4 +51,4 @@ En los tres casos, logo, portada y fotografías existentes del menú apuntan a R
 
 ## Nutrisan — 18 de diciembre de 2026
 
-28 archivos distintos (logo, portada, 26 fotos de productos) comprobados byte a byte contra origen, R2 y CDN: 9 copiados, 19 ya existían. Activación en curso; pendiente prueba pública del perfil, menú y carrito. Originales intactos.
+28 archivos distintos (logo, portada, 26 fotos de productos) comprobados byte a byte contra origen, R2 y CDN: 9 copiados, 19 ya existían. Activación comprobada en producción: 28/28 referencias del perfil y 27/27 referencias del menú exclusivo desde R2. Carrito probado con licuado de fresa de medio litro, retirado sin enviar pedido real. Originales intactos. Negocio cerrado. Total comida: 12 de 25 negocios; 222 archivos distintos contabilizados.
