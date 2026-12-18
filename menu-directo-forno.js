@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded',async()=>{const root=document.getEl
  if(n.soloMandaditos===true)document.querySelector('header>span').textContent='Pide a domicilio por Mandaditos';
  else if(!comida(n))document.querySelector('header>span').textContent='Consulta el catálogo y pide al negocio por WhatsApp';
  document.title=(comida(n)?'Menú':'Catálogo')+' · '+n.nombre;document.querySelector('header h1').textContent=n.nombre;document.getElementById('nombre-pie').textContent=(comida(n)?'Menú de ':'Catálogo de ')+n.nombre;
- const logo=document.querySelector('.local-logo');const ruta=String(n.logo||'');if(/^imagenes\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(ruta)&&!ruta.includes('..')||/^https:\/\/gyvoyzxsgckpfkagzjtf\.supabase\.co\/storage\/v1\/object\/public\//.test(ruta)){logo.src=ruta;logo.alt='Logo de '+n.nombre;logo.hidden=false;}else logo.hidden=true;
+ const logo=document.querySelector('.local-logo');const ruta=String(n.logo||'');if(/^imagenes\/[a-zA-Z0-9_./-]+\.(webp|png|jpe?g)$/i.test(ruta)&&!ruta.includes('..')||/^https:\/\/gyvoyzxsgckpfkagzjtf\.supabase\.co\/storage\/v1\/object\/public\//.test(ruta)){if(window.FotosR2Comida)window.FotosR2Comida.asignar(logo,ruta);else logo.src=ruta;logo.alt='Logo de '+n.nombre;logo.hidden=false;}else logo.hidden=true;
  root.innerHTML=window.ComidaExhibicion.menu(n);window.ComidaExhibicion.conectar(n);
  }catch(e){root.replaceChildren(document.createTextNode('No pudimos cargar el menú. Revisa tu conexión y vuelve a intentarlo.'));}});
 })();
