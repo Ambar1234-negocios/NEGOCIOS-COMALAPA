@@ -48,3 +48,7 @@ El commit `0cc9119bbc33efe8fb605f7c0c7b10e25526e1c2` activó 30 imágenes verifi
 | Hamburguesas GOZAM | 11 | 11/11 | 9/9 | Hamburguesa tradicional, $85.00 |
 
 En los tres casos, logo, portada y fotografías existentes del menú apuntan a R2. No se enviaron pedidos reales; se retiraron los productos de prueba. La verificación original de los archivos corresponde al commit indicado; esta revisión confirma referencias públicas y carrito. Total de comida: 11 de 25 negocios, 194 archivos distintos; quedan 14 pendientes de auditoría/migración completa. Siguiente: Nutrisan.
+
+## Nutrisan — 18 de diciembre de 2026
+
+28 archivos distintos (logo, portada, 26 fotos de productos) comprobados byte a byte contra origen, R2 y CDN: 9 copiados, 19 ya existían. Activación en curso; pendiente prueba pública del perfil, menú y carrito. Originales intactos.
