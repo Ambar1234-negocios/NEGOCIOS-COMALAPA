@@ -9,15 +9,30 @@ async function run(body={}){if(busy)return;busy=true;el('actualizar').disabled=t
 function render(d){
  el('saludo').textContent='Hola, '+d.nombre+' 👋';
  const list=el('lista');list.replaceChildren();
- const dia=d.servicios.filter(s=>s.fecha===d.fecha),anteriores=d.servicios.filter(s=>s.fecha!==d.fecha);
+ const dia=d.servicios.filter(s=>s.fecha===d.fecha&&s.fecha>='2026-12-08'),anteriores=d.servicios.filter(s=>s.fecha<d.fecha&&s.fecha>='2026-12-08'&&s.estado==='pendiente');
  el('resumen').textContent='Jornada cerrada: '+fecha(d.fecha)+(d.fecha!==d.fecha_actual?' · La jornada de hoy puede estar aún abierta.':'');
- function grupo(titulo,rows){list.append(node('h2',titulo));if(!rows.length){list.append(node('p','No hay servicios en este apartado.','nota'));return;}for(const s of rows){
-  const row=node('article',null,'servicio');row.append(node('p',fecha(s.fecha)+' · #'+s.folio,'nota'),node('strong',s.referencia));
-  if(s.estado==='pendiente'){const controls=node('div',null,'acciones');for(const [decision,label] of [['confirmado','Aceptar'],['rechazado','No lo realicé']]){const b=node('button',label,decision==='rechazado'?'secundario':'');b.type='button';b.onclick=()=>{if(decision==='rechazado'&&!confirm('¿Marcar este servicio como no realizado?'))return;run({servicio:s.id,decision});};controls.append(b);}row.append(controls);}else row.append(node('p',s.estado==='confirmado'?'✓ Confirmado':s.estado==='rechazado'?'En aclaración':s.estado==='faltante'?'En revisión':'Cancelado',s.estado==='confirmado'?'ok':'nota'));list.append(row);
- }}
- grupo('Servicios de la jornada ('+dia.filter(s=>s.estado==='confirmado').length+'/'+dia.length+' confirmados)',dia);
- if(anteriores.length)grupo('Pendientes de días anteriores ('+anteriores.length+')',anteriores);
- if(d.servicios.length&&d.servicios.every(s=>s.estado==='confirmado'))list.append(node('p','Has confirmado todos tus servicios. ¡Gracias por tu trabajo!','ok'));
+ function grupo(titulo,rows,anterior){
+  const section=node('section',null,'bloque'+(anterior?' pendientes':''));
+  const cabecera=node('header',null,'bloque-cabecera');
+  cabecera.append(node('h2',titulo));
+  if(anterior)cabecera.append(node('p','Estos servicios son de fechas anteriores y todavía no los has confirmado. Revísalos uno por uno.'));
+  cabecera.append(node('span',anterior?rows.length+' por confirmar':rows.filter(s=>s.estado==='confirmado').length+' de '+rows.length+' confirmados','contador'));
+  section.append(cabecera);const contenido=node('div',null,'contenido');section.append(contenido);list.append(section);
+  if(!rows.length){contenido.append(node('p','No hay servicios en esta jornada.','vacio'));return;}
+  for(const s of rows){
+   const row=node('article',null,'servicio');row.append(node('p',fecha(s.fecha)+' · #'+s.folio,'nota'),node('strong',s.referencia));
+   if(s.estado==='pendiente'){
+    const controls=node('div',null,'acciones');
+    for(const [decision,label] of [['confirmado','✓ Aceptar'],['rechazado','No lo realicé']]){
+     const b=node('button',label,decision==='rechazado'?'secundario':'');b.type='button';
+     b.onclick=()=>{if(decision==='rechazado'&&!confirm('¿Marcar este servicio como no realizado?'))return;run({servicio:s.id,decision});};controls.append(b);
+    }row.append(controls);
+   }else row.append(node('p',s.estado==='confirmado'?'✓ Confirmado':s.estado==='rechazado'?'En aclaración':s.estado==='faltante'?'En revisión':'Cancelado',s.estado==='confirmado'?'ok':'revision'));contenido.append(row);
+  }
+ }
+ grupo('Servicios de la jornada',dia,false);
+ if(anteriores.length)grupo('⚠ Pendientes de días anteriores',anteriores,true);
+ if(dia.length&&dia.every(s=>s.estado==='confirmado')&&!anteriores.length)list.append(node('p','Has confirmado todos tus servicios. ¡Gracias por tu trabajo!','completo'));
 }
 window.addEventListener('hashchange',()=>location.reload());el('actualizar').onclick=()=>run();document.addEventListener('visibilitychange',()=>{if(!document.hidden)run();});run();
 })();
