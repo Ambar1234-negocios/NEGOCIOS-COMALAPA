@@ -31,4 +31,4 @@ El Micheviche: 20 archivos copiados y comprobados byte a byte desde CDN. Activac
 
 | Kushu Rolls | 1 | 1 | 0 | 10 |
 
-Kushu Rolls: 10 archivos ya existentes en R2, comparados byte a byte con los originales y con las URLs públicas del CDN. 29 productos; el logo se reutiliza donde ya era la foto original. Activación publicada; pendiente verificar despliegue y carrito.
+Kushu Rolls: 10 archivos ya existentes en R2, comparados byte a byte con los originales y con las URLs públicas del CDN. 29 productos; el logo se reutiliza donde ya era la foto original. Activación verificada en producción: 31/31 referencias del perfil y 29/29 del menú exclusivo apuntan a R2. Carrito probado con 1 × Rollo Doble Cara, $110.00; retirado sin enviar pedido real. Negocio cerrado.
