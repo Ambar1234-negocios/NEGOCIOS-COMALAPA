@@ -59,4 +59,4 @@ En los tres casos, logo, portada y fotografías existentes del menú apuntan a R
 
 ## La Casa del Cofí — 18 de diciembre de 2026
 
-10 archivos distintos (logo, portada, ocho fotos de galería), copiados y cotejados byte a byte contra origen GitHub Pages, R2 y CDN. Los 23 productos reutilizan el logo original. Carrito probado con Chilaquiles con pollo $95.00, retirado sin enviar pedido real. Activación pendiente de verificación pública. Originales intactos.
+10 archivos distintos (logo, portada, ocho fotos de galería), copiados y cotejados byte a byte contra origen GitHub Pages, R2 y CDN. Los 23 productos reutilizan el logo original. Carrito probado con Chilaquiles con pollo $95.00, retirado sin enviar pedido real. Nueva versión pública comprobada con parámetro de revisión: 33/33 referencias de perfil y 24/24 referencias de menú exclusivo desde R2. Enlace habitual todavía devuelve HTML anterior en caché; pendiente comprobar expiración de esa copia antes del cierre definitivo. Originales intactos.
