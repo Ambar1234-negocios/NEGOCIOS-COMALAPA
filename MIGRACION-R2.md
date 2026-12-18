@@ -20,3 +20,11 @@
 | Restaurant Tito | 1 | 1 | 0 | 0 (72 productos reutilizan el logo) | 2 |
 
 Forno Mexa y Crepas: perfiles y menús exclusivos comprobados en la web pública y carrito de prueba de Forno sin envío. Casa Tacubayo y Tío Lobo: archivos comprobados byte a byte, 42/42 y 53/53 referencias de imágenes respectivamente en sus perfiles públicos apuntan a R2. Restaurant Tito: logo (reutilizado por el menú) y portada comprobados byte a byte, 74/74 referencias del perfil y 72/72 del menú exclusivo apuntan a R2 en producción. Los cinco menús exclusivos se comprobaron en la web y se probó un producto de cada carrito sin enviar pedidos: Forno $110, Crepas $95, Casa Tacubayo $70, Tío Lobo $40 y Tito $75. Total: 105 archivos distintos de los cinco negocios, 78 copiados en esta sesión. Siguiente lote sugerido: El Micheviche y Kushu Rolls.
+
+## Segundo bloque del 17 de diciembre
+
+| Negocio | Logo | Portada | Galería | Archivos distintos totales |
+|---|---:|---:|---:|---:|
+| El Micheviche | 1 | 1 | 0 | 20 |
+
+El Micheviche: 20 archivos copiados y comprobados byte a byte desde CDN. Activación publicada; pendiente revisar el despliegue y el carrito.
