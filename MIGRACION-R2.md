@@ -1,0 +1,21 @@
+# Migración de imágenes a R2
+
+## Regla de cierre por negocio
+
+1. Inventariar el perfil publicado: logo, portada, galería y otras imágenes visibles.
+2. Cruzar el menú de GitHub con el catálogo aprobado de Supabase; contar referencias y archivos distintos, incluyendo las imágenes heredadas que sigan visibles.
+3. Copiar a R2 sin recodificar, conservar claves y originales, verificar tipo y contenido byte a byte.
+4. Verificar las URLs públicas del CDN. Activar solo claves comprobadas en fotos-r2-comida.js, con el original como respaldo si falla la carga.
+5. Probar perfil, menú exclusivo, fotos ampliadas y carrito (sin enviar pedidos reales), sin modificar precios ni pedidos.
+6. Confirmar que se desplegó la versión pública. Informar por negocio lo terminado, lo que no aplica y todo pendiente real. No borrar fuentes originales durante la migración.
+
+## Lote del 17 de diciembre de 2026
+
+| Negocio | Logo | Portada | Galería | Fotos de menú (archivos distintos, excluyendo duplicados del perfil) | Archivos distintos totales |
+|---|---:|---:|---:|---:|---:|
+| Forno Mexa | 1 | 1 | 7 | 18 | 27 |
+| Crepas Lê Cuchuchê | 1 | 1 | 0 | 6 | 8 |
+| Casa Tacubayo | 1 | 1 | 0 | 35 | 37 |
+| Aguachiles y Cócteles El Tío Lobo | 1 | 1 | 1 | 28 | 31 |
+
+Forno Mexa y Crepas: perfiles y menús exclusivos comprobados en la web pública y carrito de prueba de Forno sin envío. Casa Tacubayo y Tío Lobo: archivos comprobados byte a byte y URLs públicas verificadas; activar y comprobar el despliegue de este lote.
