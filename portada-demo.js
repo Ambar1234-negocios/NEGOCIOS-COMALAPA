@@ -205,10 +205,8 @@
   });
 
   // Desplazamiento continuo compatible con pantallas táctiles y altas tasas de refresco.
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function prepararCarrusel(fila, obtenerCopia, velocidad, expandido = () => false) {
     let pausaHasta = 0, presionado = false, posicion = 0, anterior, ultimoEscrito = null;
-    let movilidadManual = false;
     const visible = () => {
       const r = fila.getBoundingClientRect();
       return fila.isConnected && r.width > 0 && r.height > 0 &&
@@ -225,26 +223,11 @@
     window.addEventListener('blur', soltar);
     fila.addEventListener('wheel', pausa, {passive:true});
     fila.addEventListener('keydown', pausa);
-    const encabezado = fila.closest('section')?.querySelector('.demo-heading');
-    const control = document.createElement('button');
-    control.type = 'button';
-    control.className = 'demo-all demo-motion';
-    const actualizarControl = () => {
-      if (!reducedMotion.matches) movilidadManual = false;
-      control.hidden = !reducedMotion.matches;
-      control.textContent = movilidadManual ? 'Pausar movimiento' : 'Activar movimiento';
-      control.setAttribute('aria-pressed', String(movilidadManual));
-      fila.classList.toggle('demo-motion-enabled', movilidadManual);
-    };
-    control.addEventListener('click', () => { movilidadManual = !movilidadManual; actualizarControl(); });
-    encabezado?.append(control);
-    reducedMotion.addEventListener?.('change', actualizarControl);
-    actualizarControl();
     function mover(tiempo) {
       const dt = Math.min(tiempo - (anterior ?? tiempo), 50);
       anterior = tiempo;
       const copia = obtenerCopia();
-      if (copia && !document.hidden && visible() && (!reducedMotion.matches || movilidadManual) &&
+      if (copia && !document.hidden && visible() &&
           !modal.open && !expandido() && !presionado && tiempo >= pausaHasta &&
           !fila.querySelector(':focus-visible')) {
         const primero = fila.matches('.demo-shops') ? track.firstElementChild : fila.firstElementChild;

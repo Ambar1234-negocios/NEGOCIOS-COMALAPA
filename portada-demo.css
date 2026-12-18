@@ -134,9 +134,7 @@
 #demo-compras-local .demo-shops::-webkit-scrollbar { display: none; }
 #demo-compras-local .demo-shop-track { display: flex; gap: 8px; }
 #demo-compras-local .demo-shop { flex: 0 0 max(110px, 19%); }
-@media (prefers-reduced-motion: reduce) {
-  #demo-compras-local .demo-shops:not(.demo-motion-enabled) .demo-shop[aria-hidden="true"] { display: none; }
-}
+
 #portada-demo .demo-form label[hidden] { display: none; }
 
 
@@ -146,9 +144,7 @@
 #portada-demo .demo-detail a { display:inline-flex; margin-top:10px; }
 
 #portada-demo .demo-expanded .demo-repeat { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  #portada-demo .demo-products:not(.demo-motion-enabled) .demo-repeat { display: none; }
-}
+
 
 #portada-demo .demo-product { position: relative; }
 #portada-demo .demo-business-link { box-sizing: border-box; display: inline-flex; align-items: center; text-decoration: none; }
@@ -184,6 +180,3 @@
 
 /* No usar snap ni smooth en las pistas de avance continuo. */
 #demo-compras-local .demo-shops,#portada-demo .demo-products:not(.demo-expanded){scroll-behavior:auto;scroll-snap-type:none;overscroll-behavior-x:contain}
-:is(#portada-demo,#demo-compras-local) .demo-motion[hidden]{display:none!important}
-:is(#portada-demo,#demo-compras-local) .demo-heading{flex-wrap:wrap}
-:is(#portada-demo,#demo-compras-local) .demo-motion{font-size:.78rem;padding:6px 10px;min-height:36px}
