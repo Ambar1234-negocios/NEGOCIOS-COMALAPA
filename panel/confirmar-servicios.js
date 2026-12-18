@@ -19,5 +19,5 @@ function render(d){
  if(anteriores.length)grupo('Pendientes de días anteriores ('+anteriores.length+')',anteriores);
  if(d.servicios.length&&d.servicios.every(s=>s.estado==='confirmado'))list.append(node('p','Has confirmado todos tus servicios. ¡Gracias por tu trabajo!','ok'));
 }
-el('actualizar').onclick=()=>run();document.addEventListener('visibilitychange',()=>{if(!document.hidden)run();});run();
+window.addEventListener('hashchange',()=>location.reload());el('actualizar').onclick=()=>run();document.addEventListener('visibilitychange',()=>{if(!document.hidden)run();});run();
 })();
