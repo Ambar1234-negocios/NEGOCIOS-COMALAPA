@@ -36,3 +36,15 @@ Kushu Rolls: 10 archivos ya existentes en R2, comparados byte a byte con los ori
 | Restaurante Shangai | 1 | 1 | 0 | 29 |
 
 Restaurante Shangai: 29 archivos distintos verificados byte a byte contra el origen y CDN; 9 copiados, 20 previamente existentes. Inventario público: 92 referencias del perfil (90 del menú más logo y portada). Activación verificada en producción: 92/92 referencias del perfil y 90/90 del menú exclusivo apuntan a R2. El carrito de Mandaditos mostró 1 × Rollitos Primavera — $100.00; retirado sin enviar pedido real. Negocio cerrado.
+
+## Verificación del 18 de diciembre de 2026
+
+El commit `0cc9119bbc33efe8fb605f7c0c7b10e25526e1c2` activó 30 imágenes verificadas con respaldo en Supabase. Se comprobó nuevamente la activación pública y el carrito de estos tres negocios:
+
+| Negocio | Archivos distintos | Referencias perfil R2 | Referencias menú R2 | Carrito probado |
+|---|---:|---:|---:|---|
+| TacoYuca | 8 | 11/11 | 9/9 | Café, $25.00 |
+| Wings Home | 11 | 12/12 | 10/10 | BBQ, $100.00 |
+| Hamburguesas GOZAM | 11 | 11/11 | 9/9 | Hamburguesa tradicional, $85.00 |
+
+En los tres casos, logo, portada y fotografías existentes del menú apuntan a R2. No se enviaron pedidos reales; se retiraron los productos de prueba. La verificación original de los archivos corresponde al commit indicado; esta revisión confirma referencias públicas y carrito. Total de comida: 11 de 25 negocios, 194 archivos distintos; quedan 14 pendientes de auditoría/migración completa. Siguiente: Nutrisan.
