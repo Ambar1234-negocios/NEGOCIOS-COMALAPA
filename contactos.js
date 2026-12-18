@@ -63,7 +63,7 @@
       const informacion=document.createElement('div');
       const encabezado=document.createElement('h2');encabezado.className='mandaditos-titulo';encabezado.textContent='Mandaditos en Comalapa';
       const descripcion=document.createElement('p');descripcion.className='mandaditos-descripcion';descripcion.textContent='Compras locales y entrega a domicilio.';
-      const pedir=document.createElement('a');pedir.className='mandaditos-boton';pedir.textContent='Pedir un mandadito';
+      const pedir=document.createElement('a');pedir.className='mandaditos-boton';pedir.textContent='Pedir un mandadito por WhatsApp';
       const mensajeMandadito='Hola, me gustaría solicitar un servicio de mandaditos. ¿Me pueden apoyar?';
       pedir.href='https://wa.me/'+api.actual.mandaditos.numero+'?text='+encodeURIComponent(mensajeMandadito);
       pedir.target='_blank';pedir.rel='noopener noreferrer';
