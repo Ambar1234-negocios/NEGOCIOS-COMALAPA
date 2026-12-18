@@ -55,4 +55,4 @@ En los tres casos, logo, portada y fotografías existentes del menú apuntan a R
 
 ## Frappés Aguilar — 18 de diciembre de 2026
 
-18 archivos distintos del perfil y 21 productos publicados inventariados; 18 copiados y cotejados byte a byte contra origen, R2 y CDN. Activación pendiente de verificación pública y carrito. Originales intactos.
+18 archivos distintos del perfil y 21 productos publicados inventariados; 18 copiados y cotejados byte a byte contra origen, R2 y CDN. Activación comprobada en producción: 23/23 referencias del perfil y 22/22 del menú exclusivo desde R2. Carrito probado con Frappé de Nutella ($85.00), retirado sin enviar pedido real. Originales intactos. Negocio cerrado. Total comida: 13 de 25 negocios; 240 archivos distintos contabilizados.
