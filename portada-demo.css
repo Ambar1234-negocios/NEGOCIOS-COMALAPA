@@ -183,7 +183,7 @@
 #portada-demo .demo-product-photo .demo-business-link { margin-top: auto; }
 
 /* No usar snap ni smooth en las pistas de avance continuo. */
-#portada-demo .demo-shops,#portada-demo .demo-products:not(.demo-expanded){scroll-behavior:auto;scroll-snap-type:none;overscroll-behavior-x:contain}
-#portada-demo .demo-motion[hidden]{display:none!important}
-#portada-demo .demo-heading{flex-wrap:wrap}
-#portada-demo .demo-motion{font-size:.78rem;padding:6px 10px;min-height:36px}
+#demo-compras-local .demo-shops,#portada-demo .demo-products:not(.demo-expanded){scroll-behavior:auto;scroll-snap-type:none;overscroll-behavior-x:contain}
+:is(#portada-demo,#demo-compras-local) .demo-motion[hidden]{display:none!important}
+:is(#portada-demo,#demo-compras-local) .demo-heading{flex-wrap:wrap}
+:is(#portada-demo,#demo-compras-local) .demo-motion{font-size:.78rem;padding:6px 10px;min-height:36px}
