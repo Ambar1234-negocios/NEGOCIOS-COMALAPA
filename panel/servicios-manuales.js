@@ -14,32 +14,46 @@ async function cargar(){
  for(const r of result.repartidores.filter(r=>r.activo))select.add(new Option(r.nombre,r.id));
  if([...select.options].some(o=>o.value===prev))select.value=prev;
  get('servicios-maestro').hidden=!result.maestro;
- get('servicios-manual-form').hidden=result.cerrado||fecha.value!==(result.fecha_actual||hoy());
+ get('servicios-manual-form').hidden=fecha.value<'2026-12-08'||fecha.value>(result.fecha_actual||hoy());
+ get('servicios-fecha-registro').textContent='Registrar para: '+fechaBonita(fecha.value)+(result.cerrado?' · jornada cerrada: se agregará como pendiente':'');
+ get('servicios-cerrar').disabled=!result.servicios.length;
+ if(result.cerrado)mostrarEnlaces(result);else get('servicios-cierre').replaceChildren();
  const list=get('servicios-lista');list.replaceChildren(nodo('h3',result.servicios.length+' servicios'));
  for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor);list.append(nodo('p','#'+s.folio+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));}
  get('servicios-cerrar').disabled=!result.servicios.length;
  get('servicios-rider-form').hidden=!result.maestro;
  const admin=get('servicios-admin-lista');admin.replaceChildren();
  const action=(parent,label,args)=>{const b=nodo('button',label,'secundario');b.type='button';b.onclick=()=>run(async()=>{if(!await rpc('servicios_manual_admin',args))throw Error('No se aplicó el cambio');await cargar();});parent.append(b);};
- for(const r of result.repartidores){const row=nodo('div',undefined,'tarjeta');row.append(nodo('strong',r.nombre+' · '+(r.activo?'Activo':'Inactivo')));if(result.maestro){action(row,r.activo?'Desactivar':'Activar',{accion:'activo',rider:r.id,valor:!r.activo});const b=nodo('button','Restablecer PIN','secundario');b.type='button';b.onclick=()=>{const pin=prompt('Nuevo PIN de cuatro dígitos');if(pin===null)return;if(!/^[0-9]{4}$/.test(pin)){status('PIN inválido');return;}run(async()=>{await rpc('servicios_manual_admin',{accion:'pin',rider:r.id,pin});status('PIN actualizado');});};row.append(b);}admin.append(row);}
- if(result.maestro)for(const r of result.repartidores){const rows=result.servicios.filter(s=>s.repartidor===r.id);const due=rows.filter(s=>s.estado==='confirmado'&&!s.pagado);if(!rows.length)continue;const group=nodo('div',undefined,'tarjeta');group.append(nodo('h4',r.nombre+' · Pendiente '+(due.reduce((a,s)=>a+s.comision_centavos,0)/100).toLocaleString('es-MX',{style:'currency',currency:'MXN'})));for(const s of rows){const item=nodo('div');item.append(nodo('p','#'+s.folio+' '+s.referencia+' · '+s.estado+(s.pagado?' · Pagado':'')));if(['faltante','rechazado'].includes(s.estado)){action(item,'Aprobar',{accion:'resolver',servicio:s.id,valor:true});action(item,'Cancelar',{accion:'resolver',servicio:s.id,valor:false});}if(s.estado==='confirmado'&&!s.pagado)action(item,'Marcar pagado',{accion:'pagar',servicio:s.id});group.append(item);}admin.append(group);}
+ for(const r of result.repartidores){const row=nodo('div',undefined,'tarjeta');row.append(nodo('strong',r.nombre+' · '+(r.activo?'Activo':'Inactivo')));if(result.maestro){action(row,r.activo?'Desactivar':'Activar',{accion:'activo',rider:r.id,valor:!r.activo});row.append(nodo('p',r.telefono?'WhatsApp: +'+r.telefono:'Sin WhatsApp'));const b=nodo('button','Editar WhatsApp','secundario');b.type='button';b.onclick=()=>{const telefono=prompt('WhatsApp de '+r.nombre,r.telefono||'');if(telefono===null)return;run(async()=>{if(!await rpc('servicios_manual_contacto',{accion:'telefono',rider:r.id,telefono}))throw Error('No se aplicó el cambio');await cargar();});};row.append(b);if(r.activo){const renovar=nodo('button','Renovar enlace privado','secundario');renovar.type='button';renovar.onclick=()=>{if(confirm('¿Invalidar el enlace anterior de '+r.nombre+'?'))run(async()=>{await rpc('servicios_manual_contacto',{accion:'rotar',rider:r.id});await cargar();});};row.append(renovar);}}admin.append(row);}
+ if(result.maestro)admin.append(nodo('h3','Comisiones de la semana de la fecha consultada'));if(result.maestro)for(const r of result.repartidores){const rows=(result.semana||[]).filter(s=>s.repartidor===r.id);const due=rows.filter(s=>s.estado==='confirmado'&&!s.pagado);if(!rows.length)continue;const group=nodo('div',undefined,'tarjeta');group.append(nodo('h4',r.nombre+' · Semana: '+rows.length+' servicios · Pendiente '+(due.reduce((a,s)=>a+s.comision_centavos,0)/100).toLocaleString('es-MX',{style:'currency',currency:'MXN'})));for(const s of rows){const item=nodo('div');item.append(nodo('p',s.fecha+' · #'+s.folio+' '+s.referencia+' · '+s.estado+(s.pagado?' · Pagado':'')));if(['faltante','rechazado'].includes(s.estado)){action(item,'Aprobar',{accion:'resolver',servicio:s.id,valor:true});action(item,'Cancelar',{accion:'resolver',servicio:s.id,valor:false});}if(s.estado==='confirmado'&&!s.pagado)action(item,'Marcar pagado',{accion:'pagar',servicio:s.id});group.append(item);}admin.append(group);}
  status('Historial actualizado.');
 }
 get('servicios-manual-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
  const rider=get('servicios-rider').value,detalle=get('servicios-referencia').value.trim();if(!rider||!detalle)return;
- const key=JSON.stringify([rider,detalle]);if(!clave||clave.key!==key)clave={key,id:crypto.randomUUID()};
- const f=await rpc('servicios_manual_registrar',{clave:clave.id,rider,detalle});
+ const dia=get('servicios-fecha').value;if(!data||!dia)return;if((data.cerrado||dia!==data.fecha_actual)&&!confirm('¿Registrar este servicio atrasado para '+fechaBonita(dia)+'?'))return;
+ const key=JSON.stringify([rider,detalle,dia]);if(!clave||clave.key!==key)clave={key,id:crypto.randomUUID()};
+ const f=await rpc('servicios_manual_registrar_fecha',{clave:clave.id,rider,detalle,dia});
  clave=null;get('servicios-referencia').value='';await cargar();status('Servicio registrado · folio '+f);
 });});
+function mostrarEnlaces(result){
+ const cont=get('servicios-cierre');cont.replaceChildren(nodo('h3','Enviar confirmación individual por WhatsApp'));
+ for(const r of result.repartidores.filter(r=>r.activo&&r.enlace)){
+  const rows=result.servicios.filter(s=>s.repartidor===r.id),confirmados=rows.filter(s=>s.estado==='confirmado').length;
+  const row=nodo('div',undefined,'tarjeta');row.append(nodo('strong',r.nombre),nodo('p',confirmados+'/'+rows.length+' confirmados en esta jornada'));
+  if(/^[0-9]{12}$/.test(r.telefono||'')){
+   const url=new URL('confirmar-servicios.html',location.href);url.hash=r.enlace;
+   const link=nodo('a','Enviar por WhatsApp','enlace-boton');
+   link.href='https://wa.me/'+r.telefono+'?text='+encodeURIComponent('Hola, '+r.nombre+' 👋 Por favor revisa y confirma tus servicios del día y los pendientes anteriores: '+url.href);
+   link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+  }else row.append(nodo('p','Falta registrar el número de WhatsApp.'));
+  cont.append(row);
+ }
+}
 get('servicios-cerrar').onclick=()=>run(async()=>{
- if(!data?.cerrado&&!confirm('¿Cerrar la jornada de esta fecha? No se podrán registrar más servicios en ella.'))return;
- const token=await rpc('servicios_manual_cerrar',{dia:get('servicios-fecha').value});
- const url=new URL('confirmar-servicios.html',location.href);url.hash=token;
- const link=nodo('a','Compartir cierre por WhatsApp','enlace-boton');link.href='https://wa.me/?text='+encodeURIComponent('Revisa y confirma tus servicios de la jornada: '+url.href);link.target='_blank';link.rel='noopener noreferrer';
- const copy=nodo('input');copy.readOnly=true;copy.value=url.href;copy.setAttribute('aria-label','Enlace de jornada');
- get('servicios-cierre').replaceChildren(link,copy);await cargar();
+ if(!data?.cerrado&&!confirm('¿Cerrar la jornada de esta fecha? Podrás agregar servicios olvidados después.'))return;
+ await rpc('servicios_manual_cerrar',{dia:get('servicios-fecha').value});await cargar();
 });
-get('servicios-rider-form').addEventListener('submit',e=>{e.preventDefault();const nombre=get('servicios-nombre').value.trim(),pin=prompt('PIN de cuatro dígitos para '+nombre);if(pin===null)return;if(!nombre||! /^[0-9]{4}$/.test(pin)){status('Nombre o PIN inválido');return;}run(async()=>{await rpc('servicios_manual_admin',{accion:'agregar',nombre,pin});get('servicios-rider-form').reset();await cargar();});});
+get('servicios-rider-form').addEventListener('submit',e=>{e.preventDefault();const nombre=get('servicios-nombre').value.trim(),telefono=prompt('WhatsApp de '+nombre);if(!nombre||telefono===null)return;run(async()=>{await rpc('servicios_manual_contacto',{accion:'agregar',nombre,telefono});get('servicios-rider-form').reset();await cargar();});});
 get('servicios-recargar').onclick=()=>run(cargar);
 get('servicios-fecha').onchange=()=>{seguirHoy=false;get('servicios-cierre').replaceChildren();run(cargar);};
 get('servicios-hoy').onclick=()=>{seguirHoy=true;get('servicios-cierre').replaceChildren();run(cargar);};

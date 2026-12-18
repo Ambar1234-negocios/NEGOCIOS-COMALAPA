@@ -1,8 +1,23 @@
 'use strict';
-(()=>{const el=id=>document.getElementById(id),token=location.hash.slice(1),base='https://gyvoyzxsgckpfkagzjtf.supabase.co',key='sb_publishable_i9NtjLajxExcefezErM2wQ_JDHUPvlD';let session=null,busy=false;
-async function rpc(name,body){const r=await fetch(base+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('No se pudo completar la consulta');const d=await r.json();if(d?.error)throw Error(d.error);return d;}
-async function run(f){if(busy)return;busy=true;try{await f();el('estado').textContent='';}catch(e){el('estado').textContent=e.message;}finally{busy=false;}}
-function render(d){const list=el('lista');list.replaceChildren();for(const s of d.servicios){const div=document.createElement('div'),label=document.createElement('p');label.textContent='#'+s.folio+' · '+s.referencia+' · '+s.estado;div.append(label);if(s.estado==='pendiente'){const select=document.createElement('select');select.dataset.servicio=s.id;select.required=true;for(const [v,t] of [['','Selecciona'],['confirmado','Sí lo realicé'],['rechazado','No lo realicé']])select.add(new Option(t,v));div.append(select);}list.append(div);}el('total').textContent='Comisión pendiente de transferir: $'+(d.total_centavos/100).toFixed(2)+' MXN';el('revision').hidden=false;}
-el('acceso').onsubmit=e=>{e.preventDefault();run(async()=>{session=null;el('revision').hidden=true;el('lista').replaceChildren();el('total').textContent='';const auth={enlace:token,rider:el('rider').value,pin:el('pin').value};const d=await rpc('servicios_manual_revisar',auth);session=auth;el('pin').value='';render(d);});};
-el('revision').onsubmit=e=>{e.preventDefault();run(async()=>{if(!session)return;const decisiones=Object.fromEntries([...el('lista').querySelectorAll('select')].map(s=>[s.dataset.servicio,s.value]));const extra=el('extra').value.trim();const d=await rpc('servicios_manual_revisar',{...session,decisiones,faltantes:extra?[extra]:[]});el('extra').value='';render(d);});};
-run(async()=>{if(!/^[0-9a-f-]{36}$/i.test(token))throw Error('Enlace inválido');const team=await rpc('servicios_manual_equipo',{enlace:token});if(!team.length)throw Error('Enlace vencido o inválido');el('rider').replaceChildren(new Option('Selecciona tu nombre',''));for(const r of team)el('rider').add(new Option(r.nombre,r.id));});})();
+(()=>{
+const el=id=>document.getElementById(id),token=location.hash.slice(1),base='https://gyvoyzxsgckpfkagzjtf.supabase.co',key='sb_publishable_i9NtjLajxExcefezErM2wQ_JDHUPvlD';
+let busy=false;
+const node=(tag,value,cls)=>{const x=document.createElement(tag);if(value!=null)x.textContent=value;if(cls)x.className=cls;return x;};
+const fecha=d=>new Date(d+'T12:00:00-06:00').toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric',month:'long'});
+async function rpc(body){const response=await fetch(base+'/rest/v1/rpc/servicios_manual_personal',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({enlace:token,...body}),cache:'no-store'});if(!response.ok)throw Error('No fue posible consultar. Intenta nuevamente.');const d=await response.json();if(d.error)throw Error(d.error);return d;}
+async function run(body={}){if(busy)return;busy=true;el('actualizar').disabled=true;try{if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token))throw Error('Enlace inválido. Solicita tu enlace personal a recepción.');render(await rpc(body));el('estado').textContent=body.servicio?'Respuesta guardada.':'';}catch(e){el('estado').textContent=e.message;}finally{busy=false;el('actualizar').disabled=false;}}
+function render(d){
+ el('saludo').textContent='Hola, '+d.nombre+' 👋';
+ const list=el('lista');list.replaceChildren();
+ const dia=d.servicios.filter(s=>s.fecha===d.fecha),anteriores=d.servicios.filter(s=>s.fecha!==d.fecha);
+ el('resumen').textContent='Jornada cerrada: '+fecha(d.fecha)+(d.fecha!==d.fecha_actual?' · La jornada de hoy puede estar aún abierta.':'');
+ function grupo(titulo,rows){list.append(node('h2',titulo));if(!rows.length){list.append(node('p','No hay servicios en este apartado.','nota'));return;}for(const s of rows){
+  const row=node('article',null,'servicio');row.append(node('p',fecha(s.fecha)+' · #'+s.folio,'nota'),node('strong',s.referencia));
+  if(s.estado==='pendiente'){const controls=node('div',null,'acciones');for(const [decision,label] of [['confirmado','Aceptar'],['rechazado','No lo realicé']]){const b=node('button',label,decision==='rechazado'?'secundario':'');b.type='button';b.onclick=()=>{if(decision==='rechazado'&&!confirm('¿Marcar este servicio como no realizado?'))return;run({servicio:s.id,decision});};controls.append(b);}row.append(controls);}else row.append(node('p',s.estado==='confirmado'?'✓ Confirmado':s.estado==='rechazado'?'En aclaración':s.estado==='faltante'?'En revisión':'Cancelado',s.estado==='confirmado'?'ok':'nota'));list.append(row);
+ }}
+ grupo('Servicios de la jornada ('+dia.filter(s=>s.estado==='confirmado').length+'/'+dia.length+' confirmados)',dia);
+ if(anteriores.length)grupo('Pendientes de días anteriores ('+anteriores.length+')',anteriores);
+ if(d.servicios.length&&d.servicios.every(s=>s.estado==='confirmado'))list.append(node('p','Has confirmado todos tus servicios. ¡Gracias por tu trabajo!','ok'));
+}
+el('actualizar').onclick=()=>run();document.addEventListener('visibilitychange',()=>{if(!document.hidden)run();});run();
+})();
