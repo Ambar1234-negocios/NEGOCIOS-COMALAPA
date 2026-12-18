@@ -102,17 +102,30 @@
 
   const shops = document.querySelector('#demo-compras-local .demo-shops');
   const track = shops.querySelector('.demo-shop-track');
+  const mensajesCompra = {
+    'Bodega Aurrerá': 'Hola, quiero realizar un pedido de Bodega Aurrerá.',
+    'Súper Willys': 'Hola, quiero realizar un pedido de Súper Willys.',
+    'Carnicería': 'Hola, quiero realizar un pedido de carnicería.',
+    'Farmacia': 'Hola, quiero realizar un pedido de farmacia.',
+    'Ferretería': 'Hola, quiero realizar un pedido de ferretería.',
+    'Otro': 'Hola, quiero solicitar una compra por encargo.'
+  };
   for (const [label, icon] of choices) {
     store.add(new Option(label, label));
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'demo-shop';
+    const link = document.createElement(staging ? 'button' : 'a');
+    if (staging) link.type = 'button';
+    else {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-disabled', 'true');
+    }
+    link.className = 'demo-shop';
     const symbol = document.createElement('span');
     symbol.setAttribute('aria-hidden', 'true');
     symbol.textContent = icon;
-    button.append(symbol, label);
-    button.dataset.shop = label;
-    track.append(button);
+    link.append(symbol, label);
+    link.dataset.shop = label;
+    track.append(link);
   }
 
   for (const item of [...track.children]) {
@@ -121,10 +134,35 @@
     copy.setAttribute('aria-hidden', 'true');
     track.append(copy);
   }
-  track.addEventListener('click', event => {
-    const button = event.target.closest('[data-shop]');
-    if (button) openPurchase(button.dataset.shop);
-  });
+
+  if (staging) {
+    track.addEventListener('click', event => {
+      const item = event.target.closest('[data-shop]');
+      if (!item) return;
+      resultStatus.textContent = 'WhatsApp simulado: ' + mensajesCompra[item.dataset.shop] + ' No se envió ningún mensaje.';
+      openDialog('Compra por encargo · DEMO', result);
+    });
+  } else {
+    // El contacto es el mismo que configura el panel maestro para Mandaditos.
+    // Los enlaces se habilitan solo cuando existe un destino válido, sin abrir formularios.
+    const contactos = window.ContactosExhibicion;
+    const activarEnlaces = () => {
+      const numero = contactos?.numero(contactos.actual?.mandaditos?.numero);
+      if (numero) {
+        for (const link of track.querySelectorAll('[data-shop]')) {
+          link.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(mensajesCompra[link.dataset.shop]);
+          link.removeAttribute('aria-disabled');
+        }
+      } else {
+        const aviso = document.createElement('p');
+        aviso.className = 'demo-note';
+        aviso.setAttribute('role', 'status');
+        aviso.textContent = 'El contacto de Mandaditos no está disponible por el momento.';
+        shops.after(aviso);
+      }
+    };
+    Promise.resolve(contactos?.lista).then(activarEnlaces, activarEnlaces);
+  }
 
   const online = document.querySelector('#demo-encargo button');
   store.add(new Option('Compra en línea', 'Compra en línea'));

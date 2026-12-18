@@ -180,3 +180,7 @@
 
 /* No usar snap ni smooth en las pistas de avance continuo. */
 #demo-compras-local .demo-shops,#portada-demo .demo-products:not(.demo-expanded){scroll-behavior:auto;scroll-snap-type:none;overscroll-behavior-x:contain}
+
+#demo-compras-local a.demo-shop{text-decoration:none;box-sizing:border-box;cursor:pointer;text-align:center}
+#demo-compras-local a.demo-shop[aria-disabled="true"]{cursor:default;opacity:.65}
+#demo-compras-local a.demo-shop[href]:hover{background:#e6f4ec}
