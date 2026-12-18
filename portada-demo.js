@@ -204,42 +204,72 @@
     event.currentTarget.textContent = expanded ? 'Ver carrusel' : 'Ver todo';
   });
 
+  // Desplazamiento continuo compatible con pantallas táctiles y altas tasas de refresco.
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let previousTime;
-  let shopPosition = 0;
-  function moveShops(time) {
-    const elapsed = Math.min(time - (previousTime ?? time), 50);
-    previousTime = time;
-    const loopWidth = track.children[choices.length].offsetLeft - track.firstElementChild.offsetLeft;
-    if (loopWidth && !document.hidden && !reducedMotion.matches && !modal.open &&
-        !shops.matches(':active')) {
-      if (Math.abs(shops.scrollLeft - shopPosition) > 1) shopPosition = shops.scrollLeft;
-      shopPosition = (shopPosition + elapsed * 0.027) % loopWidth;
-      shops.scrollLeft = shopPosition;
-    }
-    requestAnimationFrame(moveShops);
-  }
-  requestAnimationFrame(moveShops);
-
-  let trendFrame;
-  let trendPosition = 0;
-  const trendVisible=()=>{const r=grid.getBoundingClientRect();return grid.isConnected&&r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth&&grid.checkVisibility?.({checkVisibilityCSS:true})!==false;};
-  function moveTrends(time) {
-    const elapsed = Math.min(time - (trendFrame ?? time), 50);
-    trendFrame = time;
-    const copy = grid.querySelector('.demo-repeat');
-    if (copy && !document.hidden && trendVisible() && !reducedMotion.matches && !modal.open &&
-        !grid.matches('.demo-expanded, :active')) {
-      const width = copy.offsetLeft - grid.firstElementChild.offsetLeft;
-      if (width > grid.clientWidth) {
-        if (Math.abs(grid.scrollLeft - trendPosition) > 1) trendPosition = grid.scrollLeft;
-        trendPosition = (trendPosition + elapsed * 0.035) % width;
-        grid.scrollLeft = trendPosition;
+  function prepararCarrusel(fila, obtenerCopia, velocidad, expandido = () => false) {
+    let pausaHasta = 0, presionado = false, posicion = 0, anterior, ultimoEscrito = null;
+    let movilidadManual = false;
+    const visible = () => {
+      const r = fila.getBoundingClientRect();
+      return fila.isConnected && r.width > 0 && r.height > 0 &&
+        r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    };
+    const pausa = () => { pausaHasta = performance.now() + 1800; };
+    fila.addEventListener('pointerdown', () => { presionado = true; pausa(); }, {passive:true});
+    const soltar = () => { if (presionado) { presionado = false; pausa(); } };
+    window.addEventListener('pointerup', soltar, {passive:true});
+    window.addEventListener('pointercancel', soltar, {passive:true});
+    // Algunos navegadores móviles mantienen :active tras un toque; no lo usamos como bloqueo.
+    fila.addEventListener('touchend', soltar, {passive:true});
+    fila.addEventListener('touchcancel', soltar, {passive:true});
+    window.addEventListener('blur', soltar);
+    fila.addEventListener('wheel', pausa, {passive:true});
+    fila.addEventListener('keydown', pausa);
+    const encabezado = fila.closest('section')?.querySelector('.demo-heading');
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'demo-all demo-motion';
+    const actualizarControl = () => {
+      if (!reducedMotion.matches) movilidadManual = false;
+      control.hidden = !reducedMotion.matches;
+      control.textContent = movilidadManual ? 'Pausar movimiento' : 'Activar movimiento';
+      control.setAttribute('aria-pressed', String(movilidadManual));
+      fila.classList.toggle('demo-motion-enabled', movilidadManual);
+    };
+    control.addEventListener('click', () => { movilidadManual = !movilidadManual; actualizarControl(); });
+    encabezado?.append(control);
+    reducedMotion.addEventListener?.('change', actualizarControl);
+    actualizarControl();
+    function mover(tiempo) {
+      const dt = Math.min(tiempo - (anterior ?? tiempo), 50);
+      anterior = tiempo;
+      const copia = obtenerCopia();
+      if (copia && !document.hidden && visible() && (!reducedMotion.matches || movilidadManual) &&
+          !modal.open && !expandido() && !presionado && tiempo >= pausaHasta &&
+          !fila.querySelector(':focus-visible')) {
+        const primero = fila.matches('.demo-shops') ? track.firstElementChild : fila.firstElementChild;
+        const ciclo = primero ? copia.offsetLeft - primero.offsetLeft : 0;
+        const maximo = fila.scrollWidth - fila.clientWidth;
+        if (ciclo > 0 && maximo >= ciclo - 2) {
+          // Acumular fracciones, escribir solo píxeles enteros y recuperar el desplazamiento manual.
+          if (ultimoEscrito === null || Math.abs(fila.scrollLeft - ultimoEscrito) > 1) posicion = fila.scrollLeft;
+          posicion = (posicion + dt * velocidad) % ciclo;
+          const destino = Math.min(Math.floor(posicion), maximo);
+          if (destino !== ultimoEscrito) {
+            fila.scrollLeft = destino;
+            ultimoEscrito = fila.scrollLeft;
+          }
+        }
+      } else {
+        posicion = fila.scrollLeft;
+        ultimoEscrito = null;
       }
+      requestAnimationFrame(mover);
     }
-    requestAnimationFrame(moveTrends);
+    requestAnimationFrame(mover);
   }
-  requestAnimationFrame(moveTrends);
+  prepararCarrusel(shops, () => track.children[choices.length], 0.035);
+  prepararCarrusel(grid, () => grid.querySelector('.demo-repeat'), 0.045, () => grid.classList.contains('demo-expanded'));
 
   form.addEventListener('submit', event => {
     event.preventDefault();
