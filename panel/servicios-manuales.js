@@ -48,16 +48,16 @@ function pintarResumenRango(result){
  const resumen=nodo('div',undefined,'tarjeta');
  resumen.append(
   nodo('h4',titulo+' · '+fechaBonita(result.desde)+' al '+fechaBonita(result.hasta)),
-  nodo('strong',result.total_confirmados+' servicios realizados'),
-  nodo('p',result.total_registrados+' registrados · '+result.total_pendientes+' pendientes · '+result.total_no_realizados+' no realizados')
+  nodo('strong',result.total_registrados+' servicios registrados'),
+  nodo('p',result.total_confirmados+' confirmados como realizados · '+result.total_pendientes+' pendientes · '+result.total_no_realizados+' no realizados')
  );
  cont.append(resumen);
  for(const r of result.repartidores){
   const row=nodo('div',undefined,'tarjeta');
   row.append(
    nodo('h4',r.nombre),
-   nodo('strong',r.confirmados+' servicios realizados'),
-   nodo('p',r.registrados+' registrados · '+r.pendientes+' pendientes · '+r.no_realizados+' no realizados')
+   nodo('strong',r.registrados+' servicios registrados'),
+   nodo('p',r.confirmados+' confirmados como realizados · '+r.pendientes+' pendientes · '+r.no_realizados+' no realizados')
   );
   cont.append(row);
  }
