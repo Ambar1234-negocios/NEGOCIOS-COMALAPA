@@ -26,7 +26,7 @@ async function cargar(){
  get('servicios-cerrar').disabled=!result.servicios.length;
  if(result.cerrado)mostrarEnlaces(result);else get('servicios-cierre').replaceChildren();
  const list=get('servicios-lista');list.replaceChildren(nodo('h3',result.servicios.length+' servicios'));
- for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor);list.append(nodo('p','#'+s.folio+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));}
+ for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor),item=nodo('div',undefined,result.maestro?'tarjeta':'');item.append(nodo('p','#'+s.folio+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));if(result.maestro&&!s.pagado&&['pendiente','confirmado','faltante','rechazado'].includes(s.estado)){const cancelar=nodo('button','Cancelar registro','secundario');cancelar.type='button';cancelar.onclick=()=>{if(!confirm('¿Cancelar el servicio #'+s.folio+'? El registro se conservará como cancelado.'))return;run(async()=>{if(!await rpc('servicios_manual_admin',{accion:'cancelar',servicio:s.id}))throw Error('El servicio ya no está disponible para cancelar');await cargar();status('Servicio #'+s.folio+' cancelado.');});};item.append(cancelar);}list.append(item);}
  get('servicios-cierre-resumen').textContent=fechaBonita(fecha.value)+' · '+result.servicios.length+' servicios registrados';
  get('servicios-cerrar').disabled=!result.servicios.length;
  get('servicios-rider-form').hidden=!result.maestro;
