@@ -13,6 +13,13 @@ async function cargar(){
  const select=get('servicios-rider'),prev=select.value;select.replaceChildren(new Option('Selecciona repartidor',''));
  for(const r of result.repartidores.filter(r=>r.activo))select.add(new Option(r.nombre,r.id));
  if([...select.options].some(o=>o.value===prev))select.value=prev;
+ const reporteSelect=get('servicios-reporte-rider'),reportePrev=reporteSelect.value;
+ reporteSelect.replaceChildren(new Option('Todos los repartidores',''));
+ for(const r of result.repartidores)reporteSelect.add(new Option(r.nombre,r.id));
+ if([...reporteSelect.options].some(o=>o.value===reportePrev))reporteSelect.value=reportePrev;
+ const reporteDesde=get('servicios-reporte-desde'),reporteHasta=get('servicios-reporte-hasta');
+ if(!reporteDesde.value)reporteDesde.value=fecha.value;
+ if(!reporteHasta.value)reporteHasta.value=fecha.value;
  get('servicios-maestro').hidden=!result.maestro;
  get('servicios-manual-form').hidden=fecha.value<'2026-12-08'||fecha.value>(result.fecha_actual||hoy());
  get('servicios-fecha-registro').textContent='Registrar para: '+fechaBonita(fecha.value)+(result.cerrado?' · jornada cerrada: se agregará como pendiente':'');
@@ -34,6 +41,36 @@ get('servicios-manual-form').addEventListener('submit',e=>{e.preventDefault();ru
  const key=JSON.stringify([rider,detalle,dia]);if(!clave||clave.key!==key)clave={key,id:crypto.randomUUID()};
  const f=await rpc('servicios_manual_registrar_fecha',{clave:clave.id,rider,detalle,dia});
  clave=null;get('servicios-referencia').value='';await cargar();status('Servicio registrado · folio '+f);
+});});
+function pintarResumenRango(result){
+ const cont=get('servicios-reporte-resultado');cont.replaceChildren();
+ const titulo=result.filtro_repartidor?'Resultado individual':'Resultado de todo el equipo';
+ const resumen=nodo('div',undefined,'tarjeta');
+ resumen.append(
+  nodo('h4',titulo+' · '+fechaBonita(result.desde)+' al '+fechaBonita(result.hasta)),
+  nodo('strong',result.total_confirmados+' servicios realizados'),
+  nodo('p',result.total_registrados+' registrados · '+result.total_pendientes+' pendientes · '+result.total_no_realizados+' no realizados')
+ );
+ cont.append(resumen);
+ for(const r of result.repartidores){
+  const row=nodo('div',undefined,'tarjeta');
+  row.append(
+   nodo('h4',r.nombre),
+   nodo('strong',r.confirmados+' servicios realizados'),
+   nodo('p',r.registrados+' registrados · '+r.pendientes+' pendientes · '+r.no_realizados+' no realizados')
+  );
+  cont.append(row);
+ }
+ if(!result.repartidores.length)cont.append(nodo('p','No hay repartidores para mostrar en este rango.'));
+}
+get('servicios-reporte-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
+ const desde=get('servicios-reporte-desde').value,hasta=get('servicios-reporte-hasta').value;
+ if(!desde||!hasta){get('servicios-reporte-estado').textContent='Selecciona ambas fechas.';return;}
+ if(desde>hasta){get('servicios-reporte-estado').textContent='La fecha inicial no puede ser posterior a la fecha final.';return;}
+ get('servicios-reporte-estado').textContent='Consultando servicios…';
+ const result=await rpc('servicios_manual_resumen',{desde,hasta,rider:get('servicios-reporte-rider').value||null});
+ pintarResumenRango(result);
+ get('servicios-reporte-estado').textContent='Resumen actualizado.';
 });});
 function mostrarEnlaces(result){
  const cont=get('servicios-cierre');cont.replaceChildren(nodo('h3','Enviar confirmación individual por WhatsApp'));
