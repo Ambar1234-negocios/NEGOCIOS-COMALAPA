@@ -9,7 +9,7 @@ const status=t=>get('servicios-estado').textContent=t;
 const run=async f=>{if(busy)return;busy=true;try{await f()}catch(e){status(e.message)}finally{busy=false;}};
 async function cargar(){
  const fecha=get('servicios-fecha');if(seguirHoy||!fecha.value)fecha.value=hoy();
- let result=await rpc('servicios_manual_listar',{dia:fecha.value});if(seguirHoy&&result.fecha_actual&&fecha.value!==result.fecha_actual){fecha.value=result.fecha_actual;result=await rpc('servicios_manual_listar',{dia:fecha.value});}data=result;ultimoDia=hoy();get('servicios-dia-actual').textContent='Jornada actual: '+fechaBonita(result.fecha_actual||hoy());get('servicios-corte-fecha').textContent=result.corte_en?'Corte realizado: '+hora(result.corte_en):'Jornada consultada sin cerrar';
+ let result=await rpc('servicios_manual_listar',{dia:fecha.value});if(seguirHoy&&result.fecha_actual&&fecha.value!==result.fecha_actual){fecha.value=result.fecha_actual;result=await rpc('servicios_manual_listar',{dia:fecha.value});}data=result;ultimoDia=hoy();const cierreFecha=get('servicios-cierre-fecha');if(!cierreFecha.value)cierreFecha.value=fecha.value;get('servicios-dia-actual').textContent='Jornada actual: '+fechaBonita(result.fecha_actual||hoy());get('servicios-corte-fecha').textContent=result.corte_en?'Corte realizado: '+hora(result.corte_en):'Jornada consultada sin cerrar';
  const select=get('servicios-rider'),prev=select.value;select.replaceChildren(new Option('Selecciona repartidor',''));
  for(const r of result.repartidores.filter(r=>r.activo))select.add(new Option(r.nombre,r.id));
  if([...select.options].some(o=>o.value===prev))select.value=prev;
@@ -27,6 +27,7 @@ async function cargar(){
  if(result.cerrado)mostrarEnlaces(result);else get('servicios-cierre').replaceChildren();
  const list=get('servicios-lista');list.replaceChildren(nodo('h3',result.servicios.length+' servicios'));
  for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor);list.append(nodo('p','#'+s.folio+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));}
+ get('servicios-cierre-resumen').textContent=fechaBonita(fecha.value)+' · '+result.servicios.length+' servicios registrados';
  get('servicios-cerrar').disabled=!result.servicios.length;
  get('servicios-rider-form').hidden=!result.maestro;
  const admin=get('servicios-admin-lista');admin.replaceChildren();
@@ -59,6 +60,16 @@ function pintarResumenRango(result){
    nodo('strong',r.registrados+' servicios registrados'),
    nodo('p',r.confirmados+' confirmados como realizados · '+r.pendientes+' pendientes · '+r.no_realizados+' no realizados')
   );
+  const privado=data?.repartidores?.find(x=>x.id===r.id);
+  if(r.registrados>0&&privado?.enlace){
+   const url=new URL('confirmar-servicios.html',location.href);url.searchParams.set('desde',result.desde);url.searchParams.set('hasta',result.hasta);url.hash=privado.enlace;
+   if(/^[0-9]{12}$/.test(privado.telefono||'')){
+    const link=nodo('a','Enviar periodo por WhatsApp','enlace-boton servicios-whatsapp');
+    link.href='https://wa.me/'+privado.telefono+'?text='+encodeURIComponent('Hola, '+r.nombre+' 👋 Revisa y confirma tus servicios del '+result.desde+' al '+result.hasta+': '+url.href);link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+   }else{
+    const link=nodo('a','Abrir enlace privado','enlace-boton');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';row.append(link,nodo('p','Falta registrar su WhatsApp para enviarlo directamente.'));
+   }
+  }
   cont.append(row);
  }
  if(!result.repartidores.length)cont.append(nodo('p','No hay repartidores para mostrar en este rango.'));
@@ -92,9 +103,11 @@ get('servicios-cerrar').onclick=()=>run(async()=>{
 });
 get('servicios-rider-form').addEventListener('submit',e=>{e.preventDefault();const nombre=get('servicios-nombre').value.trim(),telefono=prompt('WhatsApp de '+nombre);if(!nombre||telefono===null)return;run(async()=>{await rpc('servicios_manual_contacto',{accion:'agregar',nombre,telefono});get('servicios-rider-form').reset();await cargar();});});
 get('servicios-recargar').onclick=()=>run(cargar);
+get('servicios-cierre-consultar').onclick=()=>{const dia=get('servicios-cierre-fecha').value;if(!dia)return;seguirHoy=false;get('servicios-fecha').value=dia;get('servicios-cierre').replaceChildren();run(cargar);};
 get('servicios-fecha').onchange=()=>{seguirHoy=false;get('servicios-cierre').replaceChildren();run(cargar);};
 get('servicios-hoy').onclick=()=>{seguirHoy=true;get('servicios-cierre').replaceChildren();run(cargar);};
 setInterval(()=>{if(!get('vista-servicios').hidden&&seguirHoy&&ultimoDia!==hoy()&&!busy&&cuenta){get('servicios-cierre').replaceChildren();run(cargar);}},15000);
 document.querySelector('[data-seccion-recepcion="vista-servicios"]').addEventListener('click',()=>{activarPanel('operacion','vista-servicios');marcarRecepcion(document.querySelector('[data-seccion-recepcion="vista-servicios"]'));run(cargar);});
+document.querySelector('[data-seccion-recepcion="vista-cierres-servicios"]').addEventListener('click',()=>{activarPanel('operacion','vista-cierres-servicios');marcarRecepcion(document.querySelector('[data-seccion-recepcion="vista-cierres-servicios"]'));run(cargar);});
 const panel=get('panel');let sesionVista=null;function revisarSesion(){const token=cuenta?.access_token||null;if(!token||panel.hidden){seguirHoy=true;sesionVista=null;data=null;get('servicios-lista').replaceChildren();get('servicios-cierre').replaceChildren();get('servicios-admin-lista').replaceChildren();get('servicios-maestro').hidden=true;return;}if(sesionVista!==token){sesionVista=token;if(location.hash==='#servicios'||!get('vista-servicios').hidden){document.querySelector('[data-seccion-recepcion="vista-servicios"]').click();}}}new MutationObserver(revisarSesion).observe(panel,{attributes:true,attributeFilter:['hidden']});revisarSesion();
 })();
