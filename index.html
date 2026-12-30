@@ -111,6 +111,24 @@ img[data-foto-tendencia]{color:transparent;font-size:0}
     >
 
   </div>
+
+
+
+
+
+  <!-- ============================================================
+
+     ANUNCIO PRINCIPAL
+
+  ============================================================ -->
+
+
+
+  <nav class="registro-rapido" aria-label="Registro de negocios"><a class="registro-rapido-enlace" href="https://wa.me/529633106862?text=Hola,%20quiero%20registrar%20mi%20negocio%20en%20Exhibición%20Frontera%20Comalapa">Registrar mi negocio <span aria-hidden="true">↗</span></a></nav>
+  <aside id="cinta-promos" class="cinta-promos" aria-label="Promociones disponibles" hidden><button type="button" class="cinta-promos-ventana" aria-label="Ver negocios de Comida"><span class="cinta-promos-pista" aria-hidden="true"></span></button></aside>
+  <section id="comida-inicio" class="comida-inicio" aria-label="Comida y restaurantes" hidden></section>
+
+  <section id="compras-encargo" class="compras-encargo" aria-label="Compras por encargo" hidden></section>
 <section id="tramites" aria-labelledby="titulo-tramites">
 <style>#tramites{width:min(650px,calc(100% - 28px));margin:16px auto;color:#142e48;background:#fff;border-radius:19px;box-shadow:0 6px 24px #0b254514;border:1px solid #dee6ee;font:15px/1.45 system-ui,sans-serif;text-align:left}
 #tramites *{box-sizing:border-box;font-family:inherit}
@@ -295,59 +313,20 @@ form.onsubmit=e=>{
 get('#askrfc').onclick=()=>{preview('Hola, ¿qué servicio de RFC está disponible y cuánto cuesta?');modal.showModal()};
 modal.onclose=()=>{send.hidden=true;form.reset();msg.textContent='';form.hidden=true};get('#tra-close').onclick=()=>modal.close();update();
 })();
-</script></section><dialog id="efc-doc-ad" aria-labelledby="efc-doc-title">
-<button type="button" aria-label="Cerrar anuncio" id="efc-doc-x">×</button>
-<div class="efc-head"><small>MANDADITOS · COMALAPA</small><h2 id="efc-doc-title">Tus documentos, hasta la puerta de tu casa</h2></div>
-<div class="efc-copy">Acta de nacimiento, CURP o recibo de luz. Elige entrega digital o a domicilio.<strong>Envío GRATIS en Comalapa al incluir un acta de nacimiento</strong>
-<button type="button" id="efc-doc-cta">Ver servicios y precios →</button>
-<button type="button" id="efc-doc-skip">Seguir explorando</button></div></dialog>
-<style>
-#efc-doc-ad{padding:0;border:0;width:min(402px,91vw);max-height:90dvh;margin:auto;border-radius:22px;background:white;color:#17314b;font:16px/1.5 system-ui;text-align:left;box-shadow:0 24px 80px #061a3680}
-#efc-doc-ad::backdrop{background:#071b33a8}
-#efc-doc-ad .efc-head{padding:28px;background:linear-gradient(120deg,#102642,#205384);color:white}
-#efc-doc-ad small{color:#adf0d2;font-size:11px;letter-spacing:1.6px;font-weight:700}
-#efc-doc-ad h2{font:700 27px/1.15 system-ui;letter-spacing:-.8px;text-align:left;color:white;margin:12px 0 0}
-#efc-doc-ad .efc-copy{padding:22px}
-#efc-doc-ad strong{display:block;padding:13px;background:#e6f8ef;color:#096545;border-radius:12px;font-size:14px;margin:16px 0}
-#efc-doc-ad button{border:0;cursor:pointer;width:100%;padding:13px;border-radius:12px;font:bold 15px system-ui;background:#08754e;color:white}
-#efc-doc-ad #efc-doc-skip{background:white;color:#315377;padding-bottom:0}
-#efc-doc-ad #efc-doc-x{position:absolute;right:12px;top:12px;width:38px;height:38px;background:#ffffff24;padding:0;font-size:25px}
-#tramites #dc-open{width:100%;background:#08754e;color:white;margin-bottom:10px}
-</style>
+</script></section>
+<style>#tramites #dc-open{width:100%;background:#08754e;color:white;margin-bottom:10px}</style>
 <script>
 (()=>{
-const ad=document.getElementById('efc-doc-ad'),section=document.getElementById('tramites');
-ad.querySelector('#efc-doc-x').onclick=ad.querySelector('#efc-doc-skip').onclick=()=>ad.close();
-ad.querySelector('#efc-doc-cta').onclick=()=>{ad.close();section.querySelector('details').open=true;section.scrollIntoView({block:'start'});section.querySelector('summary').focus({preventScroll:true})};
-if(location.hash||location.search||!ad.showModal)return;
-let touched=false;
-const cancel=()=>{touched=true};
-for(const evt of ['pointerdown','keydown','wheel'])window.addEventListener(evt,cancel,{once:true,passive:true});
-setTimeout(()=>{try{
-if(!touched&&!window.scrollY&&!document.hidden&&!document.querySelector('dialog[open]')&&!sessionStorage.getItem('efc-doc-ad-v1')){
-ad.showModal();sessionStorage.setItem('efc-doc-ad-v1','1')
-}
-}catch{}},1300)
+  const zone=document.getElementById('compras-encargo');
+  const docs=document.getElementById('tramites');
+  function placeDocuments(){
+    const parcel=zone.querySelector(':scope > #paqueteria');
+    if(parcel && parcel.previousElementSibling!==docs) parcel.before(docs);
+  }
+  new MutationObserver(placeDocuments).observe(zone,{childList:true});
+  placeDocuments();
 })();
 </script>
-
-
-
-
-
-  <!-- ============================================================
-
-     ANUNCIO PRINCIPAL
-
-  ============================================================ -->
-
-
-
-  <nav class="registro-rapido" aria-label="Registro de negocios"><a class="registro-rapido-enlace" href="https://wa.me/529633106862?text=Hola,%20quiero%20registrar%20mi%20negocio%20en%20Exhibición%20Frontera%20Comalapa">Registrar mi negocio <span aria-hidden="true">↗</span></a></nav>
-  <aside id="cinta-promos" class="cinta-promos" aria-label="Promociones disponibles" hidden><button type="button" class="cinta-promos-ventana" aria-label="Ver negocios de Comida"><span class="cinta-promos-pista" aria-hidden="true"></span></button></aside>
-  <section id="comida-inicio" class="comida-inicio" aria-label="Comida y restaurantes" hidden></section>
-
-  <section id="compras-encargo" class="compras-encargo" aria-label="Compras por encargo" hidden></section>
 
   <div id="portada-demo" hidden>
     <section id="demo-compras-local" class="demo-section" aria-labelledby="demo-compras-titulo" hidden>
