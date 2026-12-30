@@ -110,7 +110,226 @@ img[data-foto-tendencia]{color:transparent;font-size:0}
 
     >
 
-  </div>
+  </div><a href="/recargas.html" style="display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;max-width:650px;width:calc(100% - 28px);margin:16px auto;padding:17px 22px;border-radius:17px;background:#07594c;color:white;text-align:left;font:16px system-ui;text-decoration:none"><span><b>Recargas telefónicas</b><br><small style="color:#d8f9ec">Solicita por WhatsApp · Solo transferencia</small></span><span aria-hidden="true">→</span></a>
+<section id="tramites" aria-labelledby="titulo-tramites">
+<style>#tramites{width:min(650px,calc(100% - 28px));margin:16px auto;color:#142e48;background:#fff;border-radius:19px;box-shadow:0 6px 24px #0b254514;border:1px solid #dee6ee;font:15px/1.45 system-ui,sans-serif;text-align:left}
+#tramites *{box-sizing:border-box;font-family:inherit}
+#tramites summary{cursor:pointer;display:flex;align-items:center;gap:15px;padding:21px;background:linear-gradient(112deg,#0a203a,#19436a);border-radius:18px;color:white;list-style:none}
+#tramites summary::-webkit-details-marker{display:none}
+#tramites summary:after{content:'+';margin-left:auto;font-size:23px}
+#tramites details[open] summary{border-radius:18px 18px 0 0}
+#tramites details[open] summary:after{content:'−'}
+#tramites svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#tramites summary svg{width:43px;height:43px;color:#bcd7ed}
+#tramites summary strong{display:block;font-size:clamp(18px,4vw,24px);letter-spacing:-.6px;color:white}
+#tramites summary small{color:#cee0ef;margin:0}
+#tramites summary em{font:700 10px system-ui;letter-spacing:2px;color:#a3e6cb}
+#tramites .tra-body{padding:clamp(14px,4vw,24px)}
+#tramites p,#tramites small{display:block;margin:4px 0 12px;font-size:13px;line-height:1.5;color:#51657a;text-align:left}
+#tramites button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d6e0e9;background:white;color:#173450;border-radius:12px;font-size:15px;font-weight:650;line-height:1.3;margin:0;padding:13px;box-shadow:none}
+#tramites button:focus-visible,#tramites summary:focus-visible{outline:3px solid #478cc8;outline-offset:2px}
+#tramites button:disabled{opacity:.45;cursor:default}
+#tramites button:hover:enabled{border-color:#377397}
+#tramites .modes,#tramites .packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#tramites .modes button[aria-pressed=true],#tramites #dcgo,#tramites #tra-close{background:#103454;color:white;border-color:#103454}
+#tramites #dcinfo{background:#e8f7ef;color:#106344;border-radius:12px;padding:13px 15px;margin:10px 0 22px;font-size:14px}
+#tramites #dcinfo b{display:block;font-size:16px}
+#tramites .packs{margin-bottom:20px}
+#tramites .packs button:not(#askrfc){align-items:flex-start;justify-content:space-between;text-align:left}
+#tramites .packs strong{font-size:18px;color:#126047}
+#tramites .packs button:not(#askrfc)[aria-pressed=true]{background:#f0f9f5;border-color:#187254;box-shadow:inset 3px 0 #187254}
+#tramites button small,#tramites .dcrow small{margin:4px 0 0;font-weight:400}
+#tramites .dcrow{display:grid;grid-template-columns:1fr 40px 32px 40px;align-items:center;border-top:1px solid #e4eaf0;padding:12px 0}
+#tramites .dcqty{text-align:center}
+#tramites .dcrow button{height:40px;background:#f2f6fa;font-size:20px;padding:0}
+#tramites .bill{background:#f3f6f9;border-radius:14px;padding:15px;font-size:14px;margin:8px 0}
+#tramites .bill div{display:flex;justify-content:space-between;padding:4px 0}
+#tramites .bill div:last-child{border-top:1px solid #d5dfe9;margin-top:7px;padding-top:12px;font-size:19px;font-weight:700}
+#tramites #dcgo,#tramites #tra-close{width:100%}
+#tramites #dcreset{margin:auto;border:none;font-size:13px}
+#tramites .tra-info{font-size:12px;color:#506377;border-top:1px solid #dde5ec;padding-top:13px}
+#tramites a{color:#194c78;text-decoration:underline}
+#tramites dialog{width:min(420px,92vw);border:0;border-radius:18px;padding:22px;color:#103454;background:white;max-height:85dvh}
+#tramites dialog::backdrop{background:#071a30a6}
+#tramites #tra-msg{white-space:pre-line;font-size:15px;background:#eff8f4;padding:14px;border-radius:12px}
+@media(max-width:540px){#tramites .packs{grid-template-columns:1fr}#tramites .modes button{font-size:13px;padding:12px 4px;flex-direction:column}#tramites summary{padding:15px;gap:9px}#tramites summary svg{width:28px}#tramites summary small{font-size:11px}}#tramites .singles{grid-template-columns:1fr 1fr}
+#tramites .singles button{align-items:center;justify-content:flex-start;background:#f6f9fd;gap:10px}
+#tramites .singles svg{color:#235e97}
+#tramites .singles strong{display:block;font-size:14px;margin-top:4px}
+#tramites #askrfc strong{font-size:12px;color:#315e89}
+#tramites .bundles{grid-template-columns:1fr}
+#tramites .bundles button{align-items:center;padding:10px 14px}
+#tramites .custom summary{background:#eaf2fb;color:#163e67;border-radius:12px;padding:12px 15px;font-weight:700}
+#tramites .custom:not([open]) summary:after{content:'+'}
+#tramites #dcinfo{background:#eaf2fb;color:#184675}
+#tramites #dcinfo.free{background:#08754e;color:white}
+#tramites #dcinfo.free b{font-size:17px;color:white}
+#tramites .tra-info details{margin-top:8px}
+#tramites .tra-info summary{padding:5px 0;background:none;color:#214e75;font-weight:600}
+#tramites .tra-info details:not([open]) summary:after{content:'+'}
+@media(max-width:420px){#tramites .singles button{flex-direction:column;align-items:flex-start;font-size:14px;padding:10px}}#tramites:has(>details[open]){width:min(950px,calc(100% - 28px))}
+#tramites .tra-body{background:#f4f7fb;border-radius:0 0 18px 18px;display:grid;gap:16px}
+#tramites .docmain,#tramites .doccost,#tramites .docnote{background:#fff;border:1px solid #dbe4ec;box-shadow:0 3px 10px #18365b08;border-radius:16px;padding:16px;min-width:0}
+#tramites .docnote{margin-top:12px;font-size:14px}
+#tramites .docnote p{margin:4px 0 0}
+#tramites .docnote:last-child{background:#e9fbf2;border-color:#bfe9d6;color:#096546}
+#tramites .doccost>small{font-weight:700;letter-spacing:1.4px;font-size:11px;margin:0}
+#tramites #dcgo{background:#08754e;border:none}
+#tramites .bill{background:white;padding:0}
+#tramites .bill div:last-child{align-items:center;font-size:15px}
+#tramites .bill div:last-child b{font-size:24px}
+#tramites .tra-info{grid-column:1/-1}
+#tramites .singles button:nth-child(1){--ink:#6636a3;--paper:#f3edff}
+#tramites .singles button:nth-child(2){--ink:#882345;--paper:#fff1f4}
+#tramites .singles button:nth-child(3){--ink:#086a50;--paper:#e7f8ef}
+#tramites .singles button:nth-child(4){--ink:#244f9f;--paper:#edf4ff}
+#tramites .packs.singles button{flex-direction:column;gap:5px;align-items:flex-start;justify-content:flex-start;background:var(--paper);border:1px solid transparent;border-top:5px solid var(--ink);text-align:left;position:relative}
+#tramites .packs.singles button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#tramites .singles button[aria-pressed=true]:after{content:'✓';position:absolute;right:10px;top:9px;background:var(--ink);color:white;border-radius:50%;width:21px;text-align:center;line-height:21px}
+#tramites .singles button svg,#tramites .singles button strong{color:var(--ink)}
+#tramites .singles strong{font-size:18px}
+#tramites .singles strong small{font-size:12px;color:#30445b;margin:2px 0 0;font-weight:500}
+@media(min-width:850px){#tramites .tra-body{grid-template-columns:minmax(0,1fr) 300px}#tramites .side{position:sticky;top:20px;align-self:start}}
+@media(max-width:540px){#tramites .tra-body{padding:9px}#tramites .docmain{padding:11px}#tramites .singles button{padding:9px}#tramites .singles{gap:6px}}#tra-dialog [hidden]{display:none!important}
+#tra-dialog #tra-name{margin:0 0 8px}
+#tra-dialog #dc-request{margin:0;padding:0}
+#tra-dialog #dc-home{border:0;padding:0;margin:0;min-width:0}
+#tra-dialog label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+#tra-dialog input:not([type=checkbox]),#tra-dialog select{display:block;width:100%;padding:11px;border:1px solid #bdcddd;border-radius:10px;margin:4px 0 0;background:white;color:#103454;font-size:16px}
+#tra-dialog label.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400}
+#tra-dialog .consent input{flex:none;margin:2px 0;width:18px;height:18px;accent-color:#08754e}
+#tramites #dc-request button{width:100%;background:#08754e;color:white}
+#tramites #tra-close{background:#eef4fa;color:#143454;border:none}
+#tramites #dc-summary{background:#eff5fb;padding:10px;border-radius:10px;font-weight:600}
+#tramites #tra-msg{overflow-wrap:anywhere}</style><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 12h8M8 16h5"/></svg><span><em>MANDADITOS</em><strong id="titulo-tramites">Gestión de documentos</strong><small>Acta · CURP · Recibo de luz · RFC</small></span></summary><div class="tra-body"><div class="docmain"><b>¿Cómo quieres recibir tus documentos?</b><div class="modes"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-8 10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>Entrega a domicilio</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"/></svg>Entrega digital</button></div><p id="dcinfo"></p><b>Elige un documento</b><div class="packs singles"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 8h4M9 12h6M9 16h3"/></svg><span>Acta de nacimiento<strong></strong></span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 15q3-5 6 0M9 10a1 1 0 1 1-2 0 1 1 0 1 1 2 0M14 10h5m-5 4h3"/></svg><span>CURP<strong></strong></span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg><span>Recibo de luz<strong></strong></span></button><button type="button" id="askrfc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6M7 10h6M10 7v6"/></svg><span>RFC<strong>Consultar disponibilidad</strong></span></button></div><b>Paquetes</b><div class="packs bundles"><button type="button"><span>Paquete 1<small>1 acta + 1 CURP</small></span><strong></strong></button><button type="button"><span>Paquete 2<small>1 acta + 2 CURP + 1 recibo de luz</small></span><strong></strong></button><button type="button"><span>Paquete 3<small>2 actas + 2 CURP</small></span><strong></strong></button></div><details class="custom"><summary>Arma tu pedido</summary><div class="dcrow"><span><b>Acta de nacimiento</b><small>$109 · En opalina</small></span><button type="button" aria-label="Quitar Acta de nacimiento" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar Acta de nacimiento">+</button></div><div class="dcrow"><span><b>CURP</b><small>$16 · A color</small></span><button type="button" aria-label="Quitar CURP" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar CURP">+</button></div><div class="dcrow"><span><b>Recibo de luz</b><small>$15 · A color, sin pago de luz</small></span><button type="button" aria-label="Quitar Recibo de luz" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar Recibo de luz">+</button></div>
+</details></div><div class="side"><div class="doccost"><small>RESUMEN DEL SERVICIO</small><div class="bill" aria-live="polite"><div>Costo del servicio<b>$0</b></div><div>Entrega a un domicilio<b>$0</b></div><div style="color:#08674f">Descuento por paquete<b>$0</b></div><div>Total estimado<b>$0</b></div></div>
+<small>Precios en pesos mexicanos. Confirma requisitos y costo final antes de encargar.</small>
+<button type="button" id="dcgo" disabled>Solicitar servicio por WhatsApp</button><button id="dcreset" type="button" disabled>Reiniciar cantidades</button>
+</div><div class="docnote"><b>Tiempo de entrega</b><p>Te confirmamos el horario por WhatsApp antes de iniciar la gestión.</p></div><div class="docnote"><b id="deliveryTitle"></b><p id="deliveryText"></p></div></div><div class="tra-info">Servicio independiente de Mandaditos · <a href="/aviso-privacidad.html">Aviso de privacidad</a><details><summary>Cómo cuidamos tus datos</summary> Antes de pedirte datos por WhatsApp te explicaremos para qué se usarán y si interviene un tercero. Se utilizarán únicamente para atender tu solicitud.<br><br>Somos un servicio independiente de asistencia y gestión de documentos por encargo. No emitimos documentos oficiales ni representamos a instituciones gubernamentales.<br><a href="/terminos.html">Términos del servicio</a></details></div></div></details>
+<dialog id="tra-dialog" aria-labelledby="tra-name"><h3 id="tra-name">Vista previa de WhatsApp</h3><form id="dc-request" method="dialog" autocomplete="off" hidden>
+<small id="dc-summary"></small>
+<label>Nombre<input required maxlength="65" id="dc-client" pattern=".*\S.*" placeholder="¿Cómo te llamas?"></label>
+<fieldset id="dc-home">
+<label>Barrio o colonia<input required maxlength="80" pattern=".*\S.*" id="dc-area" placeholder="¿En qué barrio entregamos?"></label>
+<label>Dirección o referencia (opcional)<input maxlength="150" id="dc-ref" placeholder="Por ejemplo, frente al parque"></label>
+<label>Forma de pago<select id="dc-pay" required><option value="">Elige una opción</option><option>Efectivo contra entrega</option><option>Transferencia bancaria</option></select></label>
+</fieldset>
+<label class="consent"><input type="checkbox" required id="dc-agree"><span>He leído el <a href="/aviso-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y solicito la gestión de mis documentos.</span></label>
+<button type="submit">Ver mensaje de WhatsApp</button>
+</form><p id="tra-msg"></p><small>Revisa los datos. Al abrir WhatsApp compartes el texto con ese servicio. Confirma el envío en el chat.</small><button type="button" id="dc-open" hidden>Abrir WhatsApp</button><button type="button" id="tra-close">Volver a mi pedido</button></dialog>
+<script>
+(()=>{
+function quote(a,c,r){
+const subtotal=(digital?59:109)*a+(digital?15:16)*c+15*r, delivery=subtotal&&!digital&&!a?40:0;
+let discount=0;
+for(let full=0;full<=Math.min(a,Math.floor(c/2),r);full++){
+const pairs=Math.min(a-full,c-2*full);
+discount=Math.max(discount,full*7+Math.floor(pairs/3)*16+(pairs%3===2?5:0));
+}
+if(digital) discount+=14*Math.min(a,c); if(!digital && a>1) discount+=30*(a-1); return [subtotal,delivery,discount,subtotal+delivery-discount]
+}
+const root=document.getElementById('tramites'),get=s=>root.querySelector(s),modal=get('dialog'),rows=[...root.querySelectorAll('.dcrow')],counts=[0,0,0];
+if(location.hash==='#tramites')get('details').open=true;
+let digital=false;
+const sets=[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,2,1],[2,2,0]];
+const modes=[...root.querySelectorAll('.modes button')],packs=[...root.querySelectorAll('.packs button:not(#askrfc)')];
+modes.forEach((b,i)=>b.onclick=()=>{digital=!!i;update()});
+packs.forEach((b,i)=>b.onclick=()=>{counts.splice(0,3,...sets[i]);update()});
+function update(){
+modes.forEach((b,i)=>b.setAttribute('aria-pressed',digital===!!i));
+packs.forEach((b,i)=>{b.setAttribute('aria-pressed',sets[i].every((n,k)=>n===counts[k]));const [base,shipping,,total]=quote(...sets[i]);
+const price=b.querySelector('strong');
+price.textContent='$'+(i<3?base:total);
+if(i<3){
+const line=document.createElement('small');
+line.textContent=digital?'Servicio digital':shipping?'Servicio + $40 de reparto':'Envío GRATIS';
+if(shipping) {price.textContent='$'+base+' servicio';line.textContent='+ $40 reparto · Total $'+total}
+price.append(line)
+}});
+const info=get('#dcinfo');
+info.classList.toggle('free',!digital&&!!counts[0]);
+info.innerHTML=digital?'Entrega por WhatsApp sin costo de envío.':counts[0]?'<b>Envío GRATIS</b>Incluye impresión y entrega en Comalapa.':counts[1]+counts[2]?'Reparto en Comalapa por $40. Se cobra una sola vez.':'Envío gratis con acta. Para CURP o recibos solos, el reparto cuesta $40 por pedido.';get('.bill div:nth-child(2)').firstChild.textContent=digital?'Envío digital':'Entrega a un domicilio';
+rows.forEach((row,i)=>row.querySelector('small').textContent=(digital?['$59 · Digital','$15 · Digital','$15 · Sin pago de luz']:['$109 · En opalina','$16 · A color','$15 · A color, sin pago de luz'])[i]);
+let list=[];
+rows.forEach((row,i)=>{
+let n=counts[i],buttons=row.querySelectorAll('button');
+row.querySelector('.dcqty').textContent=n;
+buttons[0].disabled=!n;
+buttons[1].disabled=n>=99;
+if(n)list.push(n+' × '+row.querySelector('b').textContent);
+});
+get('#deliveryTitle').textContent=digital?'Entrega digital':'Entrega a domicilio';get('#deliveryText').textContent=digital?'Recibe tus archivos por WhatsApp.':'Te llevamos los documentos impresos a una dirección en Comalapa.';let amounts=quote(...counts);get('.bill div:nth-child(2) b').style.color=!digital&&counts[0]?'#106344':'inherit';
+root.querySelectorAll('.bill b').forEach((el,i)=>el.textContent=i===1 && !digital && counts[0] ? "Gratis" : (i===2&&amounts[i]?'−':'')+'$'+amounts[i]);
+get('#dcgo').disabled=get('#dcreset').disabled=!list.length;
+get('#tra-msg').textContent='Hola, quisiera solicitar una gestión de documentos con Mandaditos:\n'+list.join('\n')+'\n' + (digital?'Digital por WhatsApp sin costo de envío':counts[0]?'A domicilio en Comalapa: envío gratis':'Envío a domicilio en Comalapa: $'+amounts[1])+'\nDescuento: $'+amounts[2]+'\nTotal estimado: $'+amounts[3]+' MXN. ¿Me confirman disponibilidad y horario?';
+}
+rows.forEach((row,i)=>row.querySelectorAll('button').forEach((btn,j)=>btn.onclick=()=>{counts[i]+=j?1:-1;update()}));
+get('#dcreset').onclick=()=>{counts.fill(0);update()};
+const form=get('#dc-request'),home=get('#dc-home'),msg=get('#tra-msg'),title=get('#tra-name');
+const send=get('#dc-open');
+send.onclick=()=>{
+ const num=window.ContactosExhibicion?.actual?.mandaditos?.numero;
+ if(!/^52[0-9]{10}$/.test(num)){send.textContent='Contacto no disponible. Reintentar';return}
+ window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg.textContent),'_blank','noopener,noreferrer');
+};function preview(text){send.hidden=false;send.textContent='Abrir WhatsApp';
+form.hidden=true;msg.hidden=false;msg.textContent=text;title.textContent='Vista previa de WhatsApp';modal.scrollTop=0;
+}
+get('#dcgo').onclick=()=>{
+ update();send.hidden=true;form.reset();home.hidden=home.disabled=digital;form.hidden=false;msg.hidden=true;
+ title.textContent=digital?'Entrega digital':'Entrega a domicilio';
+ get('#dc-summary').textContent='Total estimado · $'+quote(...counts)[3]+' MXN';
+ modal.showModal();modal.scrollTop=0;
+};
+form.onsubmit=e=>{
+ e.preventDefault();
+ const value=id=>get('#dc-'+id).value.trim();
+ const lines=['Nombre: '+value('client')];
+ if(!digital){
+ lines.push('Barrio o colonia: '+value('area'));
+ if(value('ref'))lines.push('Referencia: '+value('ref'));
+ lines.push('Pago: '+value('pay'));
+ }
+ preview(lines.join('\n')+'\n\n'+msg.textContent);
+ form.reset();get('#tra-close').focus();
+};
+get('#askrfc').onclick=()=>{preview('Hola, ¿qué servicio de RFC está disponible y cuánto cuesta?');modal.showModal()};
+modal.onclose=()=>{send.hidden=true;form.reset();msg.textContent='';form.hidden=true};get('#tra-close').onclick=()=>modal.close();update();
+})();
+</script></section><dialog id="efc-doc-ad" aria-labelledby="efc-doc-title">
+<button type="button" aria-label="Cerrar anuncio" id="efc-doc-x">×</button>
+<div class="efc-head"><small>MANDADITOS · COMALAPA</small><h2 id="efc-doc-title">Tus documentos, hasta la puerta de tu casa</h2></div>
+<div class="efc-copy">Acta de nacimiento, CURP o recibo de luz. Elige entrega digital o a domicilio.<strong>Envío GRATIS en Comalapa al incluir un acta de nacimiento</strong>
+<button type="button" id="efc-doc-cta">Ver servicios y precios →</button>
+<button type="button" id="efc-doc-skip">Seguir explorando</button></div></dialog>
+<style>
+#efc-doc-ad{padding:0;border:0;width:min(402px,91vw);max-height:90dvh;margin:auto;border-radius:22px;background:white;color:#17314b;font:16px/1.5 system-ui;text-align:left;box-shadow:0 24px 80px #061a3680}
+#efc-doc-ad::backdrop{background:#071b33a8}
+#efc-doc-ad .efc-head{padding:28px;background:linear-gradient(120deg,#102642,#205384);color:white}
+#efc-doc-ad small{color:#adf0d2;font-size:11px;letter-spacing:1.6px;font-weight:700}
+#efc-doc-ad h2{font:700 27px/1.15 system-ui;letter-spacing:-.8px;text-align:left;color:white;margin:12px 0 0}
+#efc-doc-ad .efc-copy{padding:22px}
+#efc-doc-ad strong{display:block;padding:13px;background:#e6f8ef;color:#096545;border-radius:12px;font-size:14px;margin:16px 0}
+#efc-doc-ad button{border:0;cursor:pointer;width:100%;padding:13px;border-radius:12px;font:bold 15px system-ui;background:#08754e;color:white}
+#efc-doc-ad #efc-doc-skip{background:white;color:#315377;padding-bottom:0}
+#efc-doc-ad #efc-doc-x{position:absolute;right:12px;top:12px;width:38px;height:38px;background:#ffffff24;padding:0;font-size:25px}
+#tramites #dc-open{width:100%;background:#08754e;color:white;margin-bottom:10px}
+</style>
+<script>
+(()=>{
+const ad=document.getElementById('efc-doc-ad'),section=document.getElementById('tramites');
+ad.querySelector('#efc-doc-x').onclick=ad.querySelector('#efc-doc-skip').onclick=()=>ad.close();
+ad.querySelector('#efc-doc-cta').onclick=()=>{ad.close();section.querySelector('details').open=true;section.scrollIntoView({block:'start'});section.querySelector('summary').focus({preventScroll:true})};
+if(location.hash||location.search||!ad.showModal)return;
+let touched=false;
+const cancel=()=>{touched=true};
+for(const evt of ['pointerdown','keydown','wheel'])window.addEventListener(evt,cancel,{once:true,passive:true});
+setTimeout(()=>{try{
+if(!touched&&!window.scrollY&&!document.hidden&&!document.querySelector('dialog[open]')&&!sessionStorage.getItem('efc-doc-ad-v1')){
+ad.showModal();sessionStorage.setItem('efc-doc-ad-v1','1')
+}
+}catch{}},1300)
+})();
+</script>
 
 
 
