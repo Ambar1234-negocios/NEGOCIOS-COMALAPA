@@ -1,57 +1,61 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recargas · Exhibición Frontera Comalapa</title>
+<!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recargas móviles · Exhibición Frontera Comalapa</title>
 <meta name="referrer" content="no-referrer"><script src="/sitio-publicado.js?v=cierres-negocio-1"></script><script src="/contactos.js?v=mandadito-whatsapp-20261218"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f7f5;color:#123c37;font:16px/1.45 system-ui,sans-serif;padding:16px 12px 110px}main{max-width:540px;margin:auto}a{font-weight:650;text-decoration:none;color:#12614f;font-size:14px}article{background:white;border:1px solid #d7e7e2;border-radius:24px;overflow:hidden;margin-top:14px;box-shadow:0 12px 36px #133e3310}
-header{padding:24px;background:radial-gradient(circle at 96% 10%,#12897e,#074940 63%);color:white}svg{float:right;width:64px;color:#ffe27b}h1{font-size:clamp(24px,5vw,30px);letter-spacing:-1px;margin:6px 0}small{font-weight:750;color:#ffe27b;letter-spacing:1px;font-size:11px}p{margin:4px 0 0;font-size:14px}header p{color:#d4f5ed}form,section{padding:clamp(15px,4vw,24px)}fieldset{border:none;margin:0;padding:0;min-width:0}legend,label{display:block;font-size:15px;font-weight:700;padding:0;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button,input{font:inherit;border-radius:12px;border:1px solid #c4d9d4;padding:12px;color:inherit;background:white;width:100%;min-width:0}button{cursor:pointer;font-weight:700;font-size:15px;padding:12px 3px}button[aria-pressed=true]{background:#dcfaf0;color:#035744;border-color:#008464;box-shadow:inset 0 0 0 1px #008464}button:focus-visible,input:focus-visible{outline:3px solid #36ae96;outline-offset:2px}
-.pad{margin-top:18px}.phone{display:flex;align-items:center;gap:10px}.note{background:#eff9f5;border-radius:14px;padding:14px;margin:18px 0}.note p{color:#375f55}.cta{background:#09644e;color:white;border:none;padding:15px 5px;font-size:16px}.cta:hover{background:#084f41}.muted{text-align:center;color:#526d64;font-size:13px;margin:10px 0 0}#error{color:#a12a1d;font-weight:650;margin-bottom:8px}h2{font-size:22px;margin:0 0 10px}#msg{white-space:pre-line;overflow-wrap:anywhere;font-size:16px;line-height:1.65}.help{font-size:13px;color:#526d64;margin-top:6px}
-</style></head>
-<body>
-<main><a href="/">‹ Volver a Exhibición</a>
-<article><header><svg viewBox="0 0 64 72" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"><rect x="12" y="6" width="34" height="59" rx="7"/><path d="M24 12h10M26 58h6M23 43v-5m7 5V31m7 12V24"/><circle cx="49" cy="21" r="12" fill="#086357"/><path d="M49 16v10m-5-5h10"/></svg><small>EXHIBICIÓN FRONTERA COMALAPA</small><h1>Recargas telefónicas</h1><p>Solicita por WhatsApp y paga por transferencia.</p></header>
-<form id="datos" autocomplete="off" novalidate>
-<strong>Telcel · Solo transferencia</strong>
-
-<fieldset class="pad"><legend>Tipo de recarga</legend><div class="grid" id="tipo"></div></fieldset><label class="pad" for="tel">Número a recargar</label><div class="phone"><b>+52</b><input id="tel" inputmode="numeric" placeholder="10 dígitos" maxlength="14"></div>
-<label class="pad" for="confirmar">Confirma el número</label><input id="confirmar" inputmode="numeric" placeholder="Escríbelo otra vez" maxlength="14">
-<fieldset class="pad"><legend>¿Cuánto quieres recargar?</legend><div id="montos" class="grid"></div><p class="help">Montos en pesos mexicanos. Los beneficios y vigencias dependen de Telcel. Recepción confirmará la disponibilidad y el total antes de que transfieras.</p></fieldset>
-<div class="note"><b>Pago por transferencia</b><p>Recibirás los datos por WhatsApp. Haremos la recarga cuando confirmemos el depósito en la cuenta.</p></div>
-<p role="alert" id="error"></p><button type="submit" class="cta">Revisar solicitud →</button><p class="muted">Tu número solo se usa para preparar tu solicitud. Al abrir WhatsApp se compartirá el texto con ese servicio. <a href="/aviso-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></p>
-</form>
-<section id="vista" hidden><h2 tabindex="-1" id="titulo">Confirma tu recarga</h2><p class="note" id="msg"></p><p>Revisa el número y el monto. Solo aceptamos transferencia. Espera la confirmación de disponibilidad, beneficios y total antes de transferir.</p><button class="cta" id="enviar">Abrir WhatsApp</button><p id="estado" role="alert"></p><button id="editar" class="pad cta">Corregir datos</button><button id="reiniciar" class="pad">Nueva solicitud</button></section>
-</article></main>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#102338;font:16px/1.45 system-ui,sans-serif;--ink:#003d91;--fill:#003d91;--fg:white;--tint:#eaf3ff}main{width:min(880px,94%);margin:auto;padding:20px 0 60px}a{color:inherit;font-weight:650}nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}nav a{text-decoration:none}nav b{color:#174799}header{position:relative;overflow:hidden;background:#072453;color:white;margin:18px 0 0;padding:32px 6%;border-radius:24px 24px 0 0}header svg{position:absolute;right:0;top:0;height:100%;width:39%}header div{position:relative;width:69%}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.05em;line-height:1;margin:8px 0 14px}header small{letter-spacing:.14em;font-weight:800;color:#90dcff;font-size:11px}header p{margin:0;font-size:15px}article{background:white;padding:clamp(18px,4vw,36px);border-radius:0 0 24px 24px;box-shadow:0 14px 36px #13245109}h2{font-size:21px;letter-spacing:-.04em;margin:0 0 16px}section+section{margin-top:26px}button,input{font:inherit;color:inherit}button{position:relative;cursor:pointer;font-weight:720;border:none;min-height:50px;padding:10px;border-radius:12px;transition:transform .15s}button:hover{transform:translateY(-2px)}:focus-visible{outline:3px solid #dc5600;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}#brands button{background:var(--fill);color:var(--fg);min-height:82px;font-size:clamp(19px,2.5vw,25px);letter-spacing:-.04em;font-weight:850}#brands button:first-child{font-style:italic}#brands button:nth-child(3){font-size:31px;letter-spacing:-.08em;text-transform:lowercase}#brands button:last-child{font-weight:550}button[aria-pressed=true]{box-shadow:0 0 0 3px white,0 0 0 5px var(--ink)}button[aria-pressed=true]:after{content:'✓';position:absolute;right:-6px;top:-7px;background:#102338;color:white;border:2px solid white;border-radius:50%;width:19px;font:800 13px/19px system-ui}#types{grid-template-columns:repeat(3,1fr)}#types button,#prices button{background:var(--tint);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 17%,white)}#prices button{font-size:21px;font-variant-numeric:tabular-nums}#prices small{display:block;font-size:13px}#prices button[aria-pressed=true],#types button[aria-pressed=true]{background:var(--fill);color:var(--fg)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:14px;font-weight:700}input{width:100%;margin-top:6px;padding:13px;border:1px solid #aab6c7;border-radius:10px;font-size:18px;font-weight:500}p,footer{font-size:14px}footer{padding:15px;color:#45536a;text-align:center}#start{margin:24px 0 0;border-top:1px dashed #bcc6d4;padding-top:18px;color:#45536a}.next{background:var(--fill);color:var(--fg);width:100%}#send{background:#086338;color:white}#msg{white-space:pre-line;background:var(--tint);padding:20px;border-radius:12px;font-size:17px}#error{color:#a12012;font-weight:650}.plain{background:none;text-decoration:underline;font-size:14px}#clear{float:right}article{display:flow-root}
+@media(max-width:680px){.grid{grid-template-columns:repeat(3,1fr)}#brands{grid-template-columns:repeat(6,1fr)}#brands button{grid-column:span 2;min-height:64px;padding:5px}#brands button:nth-child(n+4){grid-column:span 3}.pair,#types{grid-template-columns:1fr}header{padding:20px 5%}header p{font-size:13px}nav{font-size:11px}#types button{font-size:15px}#prices button{font-size:18px;padding:6px}h2{font-size:19px}}
+</style><main><nav><a href="/">← Inicio</a><b>Exhibición Frontera Comalapa</b></nav>
+<header><svg viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke="#1260cc" stroke-width="18"><circle cx="185" cy="95" r="124"/><circle cx="185" cy="95" r="95"/></g><g transform="rotate(13 155 90)"><rect x="104" y="12" width="96" height="158" rx="19" fill="#56d6ff" stroke="#031735" stroke-width="6"/><rect x="114" y="22" width="76" height="138" rx="12" fill="#fff"/><path d="M142 30h20M144 151h16" stroke="#072453" stroke-width="5" stroke-linecap="round"/><path d="M129 113V98m15 15V85m15 28V72m15 41V59" stroke="#1752db" stroke-width="10"/></g><circle cx="211" cy="54" r="26" fill="#cbff62"/><path d="M198 54h26m-13-13v26" stroke="#072453" stroke-width="6" stroke-linecap="round"/></svg><div><small>MANDADITOS</small><h1>Recargas móviles</h1><p>Solicita por WhatsApp. Pago solo por transferencia.</p></div></header>
+<article><form id="form" autocomplete="off"><section><h2>Elige tu compañía</h2><div class="grid" id="brands"></div><p id="start">Después elige el monto y confirma el número que quieres recargar.</p></section>
+<section id="kind" hidden><h2>¿Qué tipo de recarga quieres?</h2><div id="types" class="grid"></div></section>
+<section id="amount" hidden><h2 id="title"></h2><div id="prices" class="grid"></div><p>Precios en MXN. Los beneficios y vigencias dependen de tu compañía.</p></section>
+<section id="number" hidden><h2>Número a recargar</h2><div class="pair"><label>Celular de 10 dígitos<input type="tel" inputmode="numeric" id="tel" autocomplete="off" placeholder="Sin +52" required></label><label>Confirma el número<input type="tel" inputmode="numeric" id="again" autocomplete="off" placeholder="Escríbelo otra vez" required></label></div><p>Revisa los datos antes de abrir WhatsApp. El número se incluirá en el enlace y en el mensaje.</p><button class="next" id="review">Revisar solicitud</button></section></form>
+<section id="confirm" hidden><h2 tabindex="-1" id="heading">Confirma tu solicitud</h2><p id="msg"></p><p>Espera a que recepción confirme disponibilidad y total antes de transferir. La recarga se procesa al verificar el abono.</p><button class="next" id="send">Abrir WhatsApp →</button><button class="plain" id="edit">Editar</button></section><button class="plain" id="clear" hidden>Borrar datos</button><p role="alert" id="error"></p></article><footer><a href="/aviso-privacidad.html">Aviso de privacidad</a></footer></main>
 <script>
-const el=id=>document.getElementById(id);
-function opciones(id,items){
- const grupo=el(id);
- for(const texto of items){
-  const b=document.createElement('button'); b.type='button';b.textContent=texto;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{for(const boton of grupo.children)boton.setAttribute('aria-pressed',String(boton===b));if(id==='tipo'){el('montos').replaceChildren();opciones('montos',catalogo[texto]);}el('error').textContent=''};
-  grupo.append(b);
- }
-}
+const $=id=>document.getElementById(id);
 const catalogo={'Amigo Sin Límite':[10,20,30,50,80,100,150,200,270,300,400,500,1200,2400].map(n=>'$'+n),'Saldo normal':[10,20,30,50,80,100,150,200,300,500].map(n=>'$'+n),'Internet ilimitado por tiempo':['$10 · 1 hora','$15 · 2 horas','$25 · 4 horas']};
-opciones('tipo',Object.keys(catalogo));el('montos').textContent='Elige primero el tipo de recarga.';
-const elegido=id=>el(id).querySelector('[aria-pressed=true]')?.textContent;
-function fallo(msg,campo){el('error').textContent=msg;campo.focus()}
-el('datos').onsubmit=e=>{
- e.preventDefault();
- let cia='Telcel';const monto=elegido('montos'),leer=id=>el(id).value.replace(/[\s-]/g,''),tel=leer('tel');
-
-
- if(!/^\d{10}$/.test(tel))return fallo('Escribe los 10 dígitos del número.',el('tel'));
- if(tel!==leer('confirmar'))return fallo('Los números no coinciden. Revisa ambos.',el('confirmar'));
- if(!elegido('tipo'))return fallo('Elige el tipo de recarga.',el('tipo').firstChild);if(!monto)return fallo('Elige el monto de la recarga.',el('montos').firstChild);
- el('error').textContent='';
- el('msg').textContent=['Hola, quiero solicitar una recarga de '+monto+' para '+cia+'.','Tipo: '+elegido('tipo'),'Número: '+tel,'Pago por transferencia.','','¿Me confirman el total y los datos para transferir?'].join('\n');
- el('datos').hidden=true;el('vista').hidden=false;el('titulo').focus();
+const carriers={
+'Telcel':['#003b91','white','#003b91','#e6f1ff',catalogo],
+'AT&T':['#00aeef','#00263c','#005f88','#def7ff',[10,20,30,50,70,100,120,150,200,300]],
+'BAIT':['#ffdb00','#131313','#604700','#fff5b3',[30,50,60,65,100,120,125,135,200,230,250,299,300,349,500]],
+'ABIB':['#6936ad','white','#562087','#f2eaff',[50,60,80,100,110,120,130,155,200,240,297]],
+'Movistar':['#00a2e5','#00293f','#005880','#e1f8ff',[10,20,30,50,60,70,80,100,120,140,150,200,250,300,500]]};
+let brand,type,price;
+function paint(node,key){['fill','fg','ink','tint'].forEach((v,i)=>node.style.setProperty('--'+v,carriers[key][i]))}
+function choices(id,list,select){
+ const group=$(id);group.replaceChildren();
+ for(const item of list){
+ const b=document.createElement('button');b.type='button';const [name,time]=item.split(' · ');b.textContent=name;
+ if(time){const sub=document.createElement('small');sub.textContent=time;b.append(sub)}
+ if(id==='brands')paint(b,item);
+ b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{for(const other of group.children)other.setAttribute('aria-pressed',String(b===other));$('error').textContent='';select(item)};
+ group.append(b)}
+}
+function prices(list){price=null;$('number').hidden=true;$('amount').hidden=false;$('title').textContent='Monto para '+brand;choices('prices',list,v=>{price=v;$('number').hidden=false;$('review').textContent='Revisar '+brand+' · '+v})}
+function reset(){
+ $('form').reset();$('form').hidden=false;$('start').hidden=false;
+ for(const id of ['number','kind','amount','confirm','clear'])$(id).hidden=true;
+ $('msg').textContent=$('error').textContent='';brand=type=price=null;
+ choices('brands',Object.keys(carriers),key=>{
+ if(brand===key)return;
+ brand=key;type='Recarga';price=null;paint(document.body,key);$('start').hidden=true;$('clear').hidden=false;$('number').hidden=true;
+ const data=carriers[key][4];$('kind').hidden=Array.isArray(data);$('amount').hidden=true;
+ if(Array.isArray(data))prices(data.map(n=>'$'+n));
+ else choices('types',Object.keys(data),v=>{type=v;prices(data[v])})
+ })
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();if(!brand||!price)return;
+ const read=id=>$(id).value.replace(/[\s-]/g,''),n=read('tel');
+ if(!/^\d{10}$/.test(n)||n!==read('again')){$('error').textContent='Confirma que ambos números tengan los mismos 10 dígitos.';return}
+ $('error').textContent='';$('msg').textContent=['Hola, solicito una recarga para '+brand+'.',type+' · '+price,'Número: '+n,'Pago por transferencia.','¿Me confirman el total y los datos para transferir?'].join('\n');
+ $('form').hidden=true;$('confirm').hidden=false;$('heading').focus()
 };
-el('enviar').onclick=()=>{
-const num=window.ContactosExhibicion?.actual?.mandaditos?.numero;
-if(!/^52[0-9]{10}$/.test(num)){el('estado').textContent='Contacto no disponible. Intenta de nuevo en unos segundos.';return}
-el('estado').textContent='';
-window.open('https://wa.me/'+num+'?text='+encodeURIComponent(el('msg').textContent),'_blank','noopener,noreferrer');
+$('edit').onclick=()=>{$('msg').textContent=$('error').textContent='';$('confirm').hidden=true;$('form').hidden=false;$('tel').focus()};
+$('send').onclick=()=>{
+ const num=window.ContactosExhibicion?.actual?.mandaditos?.numero;
+ if(!/^52[0-9]{10}$/.test(num)){$('error').textContent='Contacto no disponible. Intenta de nuevo en unos segundos.';return}
+ window.open('https://wa.me/'+num+'?text='+encodeURIComponent($('msg').textContent),'_blank','noopener,noreferrer')
 };
-el('editar').onclick=()=>{el('vista').hidden=true;el('datos').hidden=false;el('tel').focus()};
-el('reiniciar').onclick=()=>{el('datos').reset();document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));el('msg').textContent='';el('montos').textContent='Elige primero el tipo de recarga.';el('editar').click();el('tipo').firstChild.focus()};
-</script></body></html>
+$('clear').onclick=reset;window.addEventListener('pagehide',reset);reset();
+</script></html>
