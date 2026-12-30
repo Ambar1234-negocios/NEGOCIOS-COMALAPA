@@ -8,9 +8,32 @@ const hora=t=>new Date(t).toLocaleString('es-MX',{timeZone:'America/Mexico_City'
 const status=t=>get('servicios-estado').textContent=t;
 const run=async f=>{if(busy)return;busy=true;try{await f()}catch(e){status(e.message)}finally{busy=false;}};
 function visibles(rows){const conteo=new Map();return (rows||[]).filter(s=>s.estado!=='cancelado').map(s=>{const numero=(conteo.get(s.fecha)||0)+1;conteo.set(s.fecha,numero);return {...s,numero};});}
+function mostrarHistorial(result){
+ const list=get('servicios-lista');const id=get('servicios-rider').value;
+ const rider=result.repartidores.find(r=>String(r.id)===id);
+ const rows=id?result.servicios.filter(s=>String(s.repartidor)===id):result.servicios;
+ list.replaceChildren(nodo('h3',(rider?.nombre||'Todos los repartidores')+' · '+rows.length+(rows.length===1?' servicio':' servicios')+' · '+fechaBonita(result.diaConsultado)));
+ if(id){
+  const todos=nodo('button','Ver todos','secundario');
+  todos.type='button';
+  todos.onclick=()=>{get('servicios-rider').value='';mostrarHistorial(result)};
+  list.append(todos);
+  if(!rows.length)list.append(nodo('p','Sin servicios registrados para este repartidor en esta fecha.'));
+ }
+ for(const s of rows){const r=result.repartidores.find(r=>r.id===s.repartidor),item=nodo('div',undefined,result.maestro?'tarjeta':'');item.append(nodo('p','#'+s.numero+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));if(result.maestro&&!s.pagado&&['pendiente','confirmado','faltante','rechazado'].includes(s.estado)){const cancelar=nodo('button','Cancelar registro','secundario');cancelar.type='button';cancelar.onclick=()=>{if(!confirm('¿Cancelar el servicio #'+s.numero+'? El registro se conservará como cancelado.'))return;run(async()=>{if(!await rpc('servicios_manual_admin',{accion:'cancelar',servicio:s.id}))throw Error('El servicio ya no está disponible para cancelar');get('servicios-reporte-resultado').replaceChildren();get('servicios-reporte-estado').textContent='';await cargar();status('Servicio cancelado.');});};item.append(cancelar);}list.append(item);}
+}
+get('servicios-rider').addEventListener('change',()=>{
+ if(data&&data.diaConsultado===get('servicios-fecha').value)mostrarHistorial(data);
+});
 async function cargar(){
  const fecha=get('servicios-fecha');if(seguirHoy||!fecha.value)fecha.value=hoy();
- let result=await rpc('servicios_manual_listar',{dia:fecha.value});if(seguirHoy&&result.fecha_actual&&fecha.value!==result.fecha_actual){fecha.value=result.fecha_actual;result=await rpc('servicios_manual_listar',{dia:fecha.value});}result.servicios=visibles(result.servicios);result.semana=visibles(result.semana);data=result;ultimoDia=hoy();const cierreFecha=get('servicios-cierre-fecha');if(!cierreFecha.value)cierreFecha.value=fecha.value;get('servicios-dia-actual').textContent='Jornada actual: '+fechaBonita(result.fecha_actual||hoy());get('servicios-corte-fecha').textContent=result.corte_en?'Corte realizado: '+hora(result.corte_en):'Jornada consultada sin cerrar';
+ const dia=fecha.value;
+ if(data?.diaConsultado!==dia)get('servicios-lista').replaceChildren();
+ let result=await rpc('servicios_manual_listar',{dia});
+ if(dia!==fecha.value)return cargar();
+ if(seguirHoy&&result.fecha_actual&&fecha.value!==result.fecha_actual){fecha.value=result.fecha_actual;const actual=fecha.value;result=await rpc('servicios_manual_listar',{dia:actual});if(actual!==fecha.value)return cargar();}
+ result.diaConsultado=fecha.value;
+ result.servicios=visibles(result.servicios);result.semana=visibles(result.semana);data=result;ultimoDia=hoy();const cierreFecha=get('servicios-cierre-fecha');if(!cierreFecha.value)cierreFecha.value=fecha.value;get('servicios-dia-actual').textContent='Jornada actual: '+fechaBonita(result.fecha_actual||hoy());get('servicios-corte-fecha').textContent=result.corte_en?'Corte realizado: '+hora(result.corte_en):'Jornada consultada sin cerrar';
  const select=get('servicios-rider'),prev=select.value;select.replaceChildren(new Option('Selecciona repartidor',''));
  for(const r of result.repartidores.filter(r=>r.activo))select.add(new Option(r.nombre,r.id));
  if([...select.options].some(o=>o.value===prev))select.value=prev;
@@ -26,8 +49,7 @@ async function cargar(){
  get('servicios-fecha-registro').textContent='Registrar para: '+fechaBonita(fecha.value)+(result.cerrado?' · jornada cerrada: se agregará como pendiente':'');
  get('servicios-cerrar').disabled=!result.servicios.length;
  if(result.cerrado)mostrarEnlaces(result);else get('servicios-cierre').replaceChildren();
- const list=get('servicios-lista');list.replaceChildren(nodo('h3',result.servicios.length+' servicios'));
- for(const s of result.servicios){const r=result.repartidores.find(r=>r.id===s.repartidor),item=nodo('div',undefined,result.maestro?'tarjeta':'');item.append(nodo('p','#'+s.numero+' · '+(r?.nombre||'Repartidor')+' · '+s.referencia+' · '+s.estado+' · '+hora(s.creado_en)));if(result.maestro&&!s.pagado&&['pendiente','confirmado','faltante','rechazado'].includes(s.estado)){const cancelar=nodo('button','Cancelar registro','secundario');cancelar.type='button';cancelar.onclick=()=>{if(!confirm('¿Cancelar el servicio #'+s.numero+'? El registro se conservará como cancelado.'))return;run(async()=>{if(!await rpc('servicios_manual_admin',{accion:'cancelar',servicio:s.id}))throw Error('El servicio ya no está disponible para cancelar');get('servicios-reporte-resultado').replaceChildren();get('servicios-reporte-estado').textContent='';await cargar();status('Servicio cancelado.');});};item.append(cancelar);}list.append(item);}
+ mostrarHistorial(result);
  get('servicios-cierre-resumen').textContent=fechaBonita(fecha.value)+' · '+result.servicios.length+' servicios registrados';
  get('servicios-cerrar').disabled=!result.servicios.length;
  get('servicios-rider-form').hidden=!result.maestro;
