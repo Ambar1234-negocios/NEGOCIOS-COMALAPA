@@ -685,11 +685,12 @@ cargaNegociosPublicados.then(() => {
      if(!groups.has(slug))groups.set(slug,new Map());
      groups.get(slug).set(link.dataset.producto,link);
    }
-   let slug=groups.size&&(last.slug==='docs'||Math.random()<.62)?pick([...groups.keys()].filter(x=>groups.size===1||x!==last.slug)):'docs';
+   if(!groups.size)return;
+   const slug=pick([...groups.keys()].filter(x=>groups.size===1||x!==last.slug));
    const box=document.createElement('dialog'),a=document.createElement('a'),close=document.createElement('button');
    box.id='ef-promo';box.setAttribute('aria-label','Sugerencia de Exhibición Frontera Comalapa');
    close.type='button';close.textContent='×';close.setAttribute('aria-label','Cerrar anuncio');close.onclick=()=>box.close();
-   if(slug!=='docs'){
+   {
      const item=pick([...groups.get(slug).values()]),src=item.querySelector('img[data-foto-carrusel],img[src]'),img=new Image();
      img.alt='';img.src=src.dataset.fotoCarrusel||src.src;
      try{await img.decode()}catch{return}
@@ -699,11 +700,6 @@ cargaNegociosPublicados.then(() => {
         const line=document.createElement('span');line.className='ef-'+cls;line.textContent=value;copy.append(line);
      }
      a.append(img,copy);
-   }else{
-     const card=document.createElement('div');card.className='ef-ad';
-     card.innerHTML=docs.querySelector('summary').innerHTML;card.querySelector('[id]')?.removeAttribute('id');
-     a.href='#tramites';a.append(card);
-     a.onclick=e=>{e.preventDefault();box.close();docs.open=true;docs.querySelector('summary').focus();docs.scrollIntoView({block:'start'})};
    }
    if(!home()||typeof box.showModal!=='function')return;
    try{if(Date.now()-JSON.parse(localStorage.getItem(key)||'{}').time<86400000)return}catch{return}
@@ -712,6 +708,59 @@ cargaNegociosPublicados.then(() => {
    box.onclose=()=>box.remove();box.showModal();
    try{localStorage.setItem(key,JSON.stringify({time:Date.now(),slug}))}catch{}
  },2400);
+})();</script><style>
+#ef-papeles{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(740px,93vw);max-height:90dvh;overflow:auto;border-radius:23px;background:#fffcf4;color:#082c4a;text-align:left;box-shadow:0 25px 80px #00152360;font:16px/1.4 system-ui}
+#ef-papeles::backdrop{background:#03172cb8}
+body:has(#ef-papeles[open]){overflow:hidden}
+#ef-papeles .ep-close{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:3;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #d1dce6;background:white;color:#102c43;font:28px/1 system-ui;cursor:pointer}
+#ef-papeles .ep-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;clear:both}
+#ef-papeles .ep-copy{padding:34px 0 32px 28px}
+#ef-papeles .ep-brand{font:bold 12px system-ui;letter-spacing:2px;color:#07675d}
+#ef-papeles h2{margin:12px 0;font:850 clamp(30px,4vw,42px)/1.04 system-ui;letter-spacing:-1.4px;color:#082c4a;text-align:left}
+#ef-papeles h2 span{color:#0866ad}
+#ef-papeles p{font:16px/1.4 system-ui;margin:12px 0;color:#314d61}
+#ef-papeles .ep-cta{display:inline-block;background:#ffcb51;border-radius:30px;padding:13px 20px;color:#102c42;font:bold 16px system-ui;text-decoration:none;margin-top:6px}
+#ef-papeles svg{width:100%;height:auto;display:block}
+#ef-papeles .ep-foot{background:#073f70;color:white;text-align:center;font:600 14px/1.4 system-ui;padding:14px}
+@media(max-width:620px){#ef-papeles .ep-inner{display:flex;flex-direction:column-reverse}#ef-papeles svg{height:clamp(145px,27dvh,220px)}#ef-papeles .ep-copy{text-align:center;padding:0 18px 22px}#ef-papeles h2{text-align:center;margin:7px 0}#ef-papeles p{font-size:15px;margin:9px 0}}
+</style>
+<dialog id="ef-papeles" aria-labelledby="ep-titulo">
+<button class="ep-close" type="button" aria-label="Cerrar anuncio" autofocus>×</button>
+<div class="ep-inner"><div class="ep-copy"><div class="ep-brand">MANDADITOS · COMALAPA</div><h2 id="ep-titulo">¿Te falta un <span>documento?</span></h2>
+<p>Te ayudamos con tu acta de nacimiento, CURP o recibo de luz.</p><p><b>Recíbelo por WhatsApp o impreso en tu domicilio.</b></p>
+<a class="ep-cta" href="#tramites">Ver opciones y precios →</a></div>
+<svg viewBox="0 0 360 280" aria-hidden="true" font-family="system-ui" text-anchor="middle">
+<circle cx="185" cy="143" r="128" fill="#d4edff"/><circle cx="274" cy="71" r="44" fill="#ffc853"/>
+<g transform="translate(22 80) rotate(-13 62 80)"><rect width="125" height="165" rx="6" fill="#183c51" opacity=".15" y="6"/><rect width="125" height="165" rx="6" fill="white" stroke="#008565" stroke-width="3"/><path d="M2 34H123" stroke="#008565" stroke-width="3"/><text x="62" y="22" fill="#00684e" font-size="13" font-weight="800">Recibo de luz</text><path d="M38 48 19 82h15l-5 24 24-36H38z" fill="#f9b223"/><path d="M15 120h92M15 132h74M15 144h82" stroke="#a4c7bd" stroke-width="5"/></g>
+<g transform="translate(214 80) rotate(13 62 80)"><rect width="125" height="165" rx="6" fill="#183c51" opacity=".15" y="6"/><rect width="125" height="165" rx="6" fill="#fff" stroke="#812447" stroke-width="3"/><text x="65" y="34" fill="#812447" font-weight="900" font-size="23">CURP</text><path d="M15 46h95" stroke="#cfab62" stroke-width="3"/><path d="M16 68h91M16 81h77M16 94h86M16 127h87M16 140h70" stroke="#ddc3cd" stroke-width="6"/></g>
+<g transform="translate(106 34)"><rect width="148" height="204" rx="7" y="8" fill="#153851" opacity=".17"/><rect width="148" height="204" rx="7" fill="#fff" stroke="#217a69" stroke-width="4"/><rect x="7" y="7" width="134" height="190" fill="none" stroke="#7cbaa7" stroke-width="2"/>
+<text x="74" y="41" fill="#135c4e" font-weight="850" font-size="18">Acta de<tspan x="74" dy="21">nacimiento</tspan></text>
+<path d="M22 78h104" stroke="#cfab62" stroke-width="3"/><path d="M22 96h104M22 109h79M22 122h92M22 149h104M22 162h69" stroke="#c1dbd4" stroke-width="6"/>
+<text x="74" y="186" font-size="9" letter-spacing="2" fill="#347067">EJEMPLO</text></g></svg></div>
+<div class="ep-foot">Servicio independiente de gestión · Atención por WhatsApp</div></dialog><script>(()=>{
+ const box=document.getElementById('ef-papeles'), docs=document.querySelector('#tramites>details'),key='efc-promo-v1';
+ if(!docs||location.search||location.hash||!['/','/index.html'].includes(location.pathname)||!box.showModal)return;
+ const recent=()=>{try{return Date.now()-JSON.parse(localStorage.getItem(key)||'{}').time<86400000}catch{return true}};
+ if(recent())return;
+ let timer;
+ const stop=()=>{clearTimeout(timer);window.removeEventListener('scroll',schedule)};
+ function schedule(){
+   clearTimeout(timer);
+   if(scrollY<60)return;
+   timer=setTimeout(()=>{
+     const rect=docs.querySelector('summary').getBoundingClientRect();
+     if(rect.top>innerHeight*.78||rect.bottom<innerHeight*.22||scrollY<60)return;
+     if(recent()||docs.open||location.hash||location.search)return stop();
+     if(document.hidden||!window.PrivacidadExhibicion?.preferencias()||document.querySelector('#consentimiento-cookies,dialog[open],[aria-modal="true"]:not([hidden]):not(dialog)')||document.activeElement?.matches('input,textarea,select,[contenteditable]'))return;
+     stop();box.showModal();
+     try{localStorage.setItem(key,JSON.stringify({time:Date.now(),slug:'docs'}))}catch{}
+   },350);
+ }
+ box.querySelector('button').onclick=()=>box.close();
+ box.onclick=e=>{if(e.target===box)box.close()};
+ box.querySelector('a').onclick=e=>{e.preventDefault();box.close();docs.open=true;docs.querySelector('summary').focus();docs.scrollIntoView({block:'start'})};
+ window.addEventListener('scroll',schedule,{passive:true});
+ docs.addEventListener('toggle',stop,{once:true});
 })();</script></body>
 
 </html> 
