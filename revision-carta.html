@@ -23,5 +23,64 @@ root.innerHTML=window.ComidaExhibicion.menu(n);
 try{window.ComidaExhibicion.conectar(n)}catch(e){console.error('Interacción del menú',e)}
 }catch{root.textContent='No se pudo abrir la revisión. Comprueba que el enlace esté completo y que el negocio siga en pausa.'}
 });
+</script><style>
+dialog.pedido-configurar.lapa{--gold:#ffca38;box-sizing:border-box;width:min(490px,95vw);max-height:92dvh;padding:0;border-radius:22px;background:#fffcf6;color:#231f1b;font:15px/1.45 system-ui,sans-serif;overscroll-behavior:contain}
+.lapa *{box-sizing:border-box}
+.lapa .lapa-head{display:flex;gap:12px;align-items:center;padding:16px 64px 16px 18px;background:#101010;color:white;border-bottom:4px solid var(--gold)}
+.lapa .lapa-head img{width:66px;height:66px;object-fit:contain;border-radius:50%;background:black}
+.lapa .lapa-head h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.lapa .lapa-head h3{margin:0;font-size:clamp(19px,5vw,24px);line-height:1.15;overflow-wrap:anywhere;letter-spacing:-.5px}
+.lapa .lapa-head p{color:var(--gold);font-size:16px;font-weight:750;margin:6px 0 0}
+.lapa .comida-visor-cerrar{position:absolute;right:10px;top:12px;width:42px;height:42px;min-height:42px;padding:0;background:#ffffff18;border:1px solid #ffffff40;border-radius:50%;color:white;font:26px/1 system-ui}
+.lapa .dialogo-contenido{padding:16px 18px 0}
+.lapa .dialogo-contenido>img:not(.producto-logo-temporal){display:block;height:clamp(140px,26vh,240px);object-fit:contain;background:#f4efe5;margin-bottom:16px}
+.lapa .pedido-ingredientes p{font-size:15px;color:#564f46;line-height:1.55}
+.lapa .pedido-ingredientes strong,.lapa .pedido-campo,.lapa legend{font-size:15px;font-weight:750}
+.lapa .pedido-campo textarea{background:white;border:1px solid #d9d1c4;padding:11px 13px;font-size:16px;min-height:60px}
+.lapa .pedido-extras{min-width:0;border:0;margin:0 0 16px;padding:0}
+.lapa .pedido-extras legend{padding:0}
+.lapa .pedido-extras p{font-size:13px;color:#675d51;margin:2px 0 10px}
+.lapa .pedido-extras label{display:flex;align-items:center;flex-wrap:wrap;background:white;border:1px solid #ded7cb;border-radius:12px;margin:6px 0;gap:8px;padding:11px;cursor:pointer}
+.lapa .pedido-extras label:has(:checked){background:#fff2bf;border-color:#c28c00;box-shadow:inset 3px 0 #e6a800}
+.lapa .pedido-extras input{accent-color:#191817}
+.lapa .pedido-extras label span{flex:1;min-width:90px}
+.lapa .pedido-extras label strong{font-size:12px;color:#574732}
+.lapa .pedido-extras-legacy:not(:has(input)),.lapa .pedido-config-error:empty{display:none}
+.lapa .lapa-bottom{position:sticky;bottom:0;background:#fffcf6;margin:0 -18px;padding:12px 18px max(15px,env(safe-area-inset-bottom));border-top:1px solid #e6ddcb;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:2}
+.lapa .step{display:flex;align-items:center;border:1px solid #d5cbb9;border-radius:14px;background:white}
+.lapa .step button{border:0;background:none;width:42px;height:42px;font:bold 23px system-ui;color:#191817;cursor:pointer}
+.lapa .step button:disabled{color:#aaa}
+.lapa .step input{appearance:textfield;-moz-appearance:textfield;width:38px;text-align:center;background:white;color:#211e18;font:bold 16px system-ui;border:0;padding:0}
+.lapa .step input::-webkit-inner-spin-button{appearance:none}
+.lapa .pedido-config-total{flex:1;min-width:110px;text-align:right;font-size:17px;line-height:1.25;margin:0;color:#211e18}
+.lapa .pedido-confirmar{border:0;background:var(--gold);color:#191610;border-radius:14px;font:bold 16px system-ui;padding:15px}
+.lapa .pedido-confirmar:active{background:#edaf0b}
+@media(max-height:480px){.lapa .lapa-bottom{position:static}}
+</style>
+<script>
+function personalizarLapa(d){
+ const find=s=>d.querySelector(s),form=find('form'),qty=find('[name=cantidad]'),title=find('h3');
+ if(!form||!qty||!title||d.classList.contains('lapa'))return;
+ d.classList.add('lapa');
+ const head=document.createElement('div'),text=document.createElement('div'),close=find('.comida-visor-cerrar'),logo=find('.producto-logo-temporal'),price=find('.dialogo-contenido>p');
+ close.setAttribute('aria-label','Cerrar');close.textContent='×';
+ head.className='lapa-head';
+ if(logo)head.append(logo);
+ text.append(find('h2'),title);
+ if(price){price.textContent=price.textContent.replace('Precio base: ','')+(find('.pedido-grupo')?' · Precio base':'');text.append(price)}
+ head.append(text);d.insertBefore(head,find('.dialogo-contenido'));
+ const bar=document.createElement('div'),step=document.createElement('div'),label=qty.closest('label');
+ bar.className='lapa-bottom';step.className='step';qty.setAttribute('aria-label','Cantidad');
+ const buttons=[-1,1].map(delta=>{
+ const b=document.createElement('button');b.type='button';b.textContent=delta<0?'−':'+';
+ b.setAttribute('aria-label',delta<0?'Restar una unidad':'Sumar una unidad');
+ b.onclick=()=>{qty.value=Math.min(99,Math.max(1,(parseInt(qty.value,10)||0)+delta));qty.dispatchEvent(new Event('input',{bubbles:true}))};
+ return b});
+ function sync(){buttons[0].disabled=Number(qty.value)<=1;buttons[1].disabled=Number(qty.value)>=99}
+ qty.addEventListener('input',sync);sync();
+ step.append(buttons[0],qty,buttons[1]);label.remove();
+ bar.append(step,find('.pedido-config-total'),find('.pedido-confirmar'));form.append(bar);
+}
+new MutationObserver(()=>document.querySelectorAll('dialog.pedido-configurar:not(.lapa)').forEach(personalizarLapa)).observe(document.body,{childList:true,subtree:true});
 </script></body></html>
 
