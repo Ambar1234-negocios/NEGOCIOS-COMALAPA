@@ -48,7 +48,18 @@ $('form').onsubmit=e=>{
  e.preventDefault();if(!brand||!price)return;
  const read=id=>$(id).value.replace(/[\s-]/g,''),n=read('tel');
  if(!/^\d{10}$/.test(n)||n!==read('again')){$('error').textContent='Confirma que ambos números tengan los mismos 10 dígitos.';return}
- $('error').textContent='';$('msg').textContent=['Hola, solicito una recarga para '+brand+'.',type+' · '+price,'Número: '+n,'Pago por transferencia.','¿Me confirman el total y los datos para transferir?'].join('\n');
+ $('error').textContent='';const [amount,duration]=price.split(' · ');
+ $('msg').textContent=[
+  '📲 *MANDADITOS · RECARGAS MÓVILES*','',
+  'Hola, quisiera solicitar una recarga.','',
+  '📡 *Compañía:* '+brand,
+  ...(type==='Recarga'?[]:['📦 *Tipo:* '+type]),
+  ...(duration?['⏱️ *Duración:* '+duration]:[]),
+  '📱 *Número a recargar:* *'+n+'*','',
+  '💰 *Monto: '+amount+' MXN*',
+  '🏦 *Pago:* Transferencia bancaria','',
+  '¿Me confirman el total y los datos para transferir?'
+ ].join('\n');
  $('form').hidden=true;$('confirm').hidden=false;$('heading').focus()
 };
 $('edit').onclick=()=>{$('msg').textContent=$('error').textContent='';$('confirm').hidden=true;$('form').hidden=false;$('tel').focus()};
