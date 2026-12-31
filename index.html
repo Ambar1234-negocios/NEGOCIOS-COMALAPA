@@ -263,6 +263,14 @@ body:has(#ef-promo[open]){overflow:hidden}
 <small>Precios en pesos mexicanos. Confirma requisitos y costo final antes de encargar.</small>
 <button type="button" id="dcgo" disabled>Solicitar servicio por WhatsApp</button><button id="dcreset" type="button" disabled>Reiniciar cantidades</button>
 </div><div class="docnote"><b>Tiempo de entrega</b><p>Te confirmamos el horario por WhatsApp antes de iniciar la gestión.</p></div><div class="docnote"><b id="deliveryTitle"></b><p id="deliveryText"></p></div></div><div class="tra-info">Servicio independiente de Mandaditos · <a href="/aviso-privacidad.html">Aviso de privacidad</a><details><summary>Cómo cuidamos tus datos</summary> Antes de pedirte datos por WhatsApp te explicaremos para qué se usarán y si interviene un tercero. Se utilizarán únicamente para atender tu solicitud.<br><br>Somos un servicio independiente de asistencia y gestión de documentos por encargo. No emitimos documentos oficiales ni representamos a instituciones gubernamentales.<br><a href="/terminos.html">Términos del servicio</a></details></div></div></details>
+<style>
+#tramites #dc-receso{width:min(390px,91vw);padding:26px;border:none;border-radius:20px;background:#fff;color:#142e48;text-align:left;box-shadow:0 14px 50px #061c3855}
+#dc-receso::backdrop{background:#051b35ab}
+#tramites #dc-receso h3{font-size:21px;margin:0 0 12px;color:#12385b}
+#tramites #dc-receso p{margin:10px 0 18px;line-height:1.55}
+#tramites #dc-receso button{background:#07558b;color:white;width:100%;padding:12px;border:0;border-radius:12px}
+</style>
+<dialog id="dc-receso" aria-labelledby="dc-receso-title" aria-describedby="dc-receso-msg"><h3 id="dc-receso-title">Gestión de documentos en pausa</h3><p id="dc-receso-msg">Por el descanso de fin de año, volveremos a recibir solicitudes de actas, CURP, RFC y recibos de luz el <strong>lunes 4 de enero de 2027</strong>.</p><form method="dialog"><button type="submit">Entendido</button></form></dialog>
 <dialog id="tra-dialog" aria-labelledby="tra-name"><h3 id="tra-name">Vista previa de WhatsApp</h3><form id="dc-request" method="dialog" autocomplete="off" hidden>
 <small id="dc-summary"></small>
 <label>Nombre<input required maxlength="65" id="dc-client" pattern=".*\S.*" placeholder="¿Cómo te llamas?"></label>
@@ -284,7 +292,7 @@ discount=Math.max(discount,full*7+Math.floor(pairs/3)*16+(pairs%3===2?5:0));
 }
 if(digital) discount+=14*Math.min(a,c); if(!digital && a>1) discount+=30*(a-1); return [subtotal,delivery,discount,subtotal+delivery-discount]
 }
-const root=document.getElementById('tramites'),get=s=>root.querySelector(s),modal=get('dialog'),rows=[...root.querySelectorAll('.dcrow')],counts=[0,0,0];
+const root=document.getElementById('tramites'),get=s=>root.querySelector(s),modal=get('#tra-dialog'),rows=[...root.querySelectorAll('.dcrow')],counts=[0,0,0];
 if(location.hash==='#tramites')get('details').open=true;
 let digital=false;
 const sets=[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,2,1],[2,2,0]];
@@ -328,8 +336,17 @@ get('#tra-msg').textContent=[
 rows.forEach((row,i)=>row.querySelectorAll('button').forEach((btn,j)=>btn.onclick=()=>{counts[i]+=j?1:-1;update()}));
 get('#dcreset').onclick=()=>{counts.fill(0);update()};
 const form=get('#dc-request'),home=get('#dc-home'),msg=get('#tra-msg'),title=get('#tra-name');
+function pausaDocumentos(){
+ const ahora=Date.now();
+ if(ahora<Date.parse('2026-12-31T00:00:00-06:00')||ahora>=Date.parse('2027-01-04T00:00:00-06:00'))return false;
+ if(modal.open)modal.close();
+ get('#dc-receso').showModal();
+ return true;
+}
 const send=get('#dc-open');
 send.onclick=()=>{
+ if(pausaDocumentos())return;
+
  const num=window.ContactosExhibicion?.actual?.mandaditos?.numero;
  if(!/^52[0-9]{10}$/.test(num)){send.textContent='Contacto no disponible. Reintentar';return}
  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg.textContent),'_blank','noopener,noreferrer');
@@ -337,6 +354,8 @@ send.onclick=()=>{
 form.hidden=true;msg.hidden=false;msg.textContent=text;title.textContent='Vista previa de WhatsApp';modal.scrollTop=0;
 }
 get('#dcgo').onclick=()=>{
+ if(pausaDocumentos())return;
+
  update();send.hidden=true;form.reset();home.hidden=home.disabled=digital;form.hidden=false;msg.hidden=true;
  title.textContent=digital?'Entrega digital':'Entrega a domicilio';
  get('#dc-summary').textContent='Total estimado · $'+quote(...counts)[3]+' MXN';
@@ -344,6 +363,8 @@ get('#dcgo').onclick=()=>{
 };
 form.onsubmit=e=>{
  e.preventDefault();
+ if(pausaDocumentos())return;
+
  const value=id=>get('#dc-'+id).value.trim();
  const lines=['📋 *MANDADITOS · GESTIÓN DE DOCUMENTOS*','Hola, quisiera solicitar este servicio.','','👤 *Nombre:* '+value('client')];
  if(!digital){
@@ -354,7 +375,9 @@ form.onsubmit=e=>{
  preview(lines.join('\n')+'\n\n'+msg.textContent);
  form.reset();get('#tra-close').focus();
 };
-get('#askrfc').onclick=()=>{preview('Hola, ¿qué servicio de RFC está disponible y cuánto cuesta?');modal.showModal()};
+get('#askrfc').onclick=()=>{
+ if(pausaDocumentos())return;
+preview('Hola, ¿qué servicio de RFC está disponible y cuánto cuesta?');modal.showModal()};
 modal.onclose=()=>{send.hidden=true;form.reset();msg.textContent='';form.hidden=true};get('#tra-close').onclick=()=>modal.close();update();
 })();
 </script></section>
