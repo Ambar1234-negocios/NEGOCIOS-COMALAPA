@@ -47,7 +47,38 @@
 <link rel="stylesheet" href="ficha-avanzada.css?v=1"><link rel="stylesheet" href="cinta-promociones.css?v=promo-perfil-20261114">
 <link rel="stylesheet" href="portada-demo.css?v=destacados-2">
 <script src="portada-demo.js?v=marca-agua-1" defer></script>
-<link rel="stylesheet" href="/marca-agua.css?v=1"></head>
+<link rel="stylesheet" href="/marca-agua.css?v=1"><style id="categorias-comalapa">
+#categorias h2{display:flex;align-items:center;justify-content:center;gap:14px;color:#142d40;font-size:clamp(24px,5vw,32px);letter-spacing:-.035em;font-weight:800;margin:0 0 20px}
+#categorias h2:before,#categorias h2:after{content:"";width:32px;height:3px;border-radius:4px;background:#d69c39}
+#categorias .categoria[onclick*="'streaming'"],#categorias .categoria[data-categoria="streaming"]{--tinta:#594392}
+#categorias .categoria[onclick*="'construccion'"],#categorias .categoria[data-categoria="construccion"]{--tinta:#9e4924}
+#categorias .categoria[onclick*="'comida'"],#categorias .categoria[data-categoria="comida"]{--tinta:#a12d42}
+#categorias .categoria[onclick*="'salud'"],#categorias .categoria[data-categoria="salud"]{--tinta:#087058}
+#categorias .categoria[onclick*="'hoteles'"],#categorias .categoria[data-categoria="hoteles"]{--tinta:#213f75}
+#categorias .categoria[onclick*="'automotriz'"],#categorias .categoria[data-categoria="automotriz"]{--tinta:#404b5b}
+#categorias .categoria[onclick*="'servicios'"],#categorias .categoria[data-categoria="servicios"]{--tinta:#12617a}
+#categorias .categoria[onclick*="'belleza'"],#categorias .categoria[data-categoria="belleza"]{--tinta:#963c67}
+#categorias .categoria[onclick*="'mandaditos'"],#categorias .categoria[data-categoria="mandaditos"]{--tinta:#146344}
+#categorias .categoria[onclick*="'comercios'"],#categorias .categoria[data-categoria="comercios"]{--tinta:#915715}
+#categorias .categoria[onclick*="'profesionales'"],#categorias .categoria[data-categoria="profesionales"]{--tinta:#245497}
+#categorias .categoria[onclick*="'bienesraices'"],#categorias .categoria[data-categoria="bienesraices"]{--tinta:#2c6042}
+#categorias .categoria[onclick*="'veterinarias'"],#categorias .categoria[data-categoria="veterinarias"]{--tinta:#00716f}
+#categorias .categoria[onclick*="'agua'"],#categorias .categoria[data-categoria="agua"]{--tinta:#126993}
+#categorias .grid-categorias{gap:12px}
+#categorias .grid-categorias .categoria{
+background:radial-gradient(circle at 100% 0%,transparent 32px,#ffffff12 33px 46px,transparent 47px 54px,#ffffff0e 55px 56px,transparent 57px),linear-gradient(145deg,#ffffff12,transparent 45%,#07152740),var(--tinta,#315974)!important;
+color:white!important;border:0!important;border-radius:17px!important;box-shadow:0 4px 10px #142d401c,inset 0 1px #ffffff20!important;
+min-width:0;height:auto!important;min-height:112px;padding:15px 8px!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+font-size:clamp(13px,3.6vw,16px)!important;line-height:1.28;font-weight:700;text-align:center;text-wrap:balance;overflow-wrap:anywhere;text-shadow:none;transition:transform .16s ease}
+#categorias .grid-categorias .categoria::before,#categorias .grid-categorias .categoria::after{content:none!important}
+#categorias .categoria svg{display:block;position:static;width:29px!important;height:29px!important;margin:0 auto!important;color:#fff;stroke-width:1.65;opacity:1}
+#categorias .categoria:focus-visible{outline:3px solid #d69c39;outline-offset:3px}
+@media(max-width:540px){#categorias .grid-categorias{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:no-preference){
+@media(hover:hover){#categorias .categoria:hover{transform:translateY(-3px)}}
+#categorias .categoria:active{transform:scale(.96)}}
+</style>
+</head>
 
 
 
