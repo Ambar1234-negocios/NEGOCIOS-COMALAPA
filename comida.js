@@ -667,10 +667,23 @@ function estilizarProducto(d){
     window.MejorasExhibicion?.ofertas(lista);
     window.__listaOfertasProductos=lista;
     const seccion=document.getElementById('comida-inicio');if(!seccion)return;
-    const grupos=lista
-      .filter(n=>n.categoria==='comida' && n.activo!==false)
-      .map(n=>productos(n).filter(p=>n.slug==='restaurante-shangai'?p.enCarrusel===true:p.enCarrusel!==false).map(p=>({n,p})));
-    const items=[];for(let i=0;grupos.some(g=>g[i]);i++)grupos.forEach(g=>{if(g[i])items.push(g[i]);});
+    const charola=p=>p.disponible!==false && !p.soloInformativo && imagen(p.foto) &&
+      /\bcharol(?:a|ita)s?\b/i.test([p.nombre,p.seccion].join(' '));
+    const destacadas=[];
+    const grupos=lista.filter(n=>n.categoria==='comida' && n.activo!==false).map(n=>{
+      const carta=productos(n);
+      const opciones=carta.filter(charola);
+      const primera=opciones[Math.floor(Math.random()*opciones.length)];
+      if(primera)destacadas.push({n,p:primera});
+      return carta.filter(p=>p!==primera && (charola(p) ||
+        (n.slug==='restaurante-shangai'?p.enCarrusel===true:p.enCarrusel!==false))).map(p=>({n,p}));
+    });
+    for(let i=destacadas.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [destacadas[i],destacadas[j]]=[destacadas[j],destacadas[i]];
+    }
+    const items=destacadas.slice();
+    for(let i=0;grupos.some(g=>g[i]);i++)grupos.forEach(g=>{if(g[i])items.push(g[i]);});
     seccion.hidden=!items.length;if(!items.length)return;
     const tarjetas=items.map(({n,p})=>`<a href="?negocio=${encodeURIComponent(n.slug)}&producto=${encodeURIComponent(p.id)}" class="comida-producto comida-carrusel-producto" data-slug="${escapar(n.slug)}" data-producto="${escapar(p.id)}">${foto(p,n).replace(/(<img\b[^>]*?)\bsrc=/i,'$1data-foto-carrusel=')}<strong>${escapar(p.nombre)}</strong><span>${escapar(n.nombre)} · ${dinero(Math.round(p.precio*100))}</span></a>`).join('');
     seccion.innerHTML=`<div class="comida-cabecera"><div><h2>¿Qué se te antoja hoy?</h2><p>Descubre el menú de los negocios de aquí.</p></div></div><div class="comida-carrusel" aria-label="Productos de negocios de comida"><div class="comida-carrusel-track">${tarjetas}${tarjetas}</div></div>`;
@@ -698,7 +711,7 @@ function estilizarProducto(d){
     let raf=0,ultimo=0,anchoCiclo=0;
     const visible=()=>{const r=fila.getBoundingClientRect();return fila.isConnected&&r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth&&fila.checkVisibility?.({checkVisibilityCSS:true})!==false;};
     let inicioAleatorio=0;
-    if(items.length>1){
+    if(!destacadas.length && items.length>1){
       if(globalThis.crypto?.getRandomValues){
         const r=new Uint32Array(1);crypto.getRandomValues(r);inicioAleatorio=r[0]%items.length;
       }else inicioAleatorio=Math.floor(Math.random()*items.length);
