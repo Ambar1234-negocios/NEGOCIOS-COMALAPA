@@ -7539,5 +7539,72 @@
     ],
     "verificado": false,
     "activo": true
+  },
+  {
+    "id": 1798739001123,
+    "nombre": "Restaurant Bety",
+    "slug": "restaurant-bety",
+    "categoria": "comida",
+    "slogan": "Con su sazón casero",
+    "descripcion": "Desayunos, guisos, caldos y antojitos con sazón casero.",
+    "servicios": [
+      "Desayunos",
+      "Guisos",
+      "Caldos",
+      "Antojitos",
+      "Garnachas"
+    ],
+    "palabrasClave": [
+      "Betty",
+      "Bety",
+      "Doña Bety",
+      "charola de garnachas",
+      "garnachas"
+    ],
+    "plan": "normal",
+    "direccion": "",
+    "maps": "https://maps.app.goo.gl/stakhy1cJuV5d9CY8",
+    "telefono": "9631720069",
+    "whatsapp": "529631720069",
+    "horarios": {},
+    "horario": "8:00 a. m. a 9:00 p. m.",
+    "logo": "imagenes/restaurant-bety/logo.webp",
+    "banner": "",
+    "galeria": [],
+    "mostrarGaleria": false,
+    "delivery": true,
+    "tipoDelivery": "mandaditos",
+    "tipoCatalogo": "carta",
+    "seccionesCatalogo": [
+      "Garnachas"
+    ],
+    "productos": [
+      {
+        "id": "restaurant-bety-charola-garnachas",
+        "nombre": "Charola de garnachas",
+        "precio": 200,
+        "foto": "",
+        "ingredientes": "",
+        "disponible": true,
+        "enCarrusel": true,
+        "extras": [],
+        "gruposOpciones": [],
+        "seccion": "Garnachas"
+      },
+      {
+        "id": "restaurant-bety-orden-garnachas",
+        "nombre": "Orden de garnachas",
+        "precio": 70,
+        "foto": "",
+        "ingredientes": "",
+        "disponible": true,
+        "enCarrusel": false,
+        "extras": [],
+        "gruposOpciones": [],
+        "seccion": "Garnachas"
+      }
+    ],
+    "verificado": false,
+    "activo": true
   }
 ]
