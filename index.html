@@ -74,7 +74,27 @@ font-size:clamp(13px,3.6vw,16px)!important;line-height:1.28;font-weight:700;text
 @media(hover:hover){#categorias .categoria:hover{transform:translateY(-3px)}}
 #categorias .categoria:active{transform:scale(.96)}}
 </style>
-</head>
+<style>
+#tramites>details>summary.ef-ad,#ef-promo .ef-ad{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:clamp(18px,5vw,30px);background:linear-gradient(110deg,#062949,#075ba1);color:white;text-align:left;font:16px/1.35 system-ui;gap:0}
+#tramites>details>summary.ef-ad:after{display:none}
+.ef-copy{display:grid;gap:10px;width:67%;justify-items:start}
+.ef-tag{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#ffda74}
+.ef-title{font-size:clamp(22px,5vw,33px);font-weight:850;letter-spacing:-.75px;line-height:1.08;text-wrap:balance}
+.ef-desc{font-size:14px;max-width:30ch;color:#e4f1ff}
+.ef-go{background:#ffcf59;color:#102c42;border-radius:24px;padding:9px 16px;font-size:14px;font-weight:750}
+#tramites .ef-ad svg.ef-art,#ef-promo svg.ef-art{position:absolute;right:1%;width:35%;height:auto;stroke:none;fill:none;stroke-linecap:round;z-index:-1}
+#tramites>details[open]>summary.ef-ad .ef-go{font-size:0}
+#tramites>details[open]>summary.ef-ad .ef-go:after{content:'Cerrar opciones ↑';font-size:14px}
+#ef-promo{position:fixed;inset:0;margin:auto;width:min(410px,92vw);max-height:88dvh;border:0;border-radius:22px;padding:0;box-shadow:0 18px 75px #00193155;background:#062949}
+#ef-promo::backdrop{background:#031526aa}
+#ef-promo a{display:block;text-decoration:none;color:white}
+#ef-promo .ef-ad{padding:44px 20px 24px}
+#ef-promo .ef-title{font-size:26px}
+#ef-promo button{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:50%;width:42px;height:42px;background:white;color:#122940;font:28px/1 system-ui;cursor:pointer;box-shadow:0 2px 10px #00152633}
+#ef-promo img{width:100%;height:min(36dvh,315px);object-fit:cover;display:block}
+#ef-promo .ef-food{padding:22px;display:grid;justify-items:start;gap:10px;font-family:system-ui}
+body:has(#ef-promo[open]){overflow:hidden}
+</style></head>
 
 
 
@@ -238,7 +258,7 @@ font-size:clamp(13px,3.6vw,16px)!important;line-height:1.28;font-weight:700;text
 #tramites #dc-request button{width:100%;background:#08754e;color:white}
 #tramites #tra-close{background:#eef4fa;color:#143454;border:none}
 #tramites #dc-summary{background:#eff5fb;padding:10px;border-radius:10px;font-weight:600}
-#tramites #tra-msg{overflow-wrap:anywhere}</style><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 12h8M8 16h5"/></svg><span><em>MANDADITOS</em><strong id="titulo-tramites">Gestión de documentos</strong><small>Acta · CURP · Recibo de luz · RFC</small></span></summary><div class="tra-body"><div class="docmain"><b>¿Cómo quieres recibir tus documentos?</b><div class="modes"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-8 10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>Entrega a domicilio</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"/></svg>Entrega digital</button></div><p id="dcinfo"></p><b>Elige un documento</b><div class="packs singles"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 8h4M9 12h6M9 16h3"/></svg><span>Acta de nacimiento<strong></strong></span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 15q3-5 6 0M9 10a1 1 0 1 1-2 0 1 1 0 1 1 2 0M14 10h5m-5 4h3"/></svg><span>CURP<strong></strong></span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg><span>Recibo de luz<strong></strong></span></button><button type="button" id="askrfc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6M7 10h6M10 7v6"/></svg><span>RFC<strong>Consultar disponibilidad</strong></span></button></div><b>Paquetes</b><div class="packs bundles"><button type="button"><span>Paquete 1<small>1 acta + 1 CURP</small></span><strong></strong></button><button type="button"><span>Paquete 2<small>1 acta + 2 CURP + 1 recibo de luz</small></span><strong></strong></button><button type="button"><span>Paquete 3<small>2 actas + 2 CURP</small></span><strong></strong></button></div><details class="custom"><summary>Arma tu pedido</summary><div class="dcrow"><span><b>Acta de nacimiento</b><small>$109 · En opalina</small></span><button type="button" aria-label="Quitar Acta de nacimiento" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar Acta de nacimiento">+</button></div><div class="dcrow"><span><b>CURP</b><small>$16 · A color</small></span><button type="button" aria-label="Quitar CURP" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar CURP">+</button></div><div class="dcrow"><span><b>Recibo de luz</b><small>$15 · A color, sin pago de luz</small></span><button type="button" aria-label="Quitar Recibo de luz" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar Recibo de luz">+</button></div>
+#tramites #tra-msg{overflow-wrap:anywhere}</style><details><summary class="ef-ad"><span class="ef-copy"><span class="ef-tag">MANDADITOS · COMALAPA</span><span class="ef-title" id="titulo-tramites">Tus documentos,<br>hasta tu puerta</span><span class="ef-desc">Acta de nacimiento, CURP y recibo de luz. Consulta por RFC.</span><span class="ef-go">Ver opciones →</span></span><svg class="ef-art" aria-hidden="true" viewBox="0 0 180 210" fill="none"><circle cx="108" cy="109" r="81" fill="#ffbc32"/><g transform="rotate(12 95 98)"><rect x="56" y="26" width="103" height="144" rx="9" fill="#0c918a"/><rect x="63" y="32" width="89" height="128" rx="5" fill="#c4f2e5"/></g><g transform="rotate(-10 85 100)"><rect x="26" y="34" width="108" height="142" rx="9" fill="#0c2845" opacity=".22"/><rect x="26" y="27" width="108" height="142" rx="9" fill="white"/><path d="M42 48h53" stroke="#045390" stroke-width="8"/><path d="M42 65h76M42 76h63M42 87h76M42 98h54M42 144h36" stroke="#aac9df" stroke-width="5"/><circle cx="103" cy="129" r="15" fill="#d8f5ed"/><path d="m96 129 5 5 9-10" stroke="#08795f" stroke-width="4"/></g><path d="M160 12v22m-11-11h22M16 151v18m-9-9h18" stroke="white" stroke-width="4"/></svg></summary><div class="tra-body"><div class="docmain"><b>¿Cómo quieres recibir tus documentos?</b><div class="modes"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-8 10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>Entrega a domicilio</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM11 18h2"/></svg>Entrega digital</button></div><p id="dcinfo"></p><b>Elige un documento</b><div class="packs singles"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM9 8h4M9 12h6M9 16h3"/></svg><span>Acta de nacimiento<strong></strong></span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 15q3-5 6 0M9 10a1 1 0 1 1-2 0 1 1 0 1 1 2 0M14 10h5m-5 4h3"/></svg><span>CURP<strong></strong></span></button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg><span>Recibo de luz<strong></strong></span></button><button type="button" id="askrfc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6M7 10h6M10 7v6"/></svg><span>RFC<strong>Consultar disponibilidad</strong></span></button></div><b>Paquetes</b><div class="packs bundles"><button type="button"><span>Paquete 1<small>1 acta + 1 CURP</small></span><strong></strong></button><button type="button"><span>Paquete 2<small>1 acta + 2 CURP + 1 recibo de luz</small></span><strong></strong></button><button type="button"><span>Paquete 3<small>2 actas + 2 CURP</small></span><strong></strong></button></div><details class="custom"><summary>Arma tu pedido</summary><div class="dcrow"><span><b>Acta de nacimiento</b><small>$109 · En opalina</small></span><button type="button" aria-label="Quitar Acta de nacimiento" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar Acta de nacimiento">+</button></div><div class="dcrow"><span><b>CURP</b><small>$16 · A color</small></span><button type="button" aria-label="Quitar CURP" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar CURP">+</button></div><div class="dcrow"><span><b>Recibo de luz</b><small>$15 · A color, sin pago de luz</small></span><button type="button" aria-label="Quitar Recibo de luz" disabled>−</button><b class="dcqty">0</b><button type="button" aria-label="Agregar Recibo de luz">+</button></div>
 </details></div><div class="side"><div class="doccost"><small>RESUMEN DEL SERVICIO</small><div class="bill" aria-live="polite"><div>Costo del servicio<b>$0</b></div><div>Entrega a un domicilio<b>$0</b></div><div style="color:#08674f">Descuento por paquete<b>$0</b></div><div>Total estimado<b>$0</b></div></div>
 <small>Precios en pesos mexicanos. Confirma requisitos y costo final antes de encargar.</small>
 <button type="button" id="dcgo" disabled>Solicitar servicio por WhatsApp</button><button id="dcreset" type="button" disabled>Reiniciar cantidades</button>
@@ -638,7 +658,61 @@ cargaNegociosPublicados.then(() => {
   }
 });
 </script>
-</body>
+<script>(()=>{
+ const docs=document.querySelector('#tramites>details');
+ const home=()=>!location.search&&!location.hash&&['/','/index.html'].includes(location.pathname)&&!document.hidden&&scrollY<60&&!docs.open&&!document.querySelector('dialog[open],#consentimiento-cookies:not([hidden]),[aria-modal="true"]:not([hidden]):not(dialog)')&&document.activeElement===document.body;
+ const key='efc-promo-v1';
+ if(!docs||location.search||location.hash)return;
+ let last;
+ try{
+   last=JSON.parse(localStorage.getItem(key)||'{}')||{};
+   if(Date.now()-last.time<86400000||sessionStorage.getItem(key))return;
+   sessionStorage.setItem(key,'1');
+ }catch{return}
+ if(Math.random()>=1/3)return;
+ let busy=false;
+ const cancel=()=>busy=true;
+ for(const event of ['pointerdown','keydown','scroll'])window.addEventListener(event,cancel,{once:true,passive:true});
+ setTimeout(async()=>{
+   for(const event of ['pointerdown','keydown','scroll'])window.removeEventListener(event,cancel);
+   if(busy||!home())return;
+   const groups=new Map();
+   const pick=a=>a[Math.floor(Math.random()*a.length)];
+   for(const link of document.querySelectorAll('.comida-carrusel-producto[data-slug]')){
+     const img=link.querySelector('img[data-foto-carrusel],img[src]');
+     if(!img||img.hidden||!link.querySelector('strong')||!link.querySelector('span'))continue;
+     const slug=link.dataset.slug;
+     if(!groups.has(slug))groups.set(slug,new Map());
+     groups.get(slug).set(link.dataset.producto,link);
+   }
+   let slug=groups.size&&(last.slug==='docs'||Math.random()<.62)?pick([...groups.keys()].filter(x=>groups.size===1||x!==last.slug)):'docs';
+   const box=document.createElement('dialog'),a=document.createElement('a'),close=document.createElement('button');
+   box.id='ef-promo';box.setAttribute('aria-label','Sugerencia de Exhibición Frontera Comalapa');
+   close.type='button';close.textContent='×';close.setAttribute('aria-label','Cerrar anuncio');close.onclick=()=>box.close();
+   if(slug!=='docs'){
+     const item=pick([...groups.get(slug).values()]),src=item.querySelector('img[data-foto-carrusel],img[src]'),img=new Image();
+     img.alt='';img.src=src.dataset.fotoCarrusel||src.src;
+     try{await img.decode()}catch{return}
+     a.href=item.href;
+     const copy=document.createElement('span');copy.className='ef-food';
+     for(const [cls,value] of [['tag','SE ANTOJA HOY'],['title',item.querySelector('strong').textContent],['desc',item.querySelector('span').textContent],['go','Ver platillo →']]){
+        const line=document.createElement('span');line.className='ef-'+cls;line.textContent=value;copy.append(line);
+     }
+     a.append(img,copy);
+   }else{
+     const card=document.createElement('div');card.className='ef-ad';
+     card.innerHTML=docs.querySelector('summary').innerHTML;card.querySelector('[id]')?.removeAttribute('id');
+     a.href='#tramites';a.append(card);
+     a.onclick=e=>{e.preventDefault();box.close();docs.open=true;docs.querySelector('summary').focus();docs.scrollIntoView({block:'start'})};
+   }
+   if(!home()||typeof box.showModal!=='function')return;
+   try{if(Date.now()-JSON.parse(localStorage.getItem(key)||'{}').time<86400000)return}catch{return}
+   box.append(close,a);document.body.append(box);
+   box.onclick=e=>{if(e.target===box)box.close()};
+   box.onclose=()=>box.remove();box.showModal();
+   try{localStorage.setItem(key,JSON.stringify({time:Date.now(),slug}))}catch{}
+ },2400);
+})();</script></body>
 
 </html> 
 
