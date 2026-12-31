@@ -350,8 +350,13 @@ function actualizarCierresPublicos() {
   return consultaCierresPublicos;
 }
 
+function horarioParaHoy(negocio) {
+  if (negocio.slug !== 'restaurant-bety' || obtenerFechaLocalExhibicion().fecha !== '2026-12-31') return negocio.horarios;
+  return {...negocio.horarios, jueves: {modo:'abierto',turnos:[{inicio:'08:00',fin:'21:00'}]}};
+}
+
 function obtenerEstadoHorarioPublicado(negocio) {
-  return obtenerEstadoHorario(negocio, cierresPublicos.get(negocio.slug));
+  return obtenerEstadoHorario({...negocio,horarios:horarioParaHoy(negocio)}, cierresPublicos.get(negocio.slug));
 }
 
 // Solo lectura: usa el mismo horario semanal para cualquier giro.
@@ -362,7 +367,7 @@ function renderizarHorarioPublico(negocio, estado = obtenerEstadoHorarioPublicad
     return '<p><strong>' + escapar(estado.texto) + '</strong></p>';
   }
   const { indiceDia } = obtenerFechaLocalExhibicion();
-  const horarios = negocio.horarios;
+  const horarios = horarioParaHoy(negocio);
   const nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const manana = formatearHorarioDia(horarios[DIAS_HORARIO_PUBLICO[(indiceDia + 1) % 7]]);
   const filas = [1, 2, 3, 4, 5, 6, 0].map(indice => {
@@ -385,7 +390,7 @@ function avisoPedidosAntesDeAbrir(negocio, estado = obtenerEstadoHorarioPublicad
   const desde = horaAMinutos(negocio.pedidosDesde);
   if (desde === null || estado.estado !== 'cerrado') return '';
   const { indiceDia, minutosActuales } = obtenerFechaLocalExhibicion();
-  const dia = negocio.horarios?.[DIAS_HORARIO_PUBLICO[indiceDia]];
+  const dia = horarioParaHoy(negocio)?.[DIAS_HORARIO_PUBLICO[indiceDia]];
   if (dia?.modo !== 'abierto' || !Array.isArray(dia.turnos)) return '';
   const aperturas = dia.turnos.map(t => horaAMinutos(t.inicio)).filter(m => m !== null);
   const apertura = Math.min(...aperturas);
@@ -397,7 +402,7 @@ function avisoPedidosAntesDeAbrir(negocio, estado = obtenerEstadoHorarioPublicad
 function avisoAperturaComida(negocio, estado = obtenerEstadoHorarioPublicado(negocio)) {
   if (estado.cierreTemporal || !estado.automatico || !['cerrado', 'descanso'].includes(estado.estado)) return '';
   const { indiceDia, minutosActuales } = obtenerFechaLocalExhibicion();
-  const proxima = buscarProximaApertura(negocio.horarios, indiceDia, minutosActuales);
+  const proxima = buscarProximaApertura(horarioParaHoy(negocio), indiceDia, minutosActuales);
   if (!proxima) return '';
   const restantes = proxima.desplazamiento * 1440 + horaAMinutos(proxima.hora) - minutosActuales;
   const anticipados = avisoPedidosAntesDeAbrir(negocio, estado);
