@@ -170,3 +170,47 @@
 .catalogo-perfume-arabe .catalogo-consultar:hover{background:#443822;color:#fff}
 .catalogo-perfume-arabe .catalogo-controles button{border-color:#bca16e;color:#40321b;background:#fffcf6}
 .catalogo-perfume-arabe .catalogo-prenda>p{margin:8px 12px;color:#33291c}
+
+/* Ficha compartida de personalización */
+
+dialog.pedido-configurar.efc-producto{--gold:#ffca38;box-sizing:border-box;width:min(490px,95vw);max-height:92dvh;padding:0;border-radius:22px;background:#fffcf6;color:#231f1b;font:15px/1.45 system-ui,sans-serif;overscroll-behavior:contain}
+.efc-producto *{box-sizing:border-box}
+.efc-producto .efc-producto-head{display:flex;gap:12px;align-items:center;padding:16px 64px 16px 18px;background:#101010;color:white;border-bottom:4px solid var(--gold)}
+.efc-producto .efc-producto-head img{width:66px;height:66px;object-fit:contain;border-radius:50%;background:black}
+.efc-producto .efc-producto-head h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.efc-producto .efc-producto-head h3{margin:0;font-size:clamp(19px,5vw,24px);line-height:1.15;overflow-wrap:anywhere;letter-spacing:-.5px}
+.efc-producto .efc-producto-head p{color:var(--gold);font-size:16px;font-weight:750;margin:6px 0 0}
+.efc-producto .comida-visor-cerrar{position:absolute;right:10px;top:12px;width:42px;height:42px;min-height:42px;padding:0;background:#ffffff18;border:1px solid #ffffff40;border-radius:50%;color:white;font:26px/1 system-ui}
+.efc-producto .dialogo-contenido{padding:16px 18px 0}
+.efc-producto .dialogo-contenido>img:not(.producto-logo-temporal){display:block;height:clamp(140px,26vh,240px);object-fit:contain;background:#f4efe5;margin-bottom:16px}
+.efc-producto .pedido-ingredientes p{font-size:15px;color:#564f46;line-height:1.55}
+.efc-producto .pedido-ingredientes strong,.efc-producto .pedido-campo,.efc-producto legend{font-size:15px;font-weight:750}
+.efc-producto .pedido-campo textarea{background:white;border:1px solid #d9d1c4;padding:11px 13px;font-size:16px;min-height:60px}
+.efc-producto .pedido-extras{min-width:0;border:0;margin:0 0 16px;padding:0}
+.efc-producto .pedido-extras legend{padding:0}
+.efc-producto .pedido-extras p{font-size:13px;color:#675d51;margin:2px 0 10px}
+.efc-producto .pedido-extras label:not(.pedido-extra-cantidad){display:flex;align-items:center;flex-wrap:wrap;background:white;border:1px solid #ded7cb;border-radius:12px;margin:6px 0;gap:8px;padding:11px;cursor:pointer}
+.efc-producto .pedido-extras label:has(:checked){background:#fff2bf;border-color:#c28c00;box-shadow:inset 3px 0 #e6a800}
+.efc-producto .pedido-extras input{accent-color:#191817}
+.efc-producto .pedido-extras label span{flex:1;min-width:90px}
+.efc-producto .pedido-extras label strong{font-size:12px;color:#574732}
+.efc-producto .pedido-extras-legacy:not(:has(input)),.efc-producto .pedido-config-error:empty{display:none}
+.efc-producto .efc-producto-bottom{position:sticky;bottom:0;background:#fffcf6;margin:0 -18px;padding:12px 18px max(15px,env(safe-area-inset-bottom));border-top:1px solid #e6ddcb;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:2}
+.efc-producto .efc-cantidad{display:flex;align-items:center;border:1px solid #d5cbb9;border-radius:14px;background:white}
+.efc-producto .efc-cantidad button{border:0;background:none;width:42px;height:42px;font:bold 23px system-ui;color:#191817;cursor:pointer}
+.efc-producto .efc-cantidad button:disabled{color:#aaa}
+.efc-producto .efc-cantidad input{appearance:textfield;-moz-appearance:textfield;width:38px;text-align:center;background:white;color:#211e18;font:bold 16px system-ui;border:0;padding:0}
+.efc-producto .efc-cantidad input::-webkit-inner-spin-button{appearance:none}
+.efc-producto .pedido-config-total{flex:1;min-width:110px;text-align:right;font-size:17px;line-height:1.25;margin:0;color:#211e18}
+.efc-producto .pedido-confirmar{border:0;background:var(--gold);color:#191610;border-radius:14px;font:bold 16px system-ui;padding:15px}
+.efc-producto .pedido-confirmar:active{background:#edaf0b}
+@media(max-height:480px){.efc-producto .efc-producto-bottom{position:static}}
+
+.efc-producto .pedido-extras[hidden],.efc-producto .comida-sin-foto{display:none!important}
+.efc-producto .pedido-config-error:not(:empty){position:relative;z-index:3;background:#fff1ec;color:#9b2317;padding:10px;border-radius:8px}
+.efc-producto .efc-cantidad input::-webkit-outer-spin-button{appearance:none}
+.efc-producto .pedido-extras input[type=radio],.efc-producto .pedido-extras input[type=checkbox]{flex:none}
+.efc-producto .efc-producto-head img{flex:none}
+.efc-producto .efc-producto-head div{min-width:0}
+.efc-producto .pedido-extras label:focus-within{outline:2px solid #886520}
+.efc-producto .pedido-campo textarea{scroll-margin-bottom:155px}
