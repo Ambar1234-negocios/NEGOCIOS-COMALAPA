@@ -229,8 +229,7 @@ img[data-foto-tendencia]{color:transparent;font-size:0}
 <small id="dc-summary"></small>
 <label>Nombre<input required maxlength="65" id="dc-client" pattern=".*\S.*" placeholder="¿Cómo te llamas?"></label>
 <fieldset id="dc-home">
-<label>Barrio o colonia<input required maxlength="80" pattern=".*\S.*" id="dc-area" placeholder="¿En qué barrio entregamos?"></label>
-<label>Dirección o referencia (opcional)<input maxlength="150" id="dc-ref" placeholder="Por ejemplo, frente al parque"></label>
+<label>Dirección y referencias<input required maxlength="240" pattern=".*\S.*" id="dc-area" placeholder="Calle, número, barrio y cómo llegar"></label>
 <label>Forma de pago<select id="dc-pay" required><option value="">Elige una opción</option><option>Efectivo contra entrega</option><option>Transferencia bancaria</option></select></label>
 </fieldset>
 <label class="consent"><input type="checkbox" required id="dc-agree"><span>He leído el <a href="/aviso-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y solicito la gestión de mis documentos.</span></label>
@@ -280,7 +279,13 @@ if(n)list.push(n+' × '+row.querySelector('b').textContent);
 get('#deliveryTitle').textContent=digital?'Entrega digital':'Entrega a domicilio';get('#deliveryText').textContent=digital?'Recibe tus archivos por WhatsApp.':'Te llevamos los documentos impresos a una dirección en Comalapa.';let amounts=quote(...counts);get('.bill div:nth-child(2) b').style.color=!digital&&counts[0]?'#106344':'inherit';
 root.querySelectorAll('.bill b').forEach((el,i)=>el.textContent=i===1 && !digital && counts[0] ? "Gratis" : (i===2&&amounts[i]?'−':'')+'$'+amounts[i]);
 get('#dcgo').disabled=get('#dcreset').disabled=!list.length;
-get('#tra-msg').textContent='Hola, quisiera solicitar una gestión de documentos con Mandaditos:\n'+list.join('\n')+'\n' + (digital?'Digital por WhatsApp sin costo de envío':counts[0]?'A domicilio en Comalapa: envío gratis':'Envío a domicilio en Comalapa: $'+amounts[1])+'\nDescuento: $'+amounts[2]+'\nTotal estimado: $'+amounts[3]+' MXN. ¿Me confirman disponibilidad y horario?';
+get('.bill div:nth-child(3)').style.display=amounts[2]>0?'flex':'none';
+get('#tra-msg').textContent=[
+ '📄 *Documentos solicitados*',...list.map(item=>'• '+item),'',
+ digital?'📲 *Entrega digital* por WhatsApp':counts[0]?'🛵 *Envío GRATIS* en Comalapa':'🛵 *Reparto en Comalapa:* $'+amounts[1],
+ ...(amounts[2]>0?['🏷️ *Descuento aplicado:* −$'+amounts[2]]:[]),
+ '💰 *Total estimado: $'+amounts[3]+' MXN*','','¿Me confirman disponibilidad y horario de entrega?'
+].join('\n');
 }
 rows.forEach((row,i)=>row.querySelectorAll('button').forEach((btn,j)=>btn.onclick=()=>{counts[i]+=j?1:-1;update()}));
 get('#dcreset').onclick=()=>{counts.fill(0);update()};
@@ -302,11 +307,11 @@ get('#dcgo').onclick=()=>{
 form.onsubmit=e=>{
  e.preventDefault();
  const value=id=>get('#dc-'+id).value.trim();
- const lines=['Nombre: '+value('client')];
+ const lines=['📋 *MANDADITOS · GESTIÓN DE DOCUMENTOS*','Hola, quisiera solicitar este servicio.','','👤 *Nombre:* '+value('client')];
  if(!digital){
- lines.push('Barrio o colonia: '+value('area'));
- if(value('ref'))lines.push('Referencia: '+value('ref'));
- lines.push('Pago: '+value('pay'));
+ lines.push('📍 *Dirección y referencias:* '+value('area'));
+
+ lines.push('💵 *Pago:* '+value('pay'));
  }
  preview(lines.join('\n')+'\n\n'+msg.textContent);
  form.reset();get('#tra-close').focus();
